@@ -32,7 +32,7 @@ export type Action =
   | { kind: 'reveal'; layer: number }
   | { kind: 'advance'; layer: number }
 
-export const T = { startAfter: 1500, botFirst: 1000, botStep: 800, judgeWait: 12_000, stampLinger: 3500 }
+export const T = { startAfter: 1000, botFirst: 800, botStep: 600, judgeWait: 8000, stampLinger: 2500 }
 
 /** Pure policy: what the simulated crew and the host helper should do now. `now` is server time (snapshot.serverNow). */
 export function plan(s: Snap, st: DriverState, now: number, botNames = SIMS.map((x) => x.name), authors = authorIndex()): Action[] {

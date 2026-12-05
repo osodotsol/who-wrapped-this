@@ -17,7 +17,7 @@
    - **Guess** (default 45 s): each member except the note's author picks the suspected author, one locked guess. Progress "5/7 guessed". Reveal starts early when everyone has guessed, or when the host reveals early.
    - **Synchronized reveal**: 5 s server-timed countdown, then author and who guessed right appear at the same server instant on every device; pushed by the server, no polling.
    - **Hold** (default 8 s, host may advance sooner), then the next layer.
-4. **Finale**: after the last layer, scoreboard (best detective, best disguise) and keepsake download. The server never waits on a missing player: every phase has a deadline.
+4. **Finale**: after the last layer, a group summary (no individual ranking, awards or disguise recognition) and a keepsake download. The server never waits on a missing player: every phase has a deadline.
 5. **Keepsake**: any member downloads a self-contained HTML file (notes, authors, scores; offline, print-friendly), built client-side from authenticated post-reveal data; never hosted.
 6. **Expiry**: data deleted 7 days after the finale; a room that is never started is deleted 3 days after its collection deadline; the host can delete now.
 
@@ -25,7 +25,7 @@
 Media uploads, runtime AI, payments, accounts/email, public galleries, push notifications, analytics.
 
 ## Demo (judge, solo, ≤90 s)
-`/demo` creates a `demo/` room with 5 scripted bot members and 6 pre-written notes; judge is the host + a member. Bots guess via the same API on a script. Timers are compressed (reveal countdown 3 s). One button "Replay" resets it. Demo rooms expire in 1 h, are rate-limited, and are marked `demo:true` (never mixed with real rooms). A "Show me the magic" overlay explains anonymity + server timing in two lines.
+`#/demo` creates an ordinary room, joins 4 clearly labelled simulated friends (client-driven, D39), judge is host + guesser; the simulated friends guess via the same public API. Timers are compressed (reveal countdown 3 s). One button "Replay" resets it. Demo rooms expire in 1 h, are rate-limited, and are marked `demo:true` (never mixed with real rooms). A "Show me the magic" overlay explains anonymity + server timing in two lines.
 
 ## UX requirements (mobile first, 360×640)
 Single-column, bottom-anchored primary action, ≥44 px targets, system font stack, `prefers-reduced-motion` respected, dark/light via `prefers-color-scheme`, no layout shift on reconnect, visible connection badge (Live / Reconnecting / Offline), all text via `textContent` (no HTML injection), WCAG AA contrast, keyboard operable.

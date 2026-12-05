@@ -71,3 +71,9 @@
 **D35 Keepsake download stays in M4** (ROADMAP). The finale shows the scoreboard and an every-note memory wall instead; no unsupported or untested export is offered.
 
 **D36 Session in `localStorage`** (token, invite code, Idempotency-Key). A lost token is recovered by re-joining with the saved key (rotates the token, works after the start); with storage gone the seat is gone. Trade-off accepted for a no-accounts product; CSP limits the XSS exposure.
+
+**D37 No competitive UI.** Awards, individual leaderboards and best-disguise recognition are removed from the UI, keepsake and tests. The finale shows one group line ("N friends wrapped K notes. Together you guessed X of Y.") and a per-note tally. The backend still returns `scores` and per-guess data (compatibility); the client ignores `scores`.
+
+**D38 Keepsake = one standalone HTML file built in the browser** (`src/core/keepsake.ts`): all text escaped, no script, inline CSS, CSP `default-src 'none'`, print stylesheet, works offline. Built only after the finale from `reveals` (authors are public by then); moods only for layers seen live (the server never re-sends a mood after the layer). No server endpoint, no dependency.
+
+**D39 Demo is client-driven against the real API, not a server-side `demo/` room.** `#/demo` creates an ordinary room, joins four simulated friends ("Maya (sim)" etc.) with their own server tokens (kept in `sessionStorage` only), writes their notes, and a driver in the judge's page makes their guesses and nudges Start/Reveal/Advance. Honest labelling: intro facts, banner on every demo screen, "(sim)" in every roster and in the keepsake. The page necessarily knows the simulated authors, so it is a demo, not a proof of secrecy; the judge's seat only receives what the server releases. Replay/finish deletes the room. Cost: 1 create per run (5/h/IP limit; 429 shown as a human message).

@@ -30,3 +30,9 @@ Dev hours ≈ 5 of 13 (N1+N2 ≈1, N3/M1 ≈4). Credits 0/300 used (limit 30). P
   - Findings: `netlify dev` rewrites Host so the same-origin guard 403s browsers (real draft verified fine, D34); guesses/notes never push (3 s sync, D31); `navigator.vibrate` logs a warning before a tap (gated).
   - hidden-author-review (client): authors only from `reveals`; WebSocket frame scan 0 violations; no stamp/author in any DOM before the reveal; no console logging; no HTML parsing of user text.
   - Open: physical phones (G3), frontend never served from the real platform yet (draft deploy needs your OK), fonts are system stacks (look varies by OS).
+
+- **M4 (2026-12-05)** M3 closure + keepsake + solo demo. Competitive UI removed (D37). Keepsake = standalone escaped HTML (D38). Demo client-driven on the real API, labelled (D39).
+  - Tests: `npm run test:g1` 73/73 (new `m4.test.ts`). Local: `ui-e2e` 104/104, `demo-e2e` 16/16 (71 s).
+  - Draft deployed twice to `n1-draft` (m4-a, then m4-b after fixing a 94 s demo and a closing-socket console warning): final `ui-e2e` 103/103, `demo-e2e` 81 s 15/15; probe routes 404; Origin guard same 400 / foreign 403 / WS 101 / WS foreign 403; production URL 404.
+  - Credits 0/300 before and after; production deploys 0/1; spend $0. Evidence: `m4-*.json`, `m4-deploy-1.json`, `m4-shots/`, keepsake samples.
+  - Open: physical phones (G3).

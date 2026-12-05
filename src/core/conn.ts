@@ -2,6 +2,7 @@ import type { Frame } from './types.ts'
 
 export type Status = 'live' | 'reconnecting' | 'offline'
 export interface WsLike {
+  readyState?: number
   send(d: string): void
   close(code?: number, reason?: string): void
   onopen: ((e?: unknown) => void) | null
@@ -77,7 +78,7 @@ export class Connection {
   setOffline(off: boolean) { if (off) this.set('offline'); else if (this.status === 'offline') this.set(this.live ? 'live' : 'reconnecting') }
 
   private set(s: Status) { if (this.status !== s) { this.status = s; this.o.onStatus(s) } }
-  private raw(m: unknown) { try { this.ws?.send(JSON.stringify(m)) } catch { /* closing */ } }
+  private raw(m: unknown) { const w = this.ws; if (!w || (w.readyState !== undefined && w.readyState !== 1)) return; try { w.send(JSON.stringify(m)) } catch { /* closing */ } }
   private clearTimers() { for (const t of this.timers) this.d.clearInterval(t); this.timers = [] }
 
   private connect() {

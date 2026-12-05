@@ -24,7 +24,7 @@ const HEADERS = {
   'referrer-policy': 'no-referrer', 'content-security-policy': "default-src 'none'; frame-ancestors 'none'",
 }
 /** bump to force a new function bundle (and therefore a new instance) on the next deploy */
-export const BUILD = 'm4-a'
+export const BUILD = 'm4-b'
 const BOOT = crypto.randomUUID(), BOOT_AT = Date.now()
 const out = (status: number, body: unknown) => new Response(JSON.stringify(body), { status, headers: HEADERS })
 

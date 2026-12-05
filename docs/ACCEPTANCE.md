@@ -27,6 +27,9 @@ Legend: ✅ local in-process (`npm run test:g1`, 67 tests; G1 = the first 27; `e
 | AT-VER-1 | equal `v` with newer `serverNow` applies; stale/lower never regresses; reveals merge idempotently | ✅ (`client.test.ts`, UI run) |
 | AT-CONN-1 | auth first, ping 25 s, sync 3 s, stale 45 s, backoff, terminal codes, HTTP fallback, Offline badge | ✅ (`client.test.ts` virtual time; UI run cuts a real socket) |
 | AT-A11Y-1 | one h1 per scene, focus moves to it, controls named, no horizontal scroll, AA contrast from the real tokens, strict CSP with zero violations | ✅ |
+| AT-KS-1 | keepsake escapes hostile text, has no script/network, strict CSP, print CSS, names every author, demo gifts labelled | ✅ (`m4.test.ts`, UI run) |
+| AT-DEMO-1 | solo demo on the real backend reaches the finale <= 90 s, sims labelled, tokens sessionStorage-only, replay deletes the room | ✅ (`demo-e2e.mjs`) |
+| AT-FIN-1 | finale shows group summary only: no scoreboard, awards or per-person ranking | ✅ (UI run) |
 | AT-DEMO-1 | solo `/demo` reaches FINALE + keepsake ≤90 s alone; isolated; expires | ☐ |
 
 ## Gates
