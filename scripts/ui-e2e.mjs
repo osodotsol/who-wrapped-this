@@ -195,8 +195,8 @@ try {
     rec(`layer ${layer + 1}: stamp lands within 250 ms across 4 devices`, spread <= 250, { spreadMs: spread, lateVsServerRevealAtMs: late })
     notes[`layer${layer + 1}`] = { spreadMs: spread, lateVsRevealAtMs: late }
     if (layer === 0) { await sleep(900); await audit(host, 'stamped', true); await shot(host, '14-stamp-host-360'); await shot(sam, '14-stamp-desktop') }
-    const verdict = await host.eval(`[...document.querySelectorAll('.guessers li')].map(x=>x.textContent)`)
-    rec(`layer ${layer + 1}: verdict lists all 3 guessers`, verdict.length === 3, verdict)
+    const verdict = await host.eval(`[document.querySelector('.tally')?.textContent, document.querySelectorAll('.guessers li').length]`)
+    rec(`layer ${layer + 1}: verdict shows only the group tally of 3 guessers, no per-person ranking`, /^[0-9] of 3 friends guessed it$/.test(verdict[0]) && verdict[1] === 0, verdict)
     await host.click('[data-t=next]')
   }
 
@@ -208,18 +208,24 @@ try {
   const api = async (path, token) => (await fetch(BASE + path, { headers: { authorization: 'Bearer ' + token } })).json()
   const srvSnap = await api(`/api/rooms/${room}`, sess.token), srvRes = await api(`/api/rooms/${room}/results`, sess.token)
   const nameOf = Object.fromEntries(srvSnap.members.map((x) => [x.id, x.nickname]))
-  const expect = {}
-  for (const l of srvRes.layers) for (const g of l.guesses) { const gn = nameOf[g.memberId]; expect[gn] ??= { correct: 0, fooled: 0 }; if (g.correct) expect[gn].correct++; else { const an = nameOf[l.authorId]; expect[an] ??= { correct: 0, fooled: 0 }; expect[an].fooled++ } }
+  const tot = srvRes.layers.reduce((n, l) => n + l.guesses.length, 0), good = srvRes.layers.reduce((n, l) => n + l.guesses.filter((g) => g.correct).length, 0)
   for (const a of actors) {
-    const rows = await a.p.eval(`[...document.querySelectorAll('.board li')].map(li=>({n:li.querySelector('.nm').textContent.replace(' (you)',''),p:li.querySelector('.pts').textContent}))`)
-    const ok = rows.length === 4 && rows.every((r) => { const e = expect[r.n] ?? { correct: 0, fooled: 0 }; return r.p === `${e.correct} right · ${e.fooled} fooled` })
-    rec(`finale (${a.name}): scoreboard matches the server's graded results`, ok, rows)
+    const sum = await a.p.text('.summary')
+    rec(`finale (${a.name}): group summary matches the server (${good} of ${tot}), no scoreboard or awards`, sum.includes(`guessed ${good} of ${tot}`) && (await a.p.eval('document.querySelectorAll(".board,.award,.awards,.rosette").length')) === 0, sum)
     const wall = await a.p.eval(`[...document.querySelectorAll('.memory')].map(f=>({t:f.querySelector('blockquote').textContent,a:f.querySelector('figcaption b').textContent}))`)
     rec(`finale (${a.name}): memory wall has all 4 notes with the true authors`, wall.length === 4 && wall.every((w) => truth[w.t.match(/NOTE-[A-Z]+-\d/)[0]] === w.a), wall.map((w) => w.a))
   }
   rec('finale: the guesses we made through the UI are what the server graded', guessLog.every((g) => { const l = srvRes.layers.find((x) => x.layer === g.layer); const mem = Object.entries(nameOf).find(([, n]) => n === g.who)[0]; return l.guesses.find((x) => x.memberId === mem)?.correct === g.correct }), { guesses: guessLog.length })
-  rec('recipient (no note) guessed on every layer and is on the scoreboard', srvRes.layers.every((l) => l.guesses.some((g) => nameOf[g.memberId] === 'Sam')) && srvSnap.members.some((x) => x.nickname === 'Sam'))
+  rec('recipient (no note) guessed on every layer and is in the crew', srvRes.layers.every((l) => l.guesses.some((g) => nameOf[g.memberId] === 'Sam')) && srvSnap.members.some((x) => x.nickname === 'Sam'))
   await audit(host, 'finale', true); await audit(sam, 'finale (desktop)', false)
+  step('keepsake')
+  await sam.eval('window.__ks=null;const o=URL.createObjectURL.bind(URL);URL.createObjectURL=(b)=>{b.text().then(t=>{window.__ks=t});return o(b)};true')
+  await sam.click('[data-t=keepsake]'); await sam.waitFor('window.__ks', 8000, 'keepsake blob')
+  const ks = await sam.eval('window.__ks')
+  writeFileSync(`evidence/m4-keepsake-${TAG}.html`, ks)
+  rec('keepsake: standalone html, no script, no external requests, strict CSP', !/<script/i.test(ks) && !/(src|href)=["']https?:/i.test(ks) && /default-src 'none'/.test(ks) && ks.length > 2000, { bytes: ks.length })
+  rec('keepsake: contains every note and its true author', Object.keys(truth).every((k) => ks.includes(k)) && Object.values(truth).every((n) => ks.includes(n)), Object.keys(truth).length)
+  rec('keepsake: no competitive framing', !/leaderboard|winner|best disguise|fooled/i.test(ks))
   await shot(host, '15-finale-host-360', { full: true }); await host.shot(`${SHOTS}/15-finale-host-360-full.png`, { full: true }); await sam.shot(`${SHOTS}/15-finale-desktop-full.png`, { full: true }); await shot(sam, '15-finale-desktop')
 
   /* ───────── 5. hidden-data scan over every WebSocket frame every device received ───────── */

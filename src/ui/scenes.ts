@@ -15,8 +15,9 @@ export interface Ctx {
     start(): Promise<void>
     reveal(layer: number): Promise<void>
     advance(layer: number): Promise<void>
-    del(): Promise<void>
+    del(after?: string): Promise<void>
   }
+  keepsake(): void
   nav(hash: string): void
 }
 export interface SceneInst { el: HTMLElement; update(): void; tick(): void; focusEl: HTMLElement; label: string }
@@ -285,13 +286,12 @@ export function revealedScene(c: Ctx): SceneInst {
     clear(stage)
     stage.append(h('div', { class: 'art-wrap' }, paper({ id: r.noteId, text: r.text, mood: s.note?.mood ?? null }, 'plain'), stamp, h('i', { class: 'ink-ring', 'aria-hidden': 'true' })))
     if (fresh) { root.classList.add('thud'); vibrate(40) }
-    const right = r.guesses.filter((g) => g.correct), wrong = r.guesses.filter((g) => !g.correct)
+    const right = r.guesses.filter((g) => g.correct)
     const mine = r.guesses.find((g) => g.memberId === s.me.id)
-    const line = r.authorId === s.me.id ? `You wrote this one. ${wrong.length} of ${r.guesses.length} were fooled.` : mine ? (mine.correct ? 'You nailed it.' : `You guessed ${nameOf(s, mine.guessedId)}. Not this time.`) : 'You did not lock a guess this round.'
+    const line = r.authorId === s.me.id ? 'You wrote this one. Poker face intact?' : mine ? (mine.correct ? 'You knew it.' : `You guessed ${nameOf(s, mine.guessedId)}. Close, but no.`) : 'You sat this one out.'
     clear(verdict)
     verdict.append(h('h2', { text: `${author} wrote it` }), h('p', { class: 'mine-line', text: line }),
-      h('p', { class: 'tally', text: `${right.length} of ${r.guesses.length} guessed right` }),
-      h('ul', { class: 'guessers', 'aria-label': 'Guesses' }, ...r.guesses.map((g) => h('li', { class: g.correct ? 'ok' : 'no' }, h('span', { class: 'who', text: nameOf(s, g.memberId) }), h('span', { class: 'res', text: g.correct ? ' ✓ right' : ` ✗ guessed ${nameOf(s, g.guessedId)}` })))))
+      h('p', { class: 'tally', text: r.guesses.length ? `${right.length} of ${r.guesses.length} friends guessed it` : 'Nobody guessed this one' }))
     c.announce(`Stamped. Written by ${author}. ${line}`)
   }
   function tick(s = snapOf(c)) {
@@ -309,15 +309,17 @@ export function revealedScene(c: Ctx): SceneInst {
   return { el: root, update, tick: () => tick(), focusEl: h1, label: 'Stamped' }
 }
 
-/* ───────────────────────── finale: scoreboard and memory wall ───────────────────────── */
+/* ───────────────────────── finale: every note, stamped, and a keepsake to take home ───────────────────────── */
 export function finaleScene(c: Ctx): SceneInst {
   const s0 = snapOf(c)
   const h1 = h('h1', { class: 'title', tabindex: '-1', 'aria-label': 'That was every gift' }, h('span', { class: 'kicker', 'aria-hidden': 'true', text: "That's every" }), h('span', { class: 'name', 'aria-hidden': 'true' }, letters('GIFT!', 'name-letters')))
-  const awards = h('div', { class: 'awards' })
-  const board = h('ol', { class: 'board', 'aria-label': 'Scoreboard' })
+  const sum = h('p', { class: 'summary center' })
   const wall = h('div', { class: 'wall', 'aria-label': 'Every note and who wrote it' })
-  const again = btn('Wrap another gift', 'primary big', () => c.nav('#/new'))
-  const root = h('section', { class: 'scene finale' }, blob(), h('div', { class: 'body-col wide' }, h1, h('p', { class: 'lede center', text: `For ${s0.recipient}, from everyone. This room stays for 7 days.` }), awards, h('h2', { class: 'sub', text: 'Scoreboard' }), board, h('h2', { class: 'sub', text: 'Every note, stamped' }), wall, h('div', { class: 'actions' }, again), c.sess.role === 'host' ? dangerZone(c) : null))
+  const keep = h('button', { class: 'btn primary big', type: 'button', 'data-t': 'keepsake', on: { click: () => c.keepsake() } }, 'Download the keepsake')
+  const note = h('p', { class: 'hint center', text: 'One file, made on this device. It works offline and prints well.' })
+  const demo = c.sess.demo === true
+  const again = demo ? h('button', { class: 'btn ghost', type: 'button', 'data-t': 'replay', on: { click: () => { void c.act.del('#/demo?go=1') } } }, 'Replay the demo') : h('button', { class: 'btn ghost', type: 'button', on: { click: () => c.nav('#/new') } }, 'Wrap another gift')
+  const root = h('section', { class: 'scene finale' }, blob(), h('div', { class: 'body-col wide' }, h1, h('p', { class: 'lede center', text: `For ${s0.recipient}, from everyone. This room stays for 7 days.` }), sum, h('div', { class: 'actions' }, keep, again), note, h('h2', { class: 'sub', text: 'Every note, stamped' }), wall, c.sess.role === 'host' && !demo ? dangerZone(c) : null))
   let sig = ''
   function update() {
     const s = snapOf(c)
@@ -325,17 +327,13 @@ export function finaleScene(c: Ctx): SceneInst {
     const next = layers.map((l) => l.layer).join()
     if (next === sig) return
     sig = next
-    const sc = c.feed.scores()
-    const rows = s.members.map((m) => ({ m, correct: sc[m.id]?.correct ?? 0, fooled: sc[m.id]?.fooled ?? 0 })).sort((a, b) => b.correct - a.correct || b.fooled - a.fooled || a.m.nickname.localeCompare(b.m.nickname))
-    const top = (k: 'correct' | 'fooled') => { const mx = Math.max(0, ...rows.map((r) => r[k])); return mx ? rows.filter((r) => r[k] === mx).map((r) => r.m.nickname) : [] }
-    const award = (title: string, who: string[], sub: string) => h('div', { class: 'award' }, h('span', { class: 'rosette', 'aria-hidden': 'true' }), h('h3', { text: title }), h('b', { text: who.length ? who.join(' & ') : '—' }), h('span', { text: who.length ? sub : 'Nobody scored' }))
-    clear(awards); awards.append(award('Best detective', top('correct'), 'most correct guesses'), award('Best disguise', top('fooled'), 'fooled the most people'))
-    clear(board)
-    rows.forEach((r, i) => board.append(h('li', { class: r.m.id === s.me.id ? 'me' : '' }, h('span', { class: 'rank', text: String(i + 1) }), h('span', { class: 'nm', text: r.m.nickname + (r.m.id === s.me.id ? ' (you)' : '') }), h('span', { class: 'pts', text: `${r.correct} right · ${r.fooled} fooled` }))))
+    const total = layers.reduce((n, l) => n + l.guesses.length, 0), right = layers.reduce((n, l) => n + l.guesses.filter((g) => g.correct).length, 0)
+    sum.textContent = layers.length >= s.layerCount ? `${s.members.length} friends wrapped ${s.layerCount} notes. Together you guessed ${right} of ${total}.` : 'Gathering the notes…'
+    keep.disabled = layers.length < s.layerCount
     clear(wall)
     for (const l of layers) wall.append(h('figure', { class: 'memory', css: { '--tilt': String(((l.layer * 37) % 7) - 3) } }, h('blockquote', { text: l.text }), h('figcaption', {}, h('b', { text: nameOf(s, l.authorId) }), h('span', { text: ` · ${l.guesses.filter((g) => g.correct).length} of ${l.guesses.length} guessed it` }))))
     if (layers.length < s.layerCount) wall.append(h('p', { class: 'hint', text: 'Loading the rest of the notes…' }))
-    c.announce(`Finale. Best detective: ${top('correct').join(' and ') || 'nobody'}.`)
+    else c.announce('Finale. Every note is stamped. The keepsake is ready to download.')
   }
   update()
   return { el: root, update, tick() {}, focusEl: h1, label: 'Finale' }

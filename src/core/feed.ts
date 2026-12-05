@@ -1,9 +1,11 @@
-import type { Reveal, Scores, Snap } from './types.ts'
+import type { Reveal, Snap } from './types.ts'
 
 /** Latest accepted server state. Guesses and notes do not bump `v`, so an EQUAL version carrying a newer `serverNow` is real news. */
 export class Feed {
   snap: Snap | null = null
   reveals = new Map<number, Reveal>()
+  /** A note's mood is only released while its layer is live; remembered here for the keepsake (absent if we were not watching). */
+  moods = new Map<number, string | null>()
   private at = -1
   /** Returns true if the snapshot replaced the current one. Reveals are server-gated facts, so they merge idempotently either way. */
   offer(s: Snap, reveals?: Reveal[]): boolean {
@@ -11,15 +13,9 @@ export class Feed {
     const cur = this.snap
     if (cur && (s.v < cur.v || (s.v === cur.v && s.serverNow < this.at))) return false
     this.snap = s
+    if (s.note && ['GUESSING', 'REVEALING', 'REVEALED'].includes(s.state)) this.moods.set(s.layer, s.note.mood)
     this.at = s.serverNow
     return true
-  }
-  /** Derived locally from the revealed layers (same rule as the server's scoresOf). */
-  scores(): Scores {
-    const out: Scores = {}
-    const sc = (id: string) => (out[id] ??= { correct: 0, fooled: 0 })
-    for (const l of this.reveals.values()) for (const g of l.guesses) { if (g.correct) sc(g.memberId).correct++; else sc(l.authorId).fooled++ }
-    return out
   }
 }
 

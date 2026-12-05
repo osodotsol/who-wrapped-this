@@ -3,6 +3,9 @@ import { Clock } from '../core/clock.ts'
 import { Connection, type Status } from '../core/conn.ts'
 import { Feed, sceneKey } from '../core/feed.ts'
 import { dropSession, saveSession } from '../core/session.ts'
+import { buildKeepsake, slug } from '../core/keepsake.ts'
+import { dropBots, loadBots, startDriver } from './demo.ts'
+import { OCCASION_LABEL } from './text.ts'
 import type { Frame, Reveal, Session, Snap } from '../core/types.ts'
 import { clear, h } from './dom.ts'
 import { announce, setBadge, type Shell } from './shell.ts'
@@ -18,7 +21,9 @@ export function mountRoom(shell: Shell, sess0: Session, nav: (hash: string) => v
   let cur: { key: string; inst: SceneInst } | null = null
   let dead = false, fetchingResults = false
   const stage = h('div', { class: 'stage' })
-  clear(shell.main); shell.main.append(stage)
+  clear(shell.main)
+  if (sess.demo) shell.main.append(h('p', { class: 'demo-banner', 'data-t': 'demo-banner', role: 'note' }, h('b', { text: 'DEMO · ' }), 'Maya, Theo, Priya and Jonas (sim) are simulated. The room, timers and reveals are real.'))
+  shell.main.append(stage)
   const say = (m: string) => announce(shell, m)
   const path = (sub = '') => `/api/rooms/${sess.room}${sub}`
 
@@ -63,9 +68,28 @@ export function mountRoom(shell: Shell, sess0: Session, nav: (hash: string) => v
       start: async () => { apply(await call<Snap>('POST', path('/start'), { token: sess.token, body: {} })) },
       reveal: async (layer) => { await call('POST', path('/reveal'), { token: sess.token, body: { layer } }); await refresh() },
       advance: async (layer) => { await call('POST', path('/advance'), { token: sess.token, body: { layer } }); await refresh() },
-      del: async () => { await call('DELETE', path(), { token: sess.token }); dropSession(sess.room); nav('#/') },
+      del: async (after = '#/') => { await call('DELETE', path(), { token: sess.token }); stopDemo?.(); dropBots(sess.room); dropSession(sess.room); nav(after) },
+    },
+    keepsake: () => {
+      const s = feed.snap
+      if (!s) return
+      const name = new Map(s.members.map((m) => [m.id, m.nickname]))
+      const layers = [...feed.reveals.values()].sort((a, b) => a.layer - b.layer).map((r) => ({ layer: r.layer + 1, text: r.text, mood: feed.moods.get(r.layer) ?? null, author: name.get(r.authorId) ?? 'Someone', right: r.guesses.filter((g) => g.correct).length, total: r.guesses.length }))
+      const date = new Date(clock.now()).toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric' })
+      const html = buildKeepsake({ recipient: s.recipient, occasion: OCCASION_LABEL[s.occasion] ?? s.occasion, date, crew: s.members.map((m) => m.nickname), layers, demo: sess.demo === true })
+      const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }))
+      const a = h('a', { href: url, download: `gift-for-${slug(s.recipient)}.html` })
+      document.body.append(a); a.click(); a.remove()
+      setTimeout(() => URL.revokeObjectURL(url), 10_000)
+      say('Keepsake downloaded')
     },
   }
+  let stopDemo: (() => void) | null = null
+  if (sess.demo) {
+    const bots = loadBots(sess.room)
+    if (bots) stopDemo = startDriver(sess, bots)
+    shell.main.dataset.demo = '1'
+  } else delete shell.main.dataset.demo
   const swap = (key: string, inst: SceneInst) => {
     cur?.inst.el.remove()
     cur = { key, inst }
@@ -143,7 +167,7 @@ export function mountRoom(shell: Shell, sess0: Session, nav: (hash: string) => v
   void boot()
 
   return () => {
-    dead = true; clearInterval(tickT); conn?.stop(); conn = null
+    dead = true; stopDemo?.(); clearInterval(tickT); conn?.stop(); conn = null
     document.removeEventListener('visibilitychange', onVis); removeEventListener('offline', onOff); removeEventListener('online', onOn)
     setBadge(shell, null)
   }

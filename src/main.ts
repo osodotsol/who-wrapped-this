@@ -1,5 +1,6 @@
 import './styles.css'
 import { installFilters } from './ui/art.ts'
+import { demoScreen } from './ui/demo.ts'
 import { homeScreen, joinScreen, newScreen } from './ui/home.ts'
 import { mountRoom } from './ui/room.ts'
 import { buildShell } from './ui/shell.ts'
@@ -20,6 +21,7 @@ function route() {
   const [path, query = ''] = hash.split('?')
   const parts = path!.split('/').filter(Boolean)
   document.body.dataset.view = parts[0] ?? 'home'
+  if (parts[0] === 'demo') return demoScreen(shell.main, nav, new URLSearchParams(query).get('go') === '1')
   if (parts[0] === 'new') return newScreen(shell.main, nav)
   if (parts[0] === 'j' && parts[1] && parts[2]) return joinScreen(shell.main, nav, parts[1], parts[2], (new URLSearchParams(query).get('for') ?? '').slice(0, 40))
   if (parts[0] === 'r' && parts[1]) {

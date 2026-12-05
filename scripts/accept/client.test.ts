@@ -58,14 +58,19 @@ test('AT-VER-1 an equal version with a newer serverNow is applied (guess/note co
   assert.ok(!f.offer(snap({ v: 4, serverNow: 9999 })), 'lower v never applies, whatever its clock')
   assert.ok(f.offer(snap({ v: 6, serverNow: 100 })), 'higher v always applies')
 })
-test('AT-VER-1 reveals merge idempotently even when the snapshot is rejected, and scores derive from them', () => {
+test('AT-VER-1 reveals merge idempotently even when the snapshot is rejected', () => {
   const f = new Feed()
-  const l0 = rev(0, 'x', [{ memberId: 'y', guessedId: 'x', correct: true }, { memberId: 'z', guessedId: 'y', correct: false }])
+  const l0 = rev(0, 'x', [{ memberId: 'y', guessedId: 'x', correct: true }])
   f.offer(snap({ v: 9, serverNow: 5 }), [l0])
-  f.offer(snap({ v: 3, serverNow: 1 }), [l0, rev(1, 'y', [{ memberId: 'x', guessedId: 'y', correct: true }])]) // stale snapshot, fresh layer 1 (layers are immutable once released, so a resend is identical)
+  f.offer(snap({ v: 3, serverNow: 1 }), [l0, rev(1, 'y')]) // stale snapshot, fresh layer 1 (layers are immutable once released, so a resend is identical)
   assert.equal(f.snap!.v, 9)
   assert.equal(f.reveals.size, 2)
-  assert.deepEqual(f.scores(), { y: { correct: 1, fooled: 0 }, x: { correct: 1, fooled: 1 } } /* z guessed wrong: no entry, as on the server */)
+})
+test('AT-KS-2 a note mood is remembered while its layer is live, for the keepsake', () => {
+  const f = new Feed()
+  f.offer(snap({ v: 3, state: 'GUESSING', layer: 1, note: { id: 'n', text: 't', mood: '💛' } }))
+  f.offer(snap({ v: 4, state: 'COLLECTING', note: null }))
+  assert.equal(f.moods.get(1), '💛')
 })
 test('sceneKey maps each server state to one screen and layer changes switch scene', () => {
   assert.equal(sceneKey(snap({ state: 'COLLECTING' })), 'collect')
