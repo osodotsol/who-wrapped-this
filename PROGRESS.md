@@ -1,0 +1,32 @@
+# PROGRESS
+
+## Budget
+Dev hours ≈ 5 of 13 (N1+N2 ≈1, N3/M1 ≈4). Credits 0/300 used (limit 30). Production deploys 0/1. Draft deploys 5 (all N1). Spend $0.
+
+## Log
+- **N1 (2026-12-04)** PASS with caveats. `evidence/N1-progress.md`, `n1-verdict.json`, `smoke-*`, `deploy-draft*.json`.
+- **N2 (2026-12-04)** Foundation docs + 4 skills; probe gated.
+- **N3 / M1 (2026-12-04)** Docs reconciled to the layered game; engine, HTTP layer, in-memory Blobs fake, 27 acceptance tests. **G1 passed locally.** Evidence: `evidence/g1-run-2026-12-04.log`, `evidence/g1-mutation-2026-12-04.md`. Code: `netlify/server/{index,app,probe}.ts`, `lib/{engine,store,rt,types,util}.ts`; tests `scripts/accept/` (`npm run test:g1`, `npm run typecheck`).
+  - Defects found by the new tests and fixed: (1) crash between last guess and early-reveal commit stalled a layer → `settle()` self-heals; (2) importing `index.ts` crashed without Blobs env → lazy store; (3) test-suite gap on abandoned note projections → test added, mutant caught.
+
+## Unresolved checks (close or accept before G4)
+1. ~~Remote probe still public~~ **CLOSED at G2** (deploys deleted). Was: (verified read-only 2026-12-04: `n1-draft*` aliases answer 200, site login protection off). They run the OLD probe with unauthenticated write/delete routes. Owner action: re-enable protection or delete `who-wrapped-this-n1`. The gated code is not deployed (no-deploy rule).
+2. **Real Blobs untested for the new code**: the adapter is type-checked against `@netlify/blobs` and mirrors N1 semantics, but the engine has only run on the in-memory fake. First real run = G2 draft (needs protection handled first).
+3. **Production deploy** untested; credit cost unknown (drafts 0).
+4. **Forced instance restart** unobserved (same alias redeploy reuses the instance); new-alias worked in N1.
+5. **WS limits** (duration/idle/concurrency on Free), **blob list latency** (snapshot does ~members+3 reads; results ≤ layers reads), **scheduled cleanup**: unmeasured.
+6. **Orphan rooms**: a create whose response is lost leaves an unreachable room that only expires if touched; no sweeper yet (bounded by 14-day TTL only if touched). Decide at M4 (index blob or scheduled function).
+7. **Ghost members**: a join whose response is lost *and never retried* leaves a member who can't guess; reveal then falls back to the guess timer. Acceptable; surfaced in UI as "waiting".
+8. **Rate limits are in-memory** (single instance, reset on restart); durable caps are the hard guard.
+9. **Billing page** eyeball by owner still pending.
+10. `smoke.mjs` only works against a target with the probe enabled; keep out of public deploys.
+
+- **M2 / G2 (2026-12-05)** WS hub (auth, per-layer synchronized reveals, resume), reconcile ticker, caches, sweeper/retention, probe gated and old public probe deleted, caps. 45/45 local tests, tsc clean. Real-Blobs draft runs: main, iso, two-instance, probe (evidence/g2-remote-*.json); parallel notes/guesses atomic on real service. Restart (draft3) PASS: redeploy mid-game, clients re-attach to new boot, every layer once, versions monotonic, no leaks; earlier two runs failed from a test-client keepalive gap (clients must ping ≤60 s; documented in API.md). Platform-initiated socket cut still unobserved. 0 production deploys, 0 credits used.
+  - Found+fixed on real draft: late reveals (cache), duplicate-note race (derived ids), duplicate hello frame, unauth lazy transitions.
+  - Open: start-vs-note race window only proven locally; caps phase and re-run of `main` on final build pending creation-budget refill; no production deploy yet (G4).
+
+- **M3 (2026-12-05)** Mobile-first UI built on the real contracts: landing, create, invite/join (recipient seat without a note), collect/wrap, waiting room, guess (hanging tags), synchronized countdown + ink stamp, finale (awards, scoreboard, memory wall), connection badge, reload recovery. No keepsake file (M4), no demo (M4), no deploy.
+  - Tests: `npm run test:g1` 67/67 (new: `client.test.ts` clock/version/connection/contrast/CSP, `m3.test.ts` recipient). UI: `scripts/ui-e2e.mjs` on `scripts/devserver.mjs`, 4 isolated headless-Chrome devices (3 at 360×640), full 4-layer game through the UI: see `evidence/m3-ui-*.json` + `evidence/m3-shots/`. Remote main regression: `evidence/g2-remote-main-m3-draft.json`.
+  - Findings: `netlify dev` rewrites Host so the same-origin guard 403s browsers (real draft verified fine, D34); guesses/notes never push (3 s sync, D31); `navigator.vibrate` logs a warning before a tap (gated).
+  - hidden-author-review (client): authors only from `reveals`; WebSocket frame scan 0 violations; no stamp/author in any DOM before the reveal; no console logging; no HTML parsing of user text.
+  - Open: physical phones (G3), frontend never served from the real platform yet (draft deploy needs your OK), fonts are system stacks (look varies by OS).

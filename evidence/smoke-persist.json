@@ -1,0 +1,50 @@
+{
+  "base": "https://n1-draft-b--who-wrapped-this-n1.netlify.app",
+  "room": "smoke-run2",
+  "at": "2026-12-04T21:54:10.558Z",
+  "results": [
+    {
+      "name": "health reachable",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "boot": "a913b66f-8687-4277-9130-46f252aeda40",
+        "bootAt": 1796421248615,
+        "uptimeMs": 4
+      }
+    },
+    {
+      "name": "instance restarted (boot id changed since main phase)",
+      "pass": true,
+      "detail": {
+        "before": "dad09653-9efc-4012-be47-a1f0a90834b7",
+        "now": "a913b66f-8687-4277-9130-46f252aeda40",
+        "uptimeMs": 4
+      }
+    },
+    {
+      "name": "persistence: blob state survived restart (3 msgs + reveal)",
+      "pass": true,
+      "detail": {
+        "msgs": [
+          {
+            "seq": 1,
+            "id": "735f5d40-8fae-4c29-99e3-e4712415a143",
+            "text": "secret-from-alice"
+          },
+          {
+            "seq": 2,
+            "id": "805ea6ac-fcb3-495f-9b0c-91dd2949934f",
+            "text": "secret-from-bob"
+          },
+          {
+            "seq": 3,
+            "id": "6a3768b4-f751-4b9e-b64e-c78c5fa893ad",
+            "text": "while-B-offline"
+          }
+        ],
+        "revealAt": 1796420966023
+      }
+    }
+  ]
+}

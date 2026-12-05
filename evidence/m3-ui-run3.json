@@ -1,0 +1,456 @@
+{
+  "base": "http://127.0.0.1:8898",
+  "at": "2026-12-05T04:23:17.769Z",
+  "results": [
+    {
+      "name": "home: h1 carries the accessible title",
+      "pass": true
+    },
+    {
+      "name": "a11y home: exactly one h1, controls named, no horizontal scroll",
+      "pass": true,
+      "detail": {
+        "h1": 1,
+        "unnamed": [],
+        "overflowX": 0
+      }
+    },
+    {
+      "name": "360px home: every control >= 44px",
+      "pass": true,
+      "detail": {
+        "controls": 2
+      }
+    },
+    {
+      "name": "keyboard: skip link is focusable and slides into view",
+      "pass": true
+    },
+    {
+      "name": "a11y create form: exactly one h1, controls named, no horizontal scroll",
+      "pass": true,
+      "detail": {
+        "h1": 1,
+        "unnamed": [],
+        "overflowX": 0
+      }
+    },
+    {
+      "name": "360px create form: every control >= 44px",
+      "pass": true,
+      "detail": {
+        "controls": 18
+      }
+    },
+    {
+      "name": "create: invite link carries room, code and the recipient name (client-side only)",
+      "pass": true,
+      "detail": "http://127.0.0.1:8898/#/j/…/VT0k8B1IaZk1?for=Sam"
+    },
+    {
+      "name": "create: session (token, invite, role=host) persisted for reload recovery",
+      "pass": true
+    },
+    {
+      "name": "a11y collect (host): exactly one h1, controls named, no horizontal scroll",
+      "pass": true,
+      "detail": {
+        "h1": 1,
+        "unnamed": [],
+        "overflowX": 0
+      }
+    },
+    {
+      "name": "360px collect (host): every control >= 44px",
+      "pass": true,
+      "detail": {
+        "controls": 16
+      }
+    },
+    {
+      "name": "join: invite page names the recipient",
+      "pass": true
+    },
+    {
+      "name": "join: recipient switch is a real checkbox the keyboard can reach",
+      "pass": true
+    },
+    {
+      "name": "recipient: no composer is offered (no note to write)",
+      "pass": true
+    },
+    {
+      "name": "a11y collect (recipient): exactly one h1, controls named, no horizontal scroll",
+      "pass": true,
+      "detail": {
+        "h1": 1,
+        "unnamed": [],
+        "overflowX": 0
+      }
+    },
+    {
+      "name": "a11y join: exactly one h1, controls named, no horizontal scroll",
+      "pass": true,
+      "detail": {
+        "h1": 1,
+        "unnamed": [],
+        "overflowX": 0
+      }
+    },
+    {
+      "name": "360px join: every control >= 44px",
+      "pass": true,
+      "detail": {
+        "controls": 5
+      }
+    },
+    {
+      "name": "collect: host start is disabled until 3 people and 3 notes exist",
+      "pass": true,
+      "detail": "Still needed: 2 more people and 3 more notes."
+    },
+    {
+      "name": "collect: your own note appears on your shelf",
+      "pass": true
+    },
+    {
+      "name": "a11y collect after wrapping: exactly one h1, controls named, no horizontal scroll",
+      "pass": true,
+      "detail": {
+        "h1": 1,
+        "unnamed": [],
+        "overflowX": 0
+      }
+    },
+    {
+      "name": "360px collect after wrapping: every control >= 44px",
+      "pass": true,
+      "detail": {
+        "controls": 16
+      }
+    },
+    {
+      "name": "collect: another device sees the new note count without a reload",
+      "pass": true,
+      "detail": "3,1"
+    },
+    {
+      "name": "hidden: nobody sees other people notes while collecting",
+      "pass": true
+    },
+    {
+      "name": "collect: a member with 0 notes still counts as crew (4 people, 4 notes)",
+      "pass": true,
+      "detail": "4,4"
+    },
+    {
+      "name": "layer 1: no stamp/author in any DOM before the reveal",
+      "pass": true
+    },
+    {
+      "name": "a11y guess: exactly one h1, controls named, no horizontal scroll",
+      "pass": true,
+      "detail": {
+        "h1": 1,
+        "unnamed": [],
+        "overflowX": 0
+      }
+    },
+    {
+      "name": "360px guess: every control >= 44px",
+      "pass": true,
+      "detail": {
+        "controls": 6
+      }
+    },
+    {
+      "name": "a11y guess (recipient): exactly one h1, controls named, no horizontal scroll",
+      "pass": true,
+      "detail": {
+        "h1": 1,
+        "unnamed": [],
+        "overflowX": 0
+      }
+    },
+    {
+      "name": "layer 1: Host may guess among the other 3 people, never themselves",
+      "pass": true,
+      "detail": [
+        "Sam",
+        "Bea",
+        "Cy"
+      ]
+    },
+    {
+      "name": "layer 1: Host selecting Bea marks it pressed",
+      "pass": true
+    },
+    {
+      "name": "progress: another device sees \"1 of 3 have locked\" without any push",
+      "pass": true,
+      "detail": "1 of 3 have locked a guess."
+    },
+    {
+      "name": "layer 1: Sam may guess among the other 3 people, never themselves",
+      "pass": true,
+      "detail": [
+        "Host",
+        "Bea",
+        "Cy"
+      ]
+    },
+    {
+      "name": "layer 1: Sam selecting Host marks it pressed",
+      "pass": true
+    },
+    {
+      "name": "layer 1: the author (Bea) is told to sit out and gets no guess controls",
+      "pass": true,
+      "detail": {
+        "author": true,
+        "tags": [],
+        "lock": false
+      }
+    },
+    {
+      "name": "layer 1: Cy may guess among the other 3 people, never themselves",
+      "pass": true,
+      "detail": [
+        "Host",
+        "Sam",
+        "Bea"
+      ]
+    },
+    {
+      "name": "layer 1: Cy selecting Host marks it pressed",
+      "pass": true
+    },
+    {
+      "name": "a11y countdown: exactly one h1, controls named, no horizontal scroll",
+      "pass": true,
+      "detail": {
+        "h1": 1,
+        "unnamed": [],
+        "overflowX": 0
+      }
+    },
+    {
+      "name": "layer 1: every device stamps \"Bea\" (the real author)",
+      "pass": true,
+      "detail": [
+        "Bea",
+        "Bea",
+        "Bea",
+        "Bea"
+      ]
+    },
+    {
+      "name": "layer 1: stamp lands within 250 ms across 4 devices",
+      "pass": true,
+      "detail": {
+        "spreadMs": 1,
+        "lateVsServerRevealAtMs": [
+          4,
+          7,
+          5,
+          4
+        ]
+      }
+    },
+    {
+      "name": "a11y stamped: exactly one h1, controls named, no horizontal scroll",
+      "pass": true,
+      "detail": {
+        "h1": 1,
+        "unnamed": [],
+        "overflowX": 0
+      }
+    },
+    {
+      "name": "360px stamped: every control >= 44px",
+      "pass": true,
+      "detail": {
+        "controls": 2
+      }
+    },
+    {
+      "name": "layer 1: verdict lists all 3 guessers",
+      "pass": true,
+      "detail": [
+        "Sam ✗ guessed Host",
+        "Host ✓ right",
+        "Cy ✗ guessed Host"
+      ]
+    },
+    {
+      "name": "layer 2: no stamp/author in any DOM before the reveal",
+      "pass": true
+    },
+    {
+      "name": "layer 2: the author (Host) is told to sit out and gets no guess controls",
+      "pass": true,
+      "detail": {
+        "author": true,
+        "tags": [],
+        "lock": false
+      }
+    },
+    {
+      "name": "layer 2: Sam may guess among the other 3 people, never themselves",
+      "pass": true,
+      "detail": [
+        "Host",
+        "Bea",
+        "Cy"
+      ]
+    },
+    {
+      "name": "reconnect: badge shows Reconnecting then Live again, on a new socket, same scene",
+      "pass": true,
+      "detail": [
+        "Reconnecting",
+        "Live",
+        "Reconnecting",
+        "Live"
+      ]
+    },
+    {
+      "name": "reconnect: still on the same gift",
+      "pass": true
+    },
+    {
+      "name": "offline: badge says Offline",
+      "pass": true
+    },
+    {
+      "name": "layer 2: Sam selecting Host marks it pressed",
+      "pass": true
+    },
+    {
+      "name": "layer 2: Bea may guess among the other 3 people, never themselves",
+      "pass": true,
+      "detail": [
+        "Host",
+        "Sam",
+        "Cy"
+      ]
+    },
+    {
+      "name": "layer 2: Bea selecting Sam marks it pressed",
+      "pass": true
+    },
+    {
+      "name": "layer 2: Cy may guess among the other 3 people, never themselves",
+      "pass": true,
+      "detail": [
+        "Host",
+        "Sam",
+        "Bea"
+      ]
+    },
+    {
+      "name": "layer 2: Cy selecting Host marks it pressed",
+      "pass": true
+    },
+    {
+      "name": "layer 2: every device stamps \"Host\" (the real author)",
+      "pass": true,
+      "detail": [
+        "Host",
+        "Host",
+        "Host",
+        "Host"
+      ]
+    },
+    {
+      "name": "layer 2: stamp lands within 250 ms across 4 devices",
+      "pass": true,
+      "detail": {
+        "spreadMs": 1,
+        "lateVsServerRevealAtMs": [
+          20,
+          21,
+          18,
+          19
+        ]
+      }
+    },
+    {
+      "name": "layer 2: verdict lists all 3 guessers",
+      "pass": true,
+      "detail": [
+        "Bea ✗ guessed Sam",
+        "Sam ✓ right",
+        "Cy ✓ right"
+      ]
+    },
+    {
+      "name": "layer 3: no stamp/author in any DOM before the reveal",
+      "pass": true
+    },
+    {
+      "name": "layer 3: Host may guess among the other 3 people, never themselves",
+      "pass": true,
+      "detail": [
+        "Sam",
+        "Bea",
+        "Cy"
+      ]
+    },
+    {
+      "name": "layer 3: Host selecting Cy marks it pressed",
+      "pass": true
+    },
+    {
+      "name": "layer 3: Sam may guess among the other 3 people, never themselves",
+      "pass": true,
+      "detail": [
+        "Host",
+        "Bea",
+        "Cy"
+      ]
+    },
+    {
+      "name": "layer 3: Sam selecting Host marks it pressed",
+      "pass": true
+    },
+    {
+      "name": "layer 3: Bea may guess among the other 3 people, never themselves",
+      "pass": true,
+      "detail": [
+        "Host",
+        "Sam",
+        "Cy"
+      ]
+    },
+    {
+      "name": "layer 3: Bea selecting Cy marks it pressed",
+      "pass": true
+    },
+    {
+      "name": "e2e completed without exception",
+      "pass": false,
+      "detail": "Error: eval failed: TypeError: Cannot read properties of null (reading 'hidden')\n    at <anonymous>:1:57 :: ({author:!document.querySelector('[data-t=author-note]').hidden,tags:[...document.querySelectorAll('[data-t=tag]')].map(\n    at Object.eval (file:///c:/Users/USER/netlify-unwrapped/scripts/cdp.mjs:56:41)\n    at async file:///c:/Users/USER/netlify-unwrapped/scripts/ui-e2e.mjs:144:21"
+    }
+  ],
+  "notes": {
+    "layer1": {
+      "spreadMs": 1,
+      "lateVsRevealAtMs": [
+        4,
+        7,
+        5,
+        4
+      ]
+    },
+    "layer2": {
+      "spreadMs": 1,
+      "lateVsRevealAtMs": [
+        20,
+        21,
+        18,
+        19
+      ]
+    }
+  }
+}

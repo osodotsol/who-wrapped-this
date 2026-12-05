@@ -1,0 +1,18 @@
+{
+  "phase": "caps",
+  "A": "https://n1-draft--who-wrapped-this-n1.netlify.app",
+  "B": "",
+  "at": "2026-12-04T23:55:24.551Z",
+  "results": [
+    {
+      "name": "per-IP room creation limit answers 429 with retryAfterMs",
+      "pass": true,
+      "detail": {
+        "createdBeforeLimit": 5,
+        "status": 429,
+        "retryAfterMs": 716514
+      }
+    }
+  ],
+  "notes": []
+}

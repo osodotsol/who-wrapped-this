@@ -1,0 +1,39 @@
+# G1 acceptance run 2026-12-04T22:29:46Z node v24.23.0 (in-process, in-memory Blobs fake mirroring N1-observed semantics)
+AT-CRASH-1: 110 crash points exercised (55 writes x before/after)
+✔ AT-CRASH-1 baseline game, then crash before/after every mutating write (1929.2364ms)
+✔ AT-CRASH-1 delete and expiry purge are resumable (47.2132ms)
+✔ AT-CRASH-1 a note whose commit landed but whose projection never happened (client gone) still enters the game (7.5191ms)
+✔ AT-CAS-1 create-once, CAS, missing-key and races (11.4014ms)
+✔ AT-ST-1 out-of-state calls are rejected with 409 (97.7294ms)
+✔ AT-ST-1 start requires >=3 members and >=3 notes (11.4487ms)
+✔ AT-ST-1 full layered game: unwrap -> guess -> synchronized reveal -> hold, repeated, then FINALE (66.0345ms)
+✔ AT-ST-1 no one acts: timers alone advance every layer (lazy catch-up, no host needed) (12.4711ms)
+✔ AT-ST-1 outage: one request after hours of silence resumes with a fresh reveal countdown, then fresh layer windows (7.2915ms)
+✔ AT-ST-1 race: 5 parallel starts + 4 late notes -> one consistent order; every acked note is in it (15.4389ms)
+✔ AT-ST-1 expiry: purge after TTL, 410 then 404, storage empty (4.4721ms)
+✔ AT-ST-1 host delete (9.5441ms)
+✔ AT-AUTH-1 missing / forged / cross-room / query tokens are rejected; roles come from the server (17.0616ms)
+✔ AT-AUTH-1 join idempotency rotates the token for the same member (lost-response recovery) (6.1471ms)
+✔ AT-GU-1 one locked guess per member per layer; own note, self, unknown, stale and late guesses refused (16.5446ms)
+✔ AT-GU-1 everyone guessed -> reveal starts immediately and is graded at revealAt (10.2345ms)
+✔ AT-RL-1 rate limits answer 429 with retryAfterMs and recover (10.5696ms)
+✔ AT-RL-1 durable caps: 30 members, 3 notes/member, text/body/nickname sizes (63.2729ms)
+✔ AT-RL-1 note idempotency: a retried note is not duplicated and does not use a second slot (10.0007ms)
+✔ AT-PROBE-1 probe mutation routes are disabled unless N1_PROBE_ENABLED=1 (21.7986ms)
+✔ AT-HA-1 no author reaches any role/surface before its layer is revealed; future note text stays hidden (272.8372ms)
+✔ AT-HA-1 storage: public projections hold no member ids; listing note/ yields only random note ids (11.4816ms)
+✔ AT-HA-2 layer order is server-shuffled: independent of note creation order and member order (50.7306ms)
+✔ AT-HA-2 the host has no extra read power over authorship (7.4953ms)
+✔ AT-HA-2 internal errors never echo keys, ids, text or tokens (8.8403ms)
+✔ AT-RT-0 timed reveals are pushed by the server clock without any polling (1717.6187ms)
+✔ AT-RT-0 an instance restart is repaired by the first touch: the room is re-armed and finishes (1476.6804ms)
+ℹ tests 27
+ℹ suites 0
+ℹ pass 27
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10536.8887
+
+tsc: ok

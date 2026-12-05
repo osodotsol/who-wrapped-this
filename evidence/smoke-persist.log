@@ -1,0 +1,4 @@
+PASS health reachable {"ok":true,"boot":"a913b66f-8687-4277-9130-46f252aeda40","bootAt":1796421248615,"uptimeMs":4}
+PASS instance restarted (boot id changed since main phase) {"before":"dad09653-9efc-4012-be47-a1f0a90834b7","now":"a913b66f-8687-4277-9130-46f252aeda40","uptimeMs":4}
+PASS persistence: blob state survived restart (3 msgs + reveal) {"msgs":[{"seq":1,"id":"735f5d40-8fae-4c29-99e3-e4712415a143","text":"secret-from-alice"},{"seq":2,"id":"805ea6ac-fcb3-495f-9b0c-91dd294
+ALL PASS

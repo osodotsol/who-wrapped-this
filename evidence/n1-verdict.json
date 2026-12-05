@@ -1,0 +1,1 @@
+{"verdict":"PASS with caveats","tests_passed":"6/6","credits_used":0,"prod_deploys":0,"caveats":["onlyIfMatch on missing key throws 404","clock skew requires server-time offset","same-branch redeploy does not restart instance","TypeScript must stay <7 for netlify-cli"]}

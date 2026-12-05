@@ -1,0 +1,367 @@
+{
+  "phase": "main",
+  "A": "https://n1-draft--who-wrapped-this-n1.netlify.app",
+  "B": "",
+  "at": "2026-12-04T23:23:05.624Z",
+  "results": [
+    {
+      "name": "health https://n1-draft--who-wrapped-this-n1.netlify.app",
+      "pass": true,
+      "detail": {
+        "boot": "c30f2880",
+        "build": "g2-a"
+      }
+    },
+    {
+      "name": "probe route /api/cas?t=1 -> 404 on n1-draft--who-wrapped-this-n1.netlify.app",
+      "pass": true,
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "name": "probe route /api/state?room=x -> 404 on n1-draft--who-wrapped-this-n1.netlify.app",
+      "pass": true,
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "name": "probe route /api/author?room=x -> 404 on n1-draft--who-wrapped-this-n1.netlify.app",
+      "pass": true,
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "name": "probe route /api/cleanup?room=zz-none -> 404 on n1-draft--who-wrapped-this-n1.netlify.app",
+      "pass": true,
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "name": "probe route /ws -> 404 on n1-draft--who-wrapped-this-n1.netlify.app",
+      "pass": true,
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "name": "room created, 3 joined (idempotency-keyed)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "4 sockets authenticated and received full state",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "real Blobs: 6 parallel notes by one member -> exactly 3 stored (atomic per-member cap)",
+      "pass": true,
+      "detail": [
+        201,
+        409,
+        409,
+        201,
+        409,
+        201
+      ]
+    },
+    {
+      "name": "retried note with the same Idempotency-Key -> one note",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "parallel starts: no 5xx, at least one 200",
+      "pass": true,
+      "detail": [
+        409,
+        409,
+        409,
+        200,
+        409
+      ]
+    },
+    {
+      "name": "every acked note is exactly one layer (none lost, none duplicated)",
+      "pass": true,
+      "detail": {
+        "layerCount": 7,
+        "expected": 7,
+        "lateAcked": 0,
+        "lateClosed": 3
+      }
+    },
+    {
+      "name": "late note refused cleanly",
+      "pass": true,
+      "detail": {
+        "error": "wrong_state",
+        "state": "GUESSING"
+      }
+    },
+    {
+      "name": "late note refused cleanly",
+      "pass": true,
+      "detail": {
+        "error": "wrong_state",
+        "state": "GUESSING"
+      }
+    },
+    {
+      "name": "late note refused cleanly",
+      "pass": true,
+      "detail": {
+        "error": "wrong_state",
+        "state": "GUESSING"
+      }
+    },
+    {
+      "name": "real Blobs: 10 parallel duplicate guesses -> exactly one 200, rest already_guessed",
+      "pass": true,
+      "detail": [
+        200,
+        409,
+        409,
+        409,
+        409,
+        409,
+        409,
+        409,
+        409,
+        409
+      ]
+    },
+    {
+      "name": "main: every layer graded with the real author",
+      "pass": true,
+      "detail": {
+        "layers": 7
+      }
+    },
+    {
+      "name": "main: P0 received every layer exactly once",
+      "pass": true,
+      "detail": {
+        "got": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "name": "main: P1 received every layer exactly once",
+      "pass": true,
+      "detail": {
+        "got": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "name": "main: P3 received every layer exactly once",
+      "pass": true,
+      "detail": {
+        "got": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "name": "main: P2-resumed received every layer exactly once",
+      "pass": true,
+      "detail": {
+        "got": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      }
+    },
+    {
+      "name": "main: scores account for every graded guess",
+      "pass": true,
+      "detail": {
+        "total": 21
+      }
+    },
+    {
+      "name": "resume: reconnected socket got full state + every layer revealed while away",
+      "pass": true,
+      "detail": {
+        "upTo": 1,
+        "got": [
+          0,
+          1
+        ]
+      }
+    },
+    {
+      "name": "resume: dropped + resumed socket together saw every layer, no gap",
+      "pass": true,
+      "detail": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "name": "main: no author or future note text in any of 90 frames across 5 clients",
+      "pass": true,
+      "detail": {
+        "violations": 0
+      }
+    },
+    {
+      "name": "main: reveal reached all 3 clients within 400 ms of each other on every layer",
+      "pass": true,
+      "detail": {
+        "spreadsMs": [
+          1,
+          0,
+          1,
+          25,
+          170,
+          0,
+          0
+        ]
+      }
+    },
+    {
+      "name": "main: no client got a reveal before revealAt (250 ms clock-estimate tolerance)",
+      "pass": true,
+      "detail": {
+        "earlyByMs": [
+          -208,
+          -322,
+          -514,
+          -462,
+          -2076,
+          -2884,
+          -510
+        ]
+      }
+    },
+    {
+      "name": "versions never go backwards on any socket",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "WS cap: 6th connection of one member is closed 4429",
+      "pass": true,
+      "detail": [
+        4429
+      ]
+    },
+    {
+      "name": "WS: forged token -> 4401, no state",
+      "pass": true,
+      "detail": [
+        4401
+      ]
+    },
+    {
+      "name": "WS: oversize frame closes the socket",
+      "pass": true,
+      "detail": [
+        1009
+      ]
+    },
+    {
+      "name": "WS: no auth within 5 s -> 4408",
+      "pass": true,
+      "detail": [
+        4408
+      ]
+    },
+    {
+      "name": "WS: flood (60 frames at once) -> 4429",
+      "pass": true,
+      "detail": [
+        4429
+      ]
+    },
+    {
+      "name": "WS: mutations refused (use_http)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "WS: foreign Origin refused before upgrade (403)",
+      "pass": true,
+      "detail": 403
+    },
+    {
+      "name": "WS: plain GET -> 426",
+      "pass": true,
+      "detail": 426
+    }
+  ],
+  "notes": [
+    {
+      "lateNotesAcked": 0,
+      "lateNotesClosed": 3
+    },
+    {
+      "label": "main",
+      "spreadsMs": [
+        1,
+        0,
+        1,
+        25,
+        170,
+        0,
+        0
+      ],
+      "earlyByMs": [
+        -208,
+        -322,
+        -514,
+        -462,
+        -2076,
+        -2884,
+        -510
+      ]
+    },
+    {
+      "layerTexts": [
+        "NOTE-P1-0-qz",
+        "NOTE-P1-5-qz",
+        "NOTE-P2-0-qz",
+        "NOTE-P0-0-qz",
+        "NOTE-P1-3-qz",
+        "NOTE-IDEM-qz",
+        "NOTE-P3-0-qz"
+      ]
+    }
+  ]
+}

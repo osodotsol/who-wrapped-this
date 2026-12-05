@@ -1,0 +1,52 @@
+{
+  "phase": "probe",
+  "A": "http://localhost:8877",
+  "B": "",
+  "at": "2026-12-04T23:01:45.934Z",
+  "results": [
+    {
+      "name": "health http://localhost:8877",
+      "pass": true,
+      "detail": {
+        "boot": "f1375a22",
+        "build": "g2-a"
+      }
+    },
+    {
+      "name": "probe route /api/cas?t=1 -> 404 on localhost:8877",
+      "pass": true,
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "name": "probe route /api/state?room=x -> 404 on localhost:8877",
+      "pass": true,
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "name": "probe route /api/author?room=x -> 404 on localhost:8877",
+      "pass": true,
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "name": "probe route /api/cleanup?room=zz-none -> 404 on localhost:8877",
+      "pass": true,
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "name": "probe route /ws -> 404 on localhost:8877",
+      "pass": true,
+      "detail": {
+        "status": 404
+      }
+    }
+  ],
+  "notes": []
+}

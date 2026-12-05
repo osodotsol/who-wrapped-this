@@ -1,0 +1,53 @@
+{
+  "base": "http://localhost:8899",
+  "at": "2026-12-05T04:18:11.893Z",
+  "results": [
+    {
+      "name": "home: h1 carries the accessible title",
+      "pass": true
+    },
+    {
+      "name": "a11y home: exactly one h1, controls named, no horizontal scroll",
+      "pass": true,
+      "detail": {
+        "h1": 1,
+        "unnamed": [],
+        "overflowX": 0
+      }
+    },
+    {
+      "name": "360px home: every control >= 44px",
+      "pass": true,
+      "detail": {
+        "controls": 2
+      }
+    },
+    {
+      "name": "keyboard: Tab reaches the skip link first",
+      "pass": false,
+      "detail": "btn primary big"
+    },
+    {
+      "name": "a11y create form: exactly one h1, controls named, no horizontal scroll",
+      "pass": false,
+      "detail": {
+        "h1": 1,
+        "unnamed": [],
+        "overflowX": 32
+      }
+    },
+    {
+      "name": "360px create form: every control >= 44px",
+      "pass": true,
+      "detail": {
+        "controls": 18
+      }
+    },
+    {
+      "name": "e2e completed without exception",
+      "pass": false,
+      "detail": "Error: timeout waiting for collect scene after create\n    at Object.waitFor (file:///c:/Users/USER/netlify-unwrapped/scripts/cdp.mjs:62:17)\n    at async file:///c:/Users/USER/netlify-unwrapped/scripts/ui-e2e.mjs:64:3"
+    }
+  ],
+  "notes": {}
+}

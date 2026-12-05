@@ -1,0 +1,77 @@
+{
+  "phase": "restart",
+  "A": "https://n1-draft--who-wrapped-this-n1.netlify.app",
+  "B": "",
+  "at": "2026-12-04T23:51:26.095Z",
+  "results": [
+    {
+      "name": "phase restart completed without exception",
+      "pass": false,
+      "detail": "timeout waiting for finale (survives a redeploy)"
+    }
+  ],
+  "notes": [
+    {
+      "timeout": true,
+      "room": "uHTZBx0WSfRngZg7Tn2iTw",
+      "restState": {
+        "v": 10,
+        "state": "REVEALING",
+        "layer": 2
+      },
+      "boots": [
+        {
+          "t": 1796427802934,
+          "boot": "51226e27-37c5-4b32-922f-a99d4fb96f3b",
+          "build": "g2-b"
+        },
+        {
+          "t": 1796427837067,
+          "boot": "557e756c-d8a5-4ca0-9901-8739c3fd9f6f",
+          "build": "g2-c"
+        }
+      ],
+      "clients": [
+        {
+          "closes": [
+            {
+              "code": 4408,
+              "reason": "idle",
+              "t": 1796427921118
+            }
+          ],
+          "frames": 10,
+          "lastV": 9,
+          "lastState": "GUESSING",
+          "lastFinale": false
+        },
+        {
+          "closes": [
+            {
+              "code": 4408,
+              "reason": "idle",
+              "t": 1796427922309
+            }
+          ],
+          "frames": 10,
+          "lastV": 9,
+          "lastState": "GUESSING",
+          "lastFinale": false
+        },
+        {
+          "closes": [
+            {
+              "code": 4408,
+              "reason": "idle",
+              "t": 1796427922309
+            }
+          ],
+          "frames": 10,
+          "lastV": 9,
+          "lastState": "GUESSING",
+          "lastFinale": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "phase": "main",
+  "A": "http://localhost:8877",
+  "B": "",
+  "at": "2026-12-04T23:10:04.981Z",
+  "results": [
+    {
+      "name": "health http://localhost:8877",
+      "pass": true,
+      "detail": {
+        "boot": "160ffb74",
+        "build": "g2-a"
+      }
+    },
+    {
+      "name": "probe route /api/cas?t=1 -> 404 on localhost:8877",
+      "pass": true,
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "name": "probe route /api/state?room=x -> 404 on localhost:8877",
+      "pass": true,
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "name": "probe route /api/author?room=x -> 404 on localhost:8877",
+      "pass": true,
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "name": "probe route /api/cleanup?room=zz-none -> 404 on localhost:8877",
+      "pass": true,
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "name": "probe route /ws -> 404 on localhost:8877",
+      "pass": true,
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "name": "room created, 3 joined (idempotency-keyed)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "4 sockets authenticated and received full state",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "real Blobs: 6 parallel notes by one member -> exactly 3 stored (atomic per-member cap)",
+      "pass": false,
+      "detail": [
+        409,
+        409,
+        201,
+        201,
+        201,
+        201
+      ]
+    },
+    {
+      "name": "retried note with the same Idempotency-Key -> one note",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "parallel starts: no 5xx, at least one 200",
+      "pass": true,
+      "detail": [
+        200,
+        409,
+        409,
+        409,
+        409
+      ]
+    },
+    {
+      "name": "every acked note is exactly one layer (none lost, none duplicated)",
+      "pass": false,
+      "detail": {
+        "layerCount": 17,
+        "expected": 10,
+        "lateAcked": 3,
+        "lateClosed": 0
+      }
+    },
+    {
+      "name": "real Blobs: 10 parallel duplicate guesses -> exactly one 200, rest already_guessed",
+      "pass": true,
+      "detail": [
+        200,
+        409,
+        409,
+        409,
+        409,
+        409,
+        409,
+        409,
+        409,
+        409
+      ]
+    },
+    {
+      "name": "phase main completed without exception",
+      "pass": false,
+      "detail": "timeout waiting for reveal of layer 8 on all live clients"
+    }
+  ],
+  "notes": [
+    {
+      "lateNotesAcked": 3,
+      "lateNotesClosed": 0
+    }
+  ]
+}

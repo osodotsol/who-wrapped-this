@@ -1,0 +1,14 @@
+{
+  "phase": "restart",
+  "A": "https://n1-draft--who-wrapped-this-n1.netlify.app",
+  "B": "",
+  "at": "2026-12-04T23:42:46.561Z",
+  "results": [
+    {
+      "name": "phase restart completed without exception",
+      "pass": false,
+      "detail": "timeout waiting for finale (survives a redeploy)"
+    }
+  ],
+  "notes": []
+}

@@ -1,0 +1,13 @@
+PASS health reachable {"ok":true,"boot":"dad09653-9efc-4012-be47-a1f0a90834b7","bootAt":1796420908922,"uptimeMs":4}
+PASS blob onlyIfNew: 1st write succeeds, 2nd rejected {"firstNew":true,"secondNew":false,"matchFresh":true,"matchStale":false,"matchOnMissing":false,"missingErr":"Netlify Blobs has generated an internal error (404 status code): <?xml version=\"","final":{"v":3}}
+PASS blob onlyIfMatch: fresh etag ok, stale etag rejected, bogus on missing rejected {"firstNew":true,"secondNew":false,"matchFresh":true,"matchStale":false,"matchOnMissing":false,"missingErr":"Netlify Blobs has generated an internal error (404 status code): <?xml version=\"","final":{"v":3}}
+PASS 3 clients connect over WebSocket, receive hello {"boot":"dad09653-9efc-4012-be47-a1f0a90834b7"}
+PASS multi-client broadcast: all clients got both messages [2,2,2]
+PASS hidden author: no author in any WS traffic pre-reveal {"leak":null}
+PASS hidden author: HTTP state has no author {"msgs":[{"seq":1,"id":"a9a8a412-a12c-4796-a28b-88c499313863","text":"secret-from-alice"},{"seq":2,"id":"2979f476-9659-46ed-9513-1525c4f1aab5","text":"secret-from-bob"}],"revealAt":null}
+PASS hidden author: /api/author refused (403) pre-reveal {"status":403,"body":{"error":"hidden until reveal"}}
+PASS synchronized reveal: all clients receive identical reveal time (double-trigger idempotent) {"at":1796420919428,"serverNow":1796420917460}
+PASS hidden author: still refused before reveal time elapses 403
+FAIL authors available after reveal time {"error":"hidden until reveal"}
+PASS reconnect: B recovers full state incl. message sent while offline + reveal time {"msgs":3,"revealAt":1796420919428}
+SOME FAIL

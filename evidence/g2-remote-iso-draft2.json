@@ -1,0 +1,98 @@
+{
+  "phase": "iso",
+  "A": "https://n1-draft--who-wrapped-this-n1.netlify.app",
+  "B": "",
+  "at": "2026-12-04T23:33:31.696Z",
+  "results": [
+    {
+      "name": "room X token on room Y socket -> 4401, nothing leaked",
+      "pass": true,
+      "detail": [
+        {
+          "code": 4401,
+          "reason": "unauthorized",
+          "t": 1796427181851
+        }
+      ]
+    },
+    {
+      "name": "room X token on room Y over HTTP -> 401 (state + results)",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "room Y sockets received nothing while room X ran a whole game",
+      "pass": true,
+      "detail": [
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "room Y still COLLECTING",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "room X reveals contain only room X notes",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "iso: every layer graded with the real author",
+      "pass": true,
+      "detail": {
+        "layers": 3
+      }
+    },
+    {
+      "name": "iso: XP0 received every layer exactly once",
+      "pass": true,
+      "detail": {
+        "got": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "name": "iso: XP1 received every layer exactly once",
+      "pass": true,
+      "detail": {
+        "got": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "name": "iso: XP2 received every layer exactly once",
+      "pass": true,
+      "detail": {
+        "got": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "name": "iso: scores account for every graded guess",
+      "pass": true,
+      "detail": {
+        "total": 6
+      }
+    },
+    {
+      "name": "iso: no author or future note text in any of 36 frames across 3 clients",
+      "pass": true,
+      "detail": {
+        "violations": 0
+      }
+    }
+  ],
+  "notes": []
+}

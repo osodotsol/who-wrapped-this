@@ -1,0 +1,140 @@
+{
+  "phase": "two",
+  "A": "https://n1-draft--who-wrapped-this-n1.netlify.app",
+  "B": "https://n1-draft-b--who-wrapped-this-n1.netlify.app",
+  "at": "2026-12-04T23:34:28.640Z",
+  "results": [
+    {
+      "name": "two distinct instances (different boot ids)",
+      "pass": true,
+      "detail": {
+        "a": "916aa43e",
+        "b": "a1ebd177"
+      }
+    },
+    {
+      "name": "both instances serve identical results",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "stale CAS on real Blobs: final v == 3 + 3*4: every transition committed exactly once across two live instances",
+      "pass": true,
+      "detail": {
+        "vA": 15,
+        "vB": 15,
+        "expected": 15
+      }
+    },
+    {
+      "name": "two: every layer graded with the real author",
+      "pass": true,
+      "detail": {
+        "layers": 4
+      }
+    },
+    {
+      "name": "two: P0 received every layer exactly once",
+      "pass": true,
+      "detail": {
+        "got": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "two: P1 received every layer exactly once",
+      "pass": true,
+      "detail": {
+        "got": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "two: P2 received every layer exactly once",
+      "pass": true,
+      "detail": {
+        "got": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "two: P3 received every layer exactly once",
+      "pass": true,
+      "detail": {
+        "got": [
+          0,
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "name": "two: scores account for every graded guess",
+      "pass": true,
+      "detail": {
+        "total": 12
+      }
+    },
+    {
+      "name": "two: no author or future note text in any of 58 frames across 4 clients",
+      "pass": true,
+      "detail": {
+        "violations": 0
+      }
+    },
+    {
+      "name": "two: reveal reached all 4 clients within 400 ms of each other on every layer",
+      "pass": true,
+      "detail": {
+        "spreadsMs": [
+          66,
+          1,
+          3,
+          47
+        ]
+      }
+    },
+    {
+      "name": "two: no client got a reveal before revealAt (250 ms clock-estimate tolerance)",
+      "pass": true,
+      "detail": {
+        "earlyByMs": [
+          -187,
+          -304,
+          -232,
+          -176
+        ]
+      }
+    }
+  ],
+  "notes": [
+    {
+      "label": "two",
+      "spreadsMs": [
+        66,
+        1,
+        3,
+        47
+      ],
+      "earlyByMs": [
+        -187,
+        -304,
+        -232,
+        -176
+      ]
+    }
+  ]
+}

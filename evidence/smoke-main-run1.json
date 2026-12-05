@@ -1,0 +1,127 @@
+{
+  "base": "https://n1-draft--who-wrapped-this-n1.netlify.app",
+  "room": "smoke-2026-12-04",
+  "at": "2026-12-04T21:48:43.370Z",
+  "results": [
+    {
+      "name": "health reachable",
+      "pass": true,
+      "detail": {
+        "ok": true,
+        "boot": "dad09653-9efc-4012-be47-a1f0a90834b7",
+        "bootAt": 1796420908922,
+        "uptimeMs": 4
+      }
+    },
+    {
+      "name": "blob onlyIfNew: 1st write succeeds, 2nd rejected",
+      "pass": true,
+      "detail": {
+        "firstNew": true,
+        "secondNew": false,
+        "matchFresh": true,
+        "matchStale": false,
+        "matchOnMissing": false,
+        "missingErr": "Netlify Blobs has generated an internal error (404 status code): <?xml version=\"",
+        "final": {
+          "v": 3
+        }
+      }
+    },
+    {
+      "name": "blob onlyIfMatch: fresh etag ok, stale etag rejected, bogus on missing rejected",
+      "pass": true,
+      "detail": {
+        "firstNew": true,
+        "secondNew": false,
+        "matchFresh": true,
+        "matchStale": false,
+        "matchOnMissing": false,
+        "missingErr": "Netlify Blobs has generated an internal error (404 status code): <?xml version=\"",
+        "final": {
+          "v": 3
+        }
+      }
+    },
+    {
+      "name": "3 clients connect over WebSocket, receive hello",
+      "pass": true,
+      "detail": {
+        "boot": "dad09653-9efc-4012-be47-a1f0a90834b7"
+      }
+    },
+    {
+      "name": "multi-client broadcast: all clients got both messages",
+      "pass": true,
+      "detail": [
+        2,
+        2,
+        2
+      ]
+    },
+    {
+      "name": "hidden author: no author in any WS traffic pre-reveal",
+      "pass": true,
+      "detail": {
+        "leak": null
+      }
+    },
+    {
+      "name": "hidden author: HTTP state has no author",
+      "pass": true,
+      "detail": {
+        "msgs": [
+          {
+            "seq": 1,
+            "id": "a9a8a412-a12c-4796-a28b-88c499313863",
+            "text": "secret-from-alice"
+          },
+          {
+            "seq": 2,
+            "id": "2979f476-9659-46ed-9513-1525c4f1aab5",
+            "text": "secret-from-bob"
+          }
+        ],
+        "revealAt": null
+      }
+    },
+    {
+      "name": "hidden author: /api/author refused (403) pre-reveal",
+      "pass": true,
+      "detail": {
+        "status": 403,
+        "body": {
+          "error": "hidden until reveal"
+        }
+      }
+    },
+    {
+      "name": "synchronized reveal: all clients receive identical reveal time (double-trigger idempotent)",
+      "pass": true,
+      "detail": {
+        "at": 1796420919428,
+        "serverNow": 1796420917460
+      }
+    },
+    {
+      "name": "hidden author: still refused before reveal time elapses",
+      "pass": true,
+      "detail": 403
+    },
+    {
+      "name": "authors available after reveal time",
+      "pass": false,
+      "detail": {
+        "error": "hidden until reveal"
+      }
+    },
+    {
+      "name": "reconnect: B recovers full state incl. message sent while offline + reveal time",
+      "pass": true,
+      "detail": {
+        "msgs": 3,
+        "revealAt": 1796420919428
+      }
+    }
+  ]
+}

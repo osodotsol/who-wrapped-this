@@ -1,0 +1,95 @@
+{
+  "phase": "probe",
+  "A": "https://n1-draft--who-wrapped-this-n1.netlify.app",
+  "B": "https://n1-draft-b--who-wrapped-this-n1.netlify.app",
+  "at": "2026-12-04T23:20:46.438Z",
+  "results": [
+    {
+      "name": "health https://n1-draft--who-wrapped-this-n1.netlify.app",
+      "pass": true,
+      "detail": {
+        "boot": "c30f2880",
+        "build": "g2-a"
+      }
+    },
+    {
+      "name": "probe route /api/cas?t=1 -> 404 on n1-draft--who-wrapped-this-n1.netlify.app",
+      "pass": true,
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "name": "probe route /api/state?room=x -> 404 on n1-draft--who-wrapped-this-n1.netlify.app",
+      "pass": true,
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "name": "probe route /api/author?room=x -> 404 on n1-draft--who-wrapped-this-n1.netlify.app",
+      "pass": true,
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "name": "probe route /api/cleanup?room=zz-none -> 404 on n1-draft--who-wrapped-this-n1.netlify.app",
+      "pass": true,
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "name": "probe route /ws -> 404 on n1-draft--who-wrapped-this-n1.netlify.app",
+      "pass": true,
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "name": "health https://n1-draft-b--who-wrapped-this-n1.netlify.app",
+      "pass": true,
+      "detail": {
+        "boot": "256dfac7",
+        "build": "g2-a"
+      }
+    },
+    {
+      "name": "probe route /api/cas?t=1 -> 404 on n1-draft-b--who-wrapped-this-n1.netlify.app",
+      "pass": true,
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "name": "probe route /api/state?room=x -> 404 on n1-draft-b--who-wrapped-this-n1.netlify.app",
+      "pass": true,
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "name": "probe route /api/author?room=x -> 404 on n1-draft-b--who-wrapped-this-n1.netlify.app",
+      "pass": true,
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "name": "probe route /api/cleanup?room=zz-none -> 404 on n1-draft-b--who-wrapped-this-n1.netlify.app",
+      "pass": true,
+      "detail": {
+        "status": 404
+      }
+    },
+    {
+      "name": "probe route /ws -> 404 on n1-draft-b--who-wrapped-this-n1.netlify.app",
+      "pass": true,
+      "detail": {
+        "status": 404
+      }
+    }
+  ],
+  "notes": []
+}

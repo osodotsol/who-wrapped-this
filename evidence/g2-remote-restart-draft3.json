@@ -1,0 +1,129 @@
+{
+  "phase": "restart",
+  "A": "https://n1-draft--who-wrapped-this-n1.netlify.app",
+  "B": "",
+  "at": "2026-12-04T23:55:07.746Z",
+  "results": [
+    {
+      "name": "instance replaced during the game (boot id changed)",
+      "pass": true,
+      "detail": [
+        {
+          "boot": "557e756c",
+          "build": "g2-c"
+        },
+        {
+          "boot": "8e68ddca",
+          "build": "g2-d"
+        }
+      ]
+    },
+    {
+      "name": "sockets were cut and reconnected on their own",
+      "pass": true,
+      "detail": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "name": "restart: every layer graded with the real author",
+      "pass": true,
+      "detail": {
+        "layers": 3
+      }
+    },
+    {
+      "name": "restart: P0 received every layer exactly once",
+      "pass": true,
+      "detail": {
+        "got": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "name": "restart: P1 received every layer exactly once",
+      "pass": true,
+      "detail": {
+        "got": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "name": "restart: P2 received every layer exactly once",
+      "pass": true,
+      "detail": {
+        "got": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "name": "restart: scores account for every graded guess",
+      "pass": true,
+      "detail": {
+        "total": 0
+      }
+    },
+    {
+      "name": "restart: no author or future note text in any of 39 frames across 3 clients",
+      "pass": true,
+      "detail": {
+        "violations": 0
+      }
+    },
+    {
+      "name": "versions never go backwards across the instance switch",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "notes": [
+    {
+      "boots": [
+        {
+          "t": 1796428332265,
+          "boot": "557e756c-d8a5-4ca0-9901-8739c3fd9f6f",
+          "build": "g2-c"
+        },
+        {
+          "t": 1796428359918,
+          "boot": "8e68ddca-a1e3-4bd8-8ffc-cf7c6512c84f",
+          "build": "g2-d"
+        }
+      ],
+      "closes": [
+        [
+          {
+            "code": 1000,
+            "reason": "client-drop",
+            "t": 1796428361765
+          }
+        ],
+        [
+          {
+            "code": 1000,
+            "reason": "client-drop",
+            "t": 1796428361757
+          }
+        ],
+        [
+          {
+            "code": 1000,
+            "reason": "client-drop",
+            "t": 1796428361765
+          }
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+PASS health reachable {"ok":true,"boot":"dad09653-9efc-4012-be47-a1f0a90834b7","bootAt":1796420908922,"uptimeMs":40062}
+PASS blob onlyIfNew: 1st write succeeds, 2nd rejected {"firstNew":true,"secondNew":false,"matchFresh":true,"matchStale":false,"matchOnMissing":false,"missingErr":"Netlify
+PASS blob onlyIfMatch: fresh etag ok, stale etag rejected, bogus on missing rejected {"firstNew":true,"secondNew":false,"matchFresh":true,"matchStale":false,"matchOnMissi
+PASS 3 clients connect over WebSocket, receive hello {"boot":"dad09653-9efc-4012-be47-a1f0a90834b7"}
+PASS multi-client broadcast: all clients got both messages [2,2,2]
+PASS hidden author: no author in any WS traffic pre-reveal {"leak":null}
+PASS hidden author: HTTP state has no author {"msgs":[{"seq":1,"id":"735f5d40-8fae-4c29-99e3-e4712415a143","text":"secret-from-alice"},{"seq":2,"id":"805ea6ac-fcb3-495f-9
+PASS hidden author: /api/author refused (403) pre-reveal {"status":403,"body":{"error":"hidden until reveal"}}
+PASS synchronized reveal: all clients receive identical reveal time (double-trigger idempotent) {"at":1796420966023,"serverNow":1796420964049}
+PASS hidden author: still refused before reveal time elapses 403
+PASS authors available after reveal time {"735f5d40-8fae-4c29-99e3-e4712415a143":"ALICE_SECRET","805ea6ac-fcb3-495f-9b0c-91dd2949934f":"BOB_SECRET"}
+PASS reconnect: B recovers full state incl. message sent while offline + reveal time {"msgs":3,"revealAt":1796420966023}
+ALL PASS
