@@ -1,7 +1,7 @@
 # PROGRESS
 
 ## Budget
-Dev hours ≈ 5 of 13 (N1+N2 ≈1, N3/M1 ≈4). Credits 0/300 used (limit 30). Production deploys 0/1. Draft deploys 5 (all N1). Spend $0.
+Dev hours: see log. Credits 0/300 used (limit 30) as last checked 2026-12-05 (not re-verified since). Production deploys 0/1. Draft deploys: 5 (N1) + n1-draft redeploys m4-a, m4-b, draft3. Spend $0.
 
 ## Log
 - **N1 (2026-12-04)** PASS with caveats. `evidence/N1-progress.md`, `n1-verdict.json`, `smoke-*`, `deploy-draft*.json`.
@@ -11,7 +11,7 @@ Dev hours ≈ 5 of 13 (N1+N2 ≈1, N3/M1 ≈4). Credits 0/300 used (limit 30). P
 
 ## Unresolved checks (close or accept before G4)
 1. ~~Remote probe still public~~ **CLOSED at G2** (deploys deleted). Was: (verified read-only 2026-12-04: `n1-draft*` aliases answer 200, site login protection off). They run the OLD probe with unauthenticated write/delete routes. Owner action: re-enable protection or delete `who-wrapped-this-n1`. The gated code is not deployed (no-deploy rule).
-2. **Real Blobs untested for the new code**: the adapter is type-checked against `@netlify/blobs` and mirrors N1 semantics, but the engine has only run on the in-memory fake. First real run = G2 draft (needs protection handled first).
+2. ~~**Real Blobs untested for the new code**~~ **CLOSED at G2/M4** (real-Blobs draft runs). Was: **Real Blobs untested for the new code**: the adapter is type-checked against `@netlify/blobs` and mirrors N1 semantics, but the engine has only run on the in-memory fake. First real run = G2 draft (needs protection handled first).
 3. **Production deploy** untested; credit cost unknown (drafts 0).
 4. **Forced instance restart** unobserved (same alias redeploy reuses the instance); new-alias worked in N1.
 5. **WS limits** (duration/idle/concurrency on Free), **blob list latency** (snapshot does ~members+3 reads; results ≤ layers reads), **scheduled cleanup**: unmeasured.
@@ -41,3 +41,6 @@ Dev hours ≈ 5 of 13 (N1+N2 ≈1, N3/M1 ≈4). Credits 0/300 used (limit 30). P
   - Exit 137 = SIGKILL from outside (interrupted session); no OOM/crash evidence in repo, root cause unproven.
   - Re-run blocked: a transient network degradation (RTT 200–1200 ms, WS auth_timeout, fetch failed) killed iso2/iso3, then the 5/hour per-IP create allowance was spent (iso4/iso5 = 429). Pending: corrected iso, `demo-e2e` (2 creates), `m4-remote-checks ratelimit`. Not run; no claim made.
   - Credits and production deploys not re-checked this session (last known 0/300, 0/1). No new deploy.
+
+- **G4-local (2026-12-06)** No network, no rooms, no deploy. typecheck clean; `test:g1` 74/74 (3 consecutive full runs; one earlier run showed 1 unreproduced failure). Mutation: 8 mutants, all caught after adding `scores.test.ts` (one real test gap: `fooled` attribution); `evidence/g4-local-mutation-2026-12-06.md`. `vite build` OK (js 53.6 kB, css 27 kB, no probe code or secret keys in bundle; `authorId` only in post-reveal rendering). Config: deps exact-pinned, probe 404 unless flag, server logs error name only, CSP meta strict, `.env`/settings ignored.
+  - Release blockers still open: (1) remote regressions iso / demo / rate-limit not completed (network + 5/h create cap; see entry above); (2) credits and billing not re-verified; (3) static pages have no response headers (CSP is meta-only so `frame-ancestors` is unenforced; planned for M5, SECURITY.md); (4) G3 physical phones; (5) production deploy untested, restart/platform socket cut unobserved; (6) your approval for the one production deploy.
