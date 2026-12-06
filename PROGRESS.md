@@ -50,3 +50,5 @@ Dev hours: see log. Credits 0/300 used (limit 30) as last checked 2026-12-05 (no
   - Still open: deployed iso (draft4 attempt failed on network, `fetch failed`), demo, rate-limit regressions; G3 phones; billing page eyeball; production deploy approval. Release blocker 3 (headers) is closed.
 
 - **G4 resume (2026-12-06)** Network failed the stability gate for 8 min (see `evidence/g4-resume-2026-12-06.md`); deployed iso/demo/rate-limit regressions still NOT run. Verified without rooms: prod URL 404, no production deploy, no probe flag anywhere, credits 0/300. No code or deploy changes. Verdict: not release-ready (regressions + G3 + billing eyeball + approval pending).
+
+- **G4 risk assessment (2026-12-06)** `evidence/g4-risk-assessment-2026-12-06.md`: server code identical to the m4-b build that passed remote (git diff netlify empty); no open product defect; failures were network/429. Recommendation: conditional GO after one clean remote A+B (isolation) pass, owner approval, G3/billing accepted or done. No code, deploy, or rooms.
