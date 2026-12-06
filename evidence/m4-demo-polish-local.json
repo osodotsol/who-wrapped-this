@@ -1,0 +1,87 @@
+{
+  "base": "http://127.0.0.1:8898",
+  "at": "2026-12-06T05:23:10.676Z",
+  "seconds": 68.226,
+  "results": [
+    {
+      "name": "home links to the demo",
+      "pass": true
+    },
+    {
+      "name": "intro says what is real and what is simulated",
+      "pass": true,
+      "detail": "Real: a gift room on the real server, with real timers and server-coordinated reveals.Simulated: Maya, Theo, Priya and J"
+    },
+    {
+      "name": "demo banner is visible and names the simulated friends",
+      "pass": true
+    },
+    {
+      "name": "simulated friends' tokens are in sessionStorage only, not localStorage",
+      "pass": true
+    },
+    {
+      "name": "every simulated seat is labelled (sim) in the UI",
+      "pass": true
+    },
+    {
+      "name": "recovery: socket re-opens after a cut during the demo",
+      "pass": true
+    },
+    {
+      "name": "the complete demo reaches the finale in 61 s (target <= 90 s)",
+      "pass": true,
+      "detail": {
+        "secs": 61.205
+      }
+    },
+    {
+      "name": "the judge guessed on every gift they did not write (all of them)",
+      "pass": true,
+      "detail": {
+        "guessed": 5
+      }
+    },
+    {
+      "name": "finale shows only the group summary",
+      "pass": true,
+      "detail": "5 friends wrapped 5 notes. Together you guessed 10 of 20."
+    },
+    {
+      "name": "replay button offered in demo; \"Wrap another gift\" is not",
+      "pass": true
+    },
+    {
+      "name": "hidden-author: no violations in 37 frames on the judge's seat",
+      "pass": true,
+      "detail": {
+        "viol": 0,
+        "nf": 37
+      }
+    },
+    {
+      "name": "demo keepsake: labelled as a demo, all sim authors present, no script",
+      "pass": true,
+      "detail": {
+        "bytes": 5768
+      }
+    },
+    {
+      "name": "replay removed the old demo room and started a fresh real one",
+      "pass": true,
+      "detail": {
+        "oldRoomStatus": 404
+      }
+    },
+    {
+      "name": "no console errors or exceptions",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "no CSP violations",
+      "pass": true,
+      "detail": []
+    }
+  ]
+}

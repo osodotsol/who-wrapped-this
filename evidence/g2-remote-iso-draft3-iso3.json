@@ -1,0 +1,14 @@
+{
+  "phase": "iso",
+  "A": "https://n1-draft--who-wrapped-this-n1.netlify.app",
+  "B": "",
+  "at": "2026-12-06T20:03:52.152Z",
+  "results": [
+    {
+      "name": "phase iso completed without exception",
+      "pass": false,
+      "detail": "ws connect error"
+    }
+  ],
+  "notes": []
+}

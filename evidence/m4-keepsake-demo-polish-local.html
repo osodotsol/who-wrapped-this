@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'">
+<title>A keepsake for Jordan</title>
+<style>
+:root{--cream:#F7E6D0;--cream2:#EFD3B0;--paper:#FFF6E8;--ink:#2A1712;--red:#D21E04;--stamp:#BE1A04;--kraft:#C9985F;--kraftd:#8A5E2F;--muted:#6B4A3C}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--ink);font:500 17px/1.5 ui-rounded,"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background-image:radial-gradient(120% 50% at 50% -10%,#fff6e8 0,transparent 60%)}
+.wrap{max-width:860px;margin:0 auto;padding:0 20px 64px}
+.cover{position:relative;margin:28px 0 36px;padding:44px 24px 36px;text-align:center;background:var(--kraft);border:4px solid var(--ink);border-radius:26px;box-shadow:0 8px 0 var(--ink);overflow:hidden}
+.cover::before,.cover::after{content:"";position:absolute;background:linear-gradient(90deg,#F9E9D2,#FFF6E8 50%,#E9CDA6)}
+.cover::before{left:50%;top:0;bottom:0;width:54px;margin-left:-27px;opacity:.9}
+.cover::after{left:0;right:0;top:50%;height:54px;margin-top:-27px;opacity:.9}
+.plate{position:relative;z-index:1;display:inline-block;max-width:100%;padding:18px 28px 22px;background:var(--paper);border:4px solid var(--ink);border-radius:20px;box-shadow:0 6px 0 var(--ink);transform:rotate(-1.5deg)}
+.kicker{margin:0;font:900 13px/1.2 system-ui,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+h1{margin:6px 0 4px;font:900 clamp(40px,11vw,84px)/.95 "Cooper Black","Bookman Old Style","Rockwell Extra Bold",Georgia,serif;color:var(--red);-webkit-text-stroke:.03em var(--red);text-shadow:0 .04em 0 #A01402,0 .08em .02em rgba(42,23,18,.28);overflow-wrap:anywhere}
+.occ{margin:0;font:800 18px Georgia,serif}
+.meta{margin:26px 0 8px;text-align:center;font-weight:700;color:var(--muted)}
+.crew{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:0;margin:0 0 40px;list-style:none}
+.crew li{padding:6px 16px 6px 22px;border-radius:8px 16px 16px 8px;background:var(--kraft);border:2px solid var(--kraftd);font-weight:800;position:relative}
+.crew li::before{content:"";position:absolute;left:8px;top:50%;width:5px;height:5px;margin-top:-4px;border-radius:50%;background:var(--cream);border:2px solid var(--kraftd);box-sizing:content-box}
+h2{font:900 26px Georgia,serif;margin:0 0 18px;text-align:center}
+.notes{columns:2 300px;column-gap:24px;padding:0;margin:0;list-style:none}
+.note{position:relative;break-inside:avoid;margin:0 0 26px;padding:20px 22px 18px;background:var(--paper);border:2px solid #E3C79E;border-radius:6px;transform:rotate(calc(var(--t)*1deg));box-shadow:0 2px 0 rgba(42,23,18,.25),0 16px 22px -14px rgba(42,23,18,.45);background-image:repeating-linear-gradient(transparent 0 28px,rgba(201,152,95,.4) 28px 29px)}
+.n{position:absolute;left:14px;top:-12px;padding:2px 10px;border-radius:99px;background:var(--ink);color:var(--paper);font:900 13px system-ui,sans-serif;letter-spacing:.1em}
+.mood{position:absolute;right:12px;top:-16px;font-size:30px;transform:rotate(10deg)}
+blockquote{margin:6px 0 12px;font:600 19px/29px Georgia,serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.by{margin:0;display:inline-block;padding:3px 12px;border:3px solid var(--stamp);border-radius:8px;color:var(--stamp);font:700 14px Georgia,serif;transform:rotate(-3deg)}
+.by b{font:900 17px Georgia,serif}
+.tally{margin:10px 0 0;font-size:14px;color:var(--muted);font-weight:700}
+footer{margin-top:30px;text-align:center;font-size:14px;color:var(--muted);font-weight:700}
+.demo{margin:0 0 20px;padding:10px 16px;text-align:center;border:3px dashed var(--ink);border-radius:14px;font-weight:800}
+@media print{body{background:#fff;background-image:none}.cover,.note{box-shadow:none}.note{break-inside:avoid}.wrap{padding:0}}
+</style></head>
+<body><div class="wrap">
+<p class="demo">Demo keepsake: the friends in this gift were simulated by the demo.</p>
+<header class="cover"><div class="plate"><p class="kicker">A keepsake for</p><h1>Jordan</h1><p class="occ">A little something</p></div></header>
+<p class="meta">December 6, 2026 · 5 friends · 5 notes</p>
+<ul class="crew" aria-label="Who was there"><li>You (judge)</li><li>Maya (sim)</li><li>Theo (sim)</li><li>Priya (sim)</li><li>Jonas (sim)</li></ul>
+<h2>Every note, and who wrapped it</h2>
+<ol class="notes">
+<li class="note" style="--t:-3">
+<span class="n">01</span>
+<blockquote>Thank you for answering my 2am panic texts like they were totally normal.</blockquote>
+<p class="by">written by <b>Theo (sim)</b></p>
+<p class="tally">1 of 4 friends guessed it</p></li>
+<li class="note" style="--t:-1">
+<span class="n">02</span>
+<blockquote>Still the only person who laughs at my terrible puns.</blockquote>
+<p class="by">written by <b>Maya (sim)</b></p>
+<p class="tally">3 of 4 friends guessed it</p></li>
+<li class="note" style="--t:1">
+<span class="n">03</span>
+<blockquote>You turned a rainy Tuesday into a movie night and never mentioned it again.</blockquote>
+<p class="by">written by <b>Maya (sim)</b></p>
+<p class="tally">3 of 4 friends guessed it</p></li>
+<li class="note" style="--t:3">
+<span class="n">04</span>
+<blockquote>Your playlists have carried me through three moves and one bad haircut.</blockquote>
+<p class="by">written by <b>Priya (sim)</b></p>
+<p class="tally">1 of 4 friends guessed it</p></li>
+<li class="note" style="--t:-2">
+<span class="n">05</span>
+<blockquote>You make the whole group feel like the main character. Happy birthday!</blockquote>
+<p class="by">written by <b>Jonas (sim)</b></p>
+<p class="tally">2 of 4 friends guessed it</p></li>
+</ol>
+<footer>Wrapped with Who Wrapped This?</footer>
+</div></body></html>

@@ -1,0 +1,14 @@
+{
+  "phase": "iso",
+  "A": "https://n1-draft--who-wrapped-this-n1.netlify.app",
+  "B": "",
+  "at": "2026-12-06T20:15:41.455Z",
+  "results": [
+    {
+      "name": "phase iso completed without exception",
+      "pass": false,
+      "detail": "create failed 429 {\"error\":\"rate_limited\",\"retryAfterMs\":694121}"
+    }
+  ],
+  "notes": []
+}

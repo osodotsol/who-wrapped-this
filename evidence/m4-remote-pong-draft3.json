@@ -1,0 +1,19 @@
+{
+ "at": "2026-12-06T05:29:37.386Z",
+ "base": "https://n1-draft--who-wrapped-this-n1.netlify.app",
+ "mode": "pong",
+ "pass": 1,
+ "total": 1,
+ "results": [
+  {
+   "name": "idle collecting room: after the opening state the only frames are keepalive pongs (no state/author frames)",
+   "pass": true,
+   "detail": [
+    "state",
+    "pong",
+    "pong",
+    "pong"
+   ]
+  }
+ ]
+}

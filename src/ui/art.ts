@@ -51,6 +51,7 @@ export function giftBox(opts: { tag?: string } = {}): Gift {
 </svg>`)
   const tag = el.querySelector('[data-tag]')!
   tag.textContent = opts.tag ?? '?'
+  if (tag.textContent.length > 2) tag.setAttribute('font-size', tag.textContent.length > 4 ? '13' : '15') // long labels (DEMO) must fit inside the tag
   return {
     el,
     open(on) { el.classList.toggle('is-open', on) },
@@ -64,7 +65,7 @@ export const sparkle = () => svgFrom(`<svg class="sparkle" viewBox="0 0 64 64" a
 export function burst(label: string, cls = ''): SVGSVGElement {
   const pts: string[] = []
   for (let i = 0; i < 24; i++) { const a = (i / 24) * Math.PI * 2, r = i % 2 ? 46 : 58; pts.push(`${(60 + r * Math.cos(a)).toFixed(1)},${(60 + r * Math.sin(a)).toFixed(1)}`) }
-  const s = svgFrom(`<svg class="burst ${cls}" viewBox="0 0 120 120" aria-hidden="true"><polygon points="${pts.join(' ')}" fill="#D97A36" stroke="#FFF6E8" stroke-width="3" stroke-linejoin="round"/><text x="60" y="64" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="15" fill="#FFF6E8" data-l></text></svg>`)
+  const s = svgFrom(`<svg class="burst ${cls}" viewBox="0 0 120 120" aria-hidden="true"><polygon points="${pts.join(' ')}" fill="#D97A36" stroke="#FFF6E8" stroke-width="3" stroke-linejoin="round"/><text x="60" y="64" text-anchor="middle" font-family="Georgia,serif" font-weight="900" font-size="15" fill="#2A1712" data-l></text></svg>`)
   const lines = label.split('|')
   const t = s.querySelector('[data-l]')!
   if (lines.length === 1) t.textContent = label

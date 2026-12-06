@@ -15,7 +15,7 @@
 3. **Layers** (live, starts when the host presses Start, or at the deadline, with ≥3 members and ≥3 notes). The server shuffles the notes into layers. Each layer repeats:
    - **Unwrap**: the next note appears for everyone.
    - **Guess** (default 45 s): each member except the note's author picks the suspected author, one locked guess. Progress "5/7 guessed". Reveal starts early when everyone has guessed, or when the host reveals early.
-   - **Synchronized reveal**: 5 s server-timed countdown, then author and who guessed right appear at the same server instant on every device; pushed by the server, no polling.
+   - **Server-coordinated reveal**: 5 s server-timed countdown, then author and who guessed right are released at one server-set time and pushed to every device, which shows them within network latency (typically well under a second); no polling.
    - **Hold** (default 8 s, host may advance sooner), then the next layer.
 4. **Finale**: after the last layer, a group summary (no individual ranking, awards or disguise recognition) and a keepsake download. The server never waits on a missing player: every phase has a deadline.
 5. **Keepsake**: any member downloads a self-contained HTML file (notes, authors, scores; offline, print-friendly), built client-side from authenticated post-reveal data; never hosted.

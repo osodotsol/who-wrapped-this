@@ -1,0 +1,192 @@
+{
+ "at": "2026-12-06T05:10:32.680Z",
+ "base": "http://127.0.0.1:8898",
+ "pass": 35,
+ "total": 35,
+ "worst": [],
+ "results": [
+  {
+   "name": "contrast home-360 [reduced]: 26 text runs, all meet AA (4.5 / large 3)",
+   "pass": true
+  },
+  {
+   "name": "no decoration over readable text home-360 [reduced]",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "no horizontal scroll home-360 [reduced]",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "contrast home-desktop [reduced]: 18 text runs, all meet AA (4.5 / large 3)",
+   "pass": true
+  },
+  {
+   "name": "no decoration over readable text home-desktop [reduced]",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "no horizontal scroll home-desktop [reduced]",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "contrast new-360 [reduced]: 18 text runs, all meet AA (4.5 / large 3)",
+   "pass": true
+  },
+  {
+   "name": "no decoration over readable text new-360 [reduced]",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "no horizontal scroll new-360 [reduced]",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "contrast demo-intro-360 [reduced]: 7 text runs, all meet AA (4.5 / large 3)",
+   "pass": true
+  },
+  {
+   "name": "no decoration over readable text demo-intro-360 [reduced]",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "no horizontal scroll demo-intro-360 [reduced]",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "contrast demo-intro-desktop [reduced]: 20 text runs, all meet AA (4.5 / large 3)",
+   "pass": true
+  },
+  {
+   "name": "no decoration over readable text demo-intro-desktop [reduced]",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "no horizontal scroll demo-intro-desktop [reduced]",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "contrast demo-collect-360 [reduced]: 17 text runs, all meet AA (4.5 / large 3)",
+   "pass": true
+  },
+  {
+   "name": "no decoration over readable text demo-collect-360 [reduced]",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "no horizontal scroll demo-collect-360 [reduced]",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "contrast long-guess-360 [reduced]: 28 text runs, all meet AA (4.5 / large 3)",
+   "pass": true
+  },
+  {
+   "name": "no decoration over readable text long-guess-360 [reduced]",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "no horizontal scroll long-guess-360 [reduced]",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "long note in countdown is reachable (scrollable or fully shown) [reduced]",
+   "pass": true,
+   "detail": {
+    "scrolls": true,
+    "overflowY": "auto",
+    "visibleChars": 288,
+    "top": 240.74020385742188,
+    "bottom": 492.0410461425781,
+    "vh": 640
+   }
+  },
+  {
+   "name": "contrast long-countdown-360 [reduced]: 23 text runs, all meet AA (4.5 / large 3)",
+   "pass": true
+  },
+  {
+   "name": "no decoration over readable text long-countdown-360 [reduced]",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "no horizontal scroll long-countdown-360 [reduced]",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "stamp never covers the note text, during or after the slam [reduced]",
+   "pass": true,
+   "detail": {
+    "n": 12,
+    "covered": []
+   }
+  },
+  {
+   "name": "stamped long note is shown in full [reduced]",
+   "pass": true,
+   "detail": {
+    "clipped": false,
+    "overflowY": "visible",
+    "text": 276
+   }
+  },
+  {
+   "name": "contrast long-stamped-360 [reduced]: 28 text runs, all meet AA (4.5 / large 3)",
+   "pass": true
+  },
+  {
+   "name": "no decoration over readable text long-stamped-360 [reduced]",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "no horizontal scroll long-stamped-360 [reduced]",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "contrast demo-finale-360 [reduced]: 17 text runs, all meet AA (4.5 / large 3)",
+   "pass": true
+  },
+  {
+   "name": "no decoration over readable text demo-finale-360 [reduced]",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "no horizontal scroll demo-finale-360 [reduced]",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "demo reached the finale with the long note [reduced]",
+   "pass": true,
+   "detail": [
+    "g",
+    "c",
+    "r"
+   ]
+  },
+  {
+   "name": "no console errors, warnings or CSP violations [reduced]",
+   "pass": true,
+   "detail": []
+  }
+ ]
+}

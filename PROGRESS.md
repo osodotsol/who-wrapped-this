@@ -36,3 +36,8 @@ Dev hours ≈ 5 of 13 (N1+N2 ≈1, N3/M1 ≈4). Credits 0/300 used (limit 30). P
   - Draft deployed twice to `n1-draft` (m4-a, then m4-b after fixing a 94 s demo and a closing-socket console warning): final `ui-e2e` 103/103, `demo-e2e` 81 s 15/15; probe routes 404; Origin guard same 400 / foreign 403 / WS 101 / WS foreign 403; production URL 404.
   - Credits 0/300 before and after; production deploys 0/1; spend $0. Evidence: `m4-*.json`, `m4-deploy-1.json`, `m4-shots/`, keepsake samples.
   - Open: physical phones (G3).
+
+- **M4 visual polish closure (2026-12-06)** Draft3 deployed earlier (`evidence/m4-deploy-3.json`, https://n1-draft--who-wrapped-this-n1.netlify.app). Local: typecheck clean, `test:g1` 73/73. Remote already green: visual audits (light/dark/reduced), `m4-remote-pong-draft3.json` 1/1; iso `g2-remote-iso-draft-m4c.json` 10/11, the one fail being a test bug (counted keepalive pongs as leaks), fixed in `g2-remote.mjs` (pongs excluded).
+  - Exit 137 = SIGKILL from outside (interrupted session); no OOM/crash evidence in repo, root cause unproven.
+  - Re-run blocked: a transient network degradation (RTT 200–1200 ms, WS auth_timeout, fetch failed) killed iso2/iso3, then the 5/hour per-IP create allowance was spent (iso4/iso5 = 429). Pending: corrected iso, `demo-e2e` (2 creates), `m4-remote-checks ratelimit`. Not run; no claim made.
+  - Credits and production deploys not re-checked this session (last known 0/300, 0/1). No new deploy.

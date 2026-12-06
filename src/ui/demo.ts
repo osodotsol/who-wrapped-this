@@ -54,12 +54,11 @@ export function demoScreen(main: HTMLElement, nav: (hash: string) => void, auto:
   const h1 = h('h1', { class: 'title', tabindex: '-1', 'aria-label': 'Try the demo' }, h('span', { class: 'kicker', 'aria-hidden': 'true', text: 'About 90 seconds, alone' }), h('span', { class: 'name', 'aria-hidden': 'true' }, letters('TRY IT', 'name-letters')))
   main.append(h('section', { class: 'scene page' }, h('div', { class: 'art-col' }, h('div', { class: 'art-wrap' }, gift.el, sparkle())),
     h('div', { class: 'body-col form-col' }, h1,
-      h('p', { class: 'lede', text: 'See the whole game without any friends. You play the host and a real guesser. Four friends are simulated.' }),
+      h('p', { class: 'lede', text: 'See a whole game in about 90 seconds, with no friends needed.' }),
       h('ul', { class: 'facts' },
-        h('li', {}, h('b', { text: 'Real: ' }), 'a real gift room on the real server, real timers, real synchronized reveals.'),
-        h('li', {}, h('b', { text: 'Simulated: ' }), 'Maya, Theo, Priya and Jonas. Their names say "(sim)". This page writes their notes and makes their guesses.'),
-        h('li', {}, h('b', { text: 'Private: ' }), "nothing personal is used. Your own seat only ever receives what the server releases to you."),
-        h('li', {}, h('b', { text: 'Tidy: ' }), 'the demo room is deleted when you replay or end it.')),
+        h('li', {}, h('b', { text: 'Real: ' }), 'a gift room on the real server, with real timers and server-coordinated reveals.'),
+        h('li', {}, h('b', { text: 'Simulated: ' }), 'Maya, Theo, Priya and Jonas. Their names say "(sim)". This page writes their notes and makes their guesses.')),
+      h('p', { class: 'fine', text: 'Nothing personal is used. The demo room is deleted when you replay or end it.' }),
       go, status, err)))
   h1.focus({ preventScroll: true })
   if (auto) void start()

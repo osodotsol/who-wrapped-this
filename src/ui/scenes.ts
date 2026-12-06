@@ -24,7 +24,7 @@ export interface SceneInst { el: HTMLElement; update(): void; tick(): void; focu
 
 const snapOf = (c: Ctx) => c.feed.snap as Snap
 const nameOf = (s: Snap, id: string) => s.members.find((m) => m.id === id)?.nickname ?? 'Someone'
-const paper = (n: Note, cls = '') => h('article', { class: 'paper ' + cls }, n.mood ? h('span', { class: 'mood', 'aria-hidden': 'true', text: n.mood }) : null, h('p', { class: 'note-text', text: n.text }), h('span', { class: 'paper-tag', 'aria-hidden': 'true', text: 'MYSTERY NOTE' }))
+const paper = (n: Note, cls = '') => h('article', { class: 'paper ' + cls, ...(cls.includes('small') ? { tabindex: '0', role: 'region', 'aria-label': 'The note (scroll to read all of it)' } : {}) }, n.mood ? h('span', { class: 'mood', 'aria-hidden': 'true', text: n.mood }) : null, h('p', { class: 'note-text', text: n.text }), h('span', { class: 'paper-tag', 'aria-hidden': 'true', text: 'MYSTERY NOTE' }))
 const btn = (label: string, cls: string, on: (e: Event) => void, extra: Record<string, unknown> = {}) => h('button', { class: 'btn ' + cls, type: 'button', on: { click: on }, ...extra }, label)
 
 /** Host-only "put this gift away", two-step so a stray tap cannot destroy it. */
@@ -250,7 +250,7 @@ export function revealScene(c: Ctx): SceneInst {
   const num = h('div', { class: 'count-num', 'aria-hidden': 'true', 'data-t': 'count' })
   const gift = giftBox({ tag: String(s0.layer + 1) }); gift.open(true)
   const poised = h('div', { class: 'stamp-poised', 'aria-hidden': 'true' }, h('span', { text: 'WRITTEN' }), h('span', { text: 'BY' }))
-  const el = h('section', { class: 'scene reveal' }, blob(), h('div', { class: 'art-col' }, h('div', { class: 'art-wrap' }, gift.el), paper(s0.note!, 'small'), poised), h('div', { class: 'body-col center' }, h1, num, h('p', { class: 'hint', text: 'Everyone sees it at the same moment.' })))
+  const el = h('section', { class: 'scene reveal' }, blob(), h('div', { class: 'art-col' }, h('div', { class: 'art-wrap' }, gift.el), paper(s0.note!, 'small'), poised), h('div', { class: 'body-col center' }, h1, num, h('p', { class: 'hint', text: 'The server keeps this countdown for everyone, so screens reveal within a moment of each other.' })))
   function tick() {
     const s = snapOf(c), left = Math.max(0, (s.revealAt ?? 0) - c.now())
     const n = Math.ceil(left / 1000)

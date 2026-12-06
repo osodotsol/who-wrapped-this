@@ -225,7 +225,7 @@ async function iso() {
   const before = cy.map((c) => c.frames.length)
   await api(A, 'POST', `/api/rooms/${X.room}/start`, { token: X.host.token, body: {} })
   await playLayers(X, cx)
-  rec('room Y sockets received nothing while room X ran a whole game', cy.every((c, i) => c.frames.length === before[i]), cy.map((c, i) => c.frames.length - before[i]))
+  rec('room Y sockets received nothing while room X ran a whole game (keepalive pongs excluded)', cy.every((c, i) => c.frames.slice(before[i]).every((f) => f.type === 'pong')), cy.map((c, i) => c.frames.slice(before[i]).map((f) => f.type)))
   rec('room Y still COLLECTING', (await api(A, 'GET', `/api/rooms/${Y.room}`, { token: Y.host.token })).body.state === 'COLLECTING')
   const resX = (await api(A, 'GET', `/api/rooms/${X.room}/results`, { token: X.host.token })).body
   rec('room X reveals contain only room X notes', resX.layers.every((l) => l.text.startsWith('NOTE-X-')))

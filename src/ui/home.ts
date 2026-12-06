@@ -17,13 +17,13 @@ export function homeScreen(main: HTMLElement) {
     h('span', { class: 'ln l2' }, letters('WRAPPED', 'big brown')),
     h('span', { class: 'ln l3' }, letters('THIS?', 'big red')))
   const h1 = h('h1', { class: 'hero-h1', tabindex: '-1', 'aria-label': 'Who wrapped this?' }, lines)
-  const floaters = ['?', '!', '★', '?', '✦'].map((g, i) => h('span', { class: 'floater f' + i, 'aria-hidden': 'true', text: g }))
-  const art = h('div', { class: 'hero-art' }, gift.el)
-  const tagA = burst('FREE|NO LOGIN', 'st-a'), tagB = h('span', { class: 'ribbon-tag', 'aria-hidden': 'true', text: 'SECRET NOTES' })
+  const floaters = ['?', '✦'].map((g, i) => h('span', { class: 'floater f' + i, 'aria-hidden': 'true', text: g }))
+  const tagA = burst('FREE|NO LOGIN', 'st-a')
+  const art = h('div', { class: 'hero-art' }, gift.el, ...floaters, tagA)
   const cta = h('a', { class: 'btn primary big', href: '#/new', 'data-t': 'wrap-gift' }, 'Wrap a gift')
   const demoLink = h('a', { class: 'btn ghost', href: '#/demo', 'data-t': 'try-demo' }, 'Try the 90-second demo')
-  const lede = h('p', { class: 'lede', text: 'Friends wrap anonymous notes for one person. Then everybody guesses who wrote each one, and an ink stamp reveals the truth to everyone at the very same second.' })
-  const stage = h('section', { class: 'hero' }, blob(), h1, art, ...floaters, tagA, tagB, sparkle(), h('div', { class: 'hero-copy' }, lede, cta, demoLink))
+  const lede = h('p', { class: 'lede', text: 'Friends wrap anonymous notes for one person. Everyone guesses who wrote each one, then the server stamps the answer on every screen together.' })
+  const stage = h('section', { class: 'hero' }, blob(), h1, art, h('div', { class: 'hero-copy' }, lede, cta, demoLink))
   main.append(stage)
   if (mine.length) {
     main.append(h('section', { class: 'mine-list', 'aria-label': 'Your gifts' }, h('h2', { class: 'sub', text: 'Your gifts' }),

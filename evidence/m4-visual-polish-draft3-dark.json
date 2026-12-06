@@ -1,0 +1,84 @@
+{
+ "at": "2026-12-06T05:27:14.648Z",
+ "base": "https://n1-draft--who-wrapped-this-n1.netlify.app",
+ "pass": 16,
+ "total": 16,
+ "worst": [],
+ "results": [
+  {
+   "name": "contrast home-360 [dark]: 23 text runs, all meet AA (4.5 / large 3)",
+   "pass": true
+  },
+  {
+   "name": "no decoration over readable text home-360 [dark]",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "no horizontal scroll home-360 [dark]",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "contrast home-desktop [dark]: 26 text runs, all meet AA (4.5 / large 3)",
+   "pass": true
+  },
+  {
+   "name": "no decoration over readable text home-desktop [dark]",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "no horizontal scroll home-desktop [dark]",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "contrast new-360 [dark]: 18 text runs, all meet AA (4.5 / large 3)",
+   "pass": true
+  },
+  {
+   "name": "no decoration over readable text new-360 [dark]",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "no horizontal scroll new-360 [dark]",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "contrast demo-intro-360 [dark]: 15 text runs, all meet AA (4.5 / large 3)",
+   "pass": true
+  },
+  {
+   "name": "no decoration over readable text demo-intro-360 [dark]",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "no horizontal scroll demo-intro-360 [dark]",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "contrast demo-intro-desktop [dark]: 15 text runs, all meet AA (4.5 / large 3)",
+   "pass": true
+  },
+  {
+   "name": "no decoration over readable text demo-intro-desktop [dark]",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "no horizontal scroll demo-intro-desktop [dark]",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "no console errors, warnings or CSP violations [dark]",
+   "pass": true,
+   "detail": []
+  }
+ ]
+}
