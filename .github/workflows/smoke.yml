@@ -6,6 +6,9 @@ on:
       base:
         description: "https://who-wrapped-this-n1.netlify.app (production) or https://n1-draft--who-wrapped-this-n1.netlify.app"
         default: https://who-wrapped-this-n1.netlify.app
+      demo_only:
+        description: "true = skip the WebSocket step (demo only)"
+        default: "false"
       tag:
         description: evidence tag
         default: prod
@@ -42,6 +45,7 @@ jobs:
           c=$(curl -s -o /dev/null -w "%{http_code}" -m 20 "$BASE/api/rooms/nope" ); echo "unauth unknown room $c" | tee -a $f; [ "$c" = 404 ] || [ "$c" = 401 ] || bad=1
           exit $bad
       - name: WebSocket (auth, state, keepalive) - 1 room
+        if: inputs.demo_only != 'true'
         run: TAG=$TAG node scripts/m4-remote-checks.mjs pong "$BASE"
       - name: Judge demo end to end (headless Chrome) - 2 rooms
         run: TAG=$TAG CHROME_PATH=$(which google-chrome || which chromium) node scripts/demo-e2e.mjs "$BASE"
@@ -55,4 +59,3 @@ jobs:
             evidence/m4-remote-pong-*.json
             evidence/m4-demo-*.json
             evidence/m4-keepsake-*.html
-            evidence/m4-shots/

@@ -8,7 +8,7 @@ const TAG = process.env.TAG ?? 'local'
 const SHOTS = `evidence/m4-shots/${TAG}`
 mkdirSync(SHOTS, { recursive: true })
 const results = []
-const rec = (name, pass, detail) => { results.push({ name, pass: !!pass, detail }); console.log(pass ? 'PASS' : 'FAIL', name, detail === undefined ? '' : JSON.stringify(detail).slice(0, 240)) }
+const rec = (name, pass, detail) => { results.push({ name, pass: !!pass, detail }); console.log(pass ? 'PASS' : 'FAIL', name, detail === undefined ? '' : JSON.stringify(detail).slice(0, pass ? 240 : 2500)) }
 const T0 = Date.now()
 const b = await launch({ port: 9700 + Math.floor(Math.random() * 200) })
 let exit = 0

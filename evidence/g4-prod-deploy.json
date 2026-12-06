@@ -1,0 +1,11 @@
+{
+  "site_id": "1957f602-6178-4a33-a3c9-b3a6931f81cf",
+  "site_name": "who-wrapped-this-n1",
+  "deploy_id": "6b15eafffb98780416c58638",
+  "deploy_url": "https://6b15eafffb98780416c58638--who-wrapped-this-n1.netlify.app",
+  "logs": "https://app.netlify.com/projects/who-wrapped-this-n1/deploys/6b15eafffb98780416c58638",
+  "function_logs": "https://app.netlify.com/projects/who-wrapped-this-n1/logs/functions",
+  "edge_function_logs": "https://app.netlify.com/projects/who-wrapped-this-n1/logs/edge-functions",
+  "server_logs": "https://app.netlify.com/projects/who-wrapped-this-n1/server?panel=logs",
+  "url": "https://who-wrapped-this-n1.netlify.app"
+}
