@@ -21,3 +21,6 @@ Author identity of each note (highest), member tokens, note text, room availabil
 
 ## Reporting
 Single-maintainer project; report privately to the repository owner. No bounty.
+
+## Known platform interaction (2026-12-06)
+On production the Free-tier Netlify platform injects `<script async src="/.netlify/scripts/hud...">` into HTML. Our CSP blocks its inline script/style (console shows 4 CSP violations); the app is unaffected. Do not add `unsafe-inline` to silence it. Demo e2e's "no console errors/CSP violations" checks will report this on production only.
