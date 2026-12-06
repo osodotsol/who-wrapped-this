@@ -1,0 +1,38 @@
+# Manual, read-mostly verification of a deployed draft: assertions A+B (credential/room isolation). Creates exactly 2 rooms.
+name: remote-iso
+on:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: Draft base URL (never production)
+        default: https://n1-draft--who-wrapped-this-n1.netlify.app
+permissions:
+  contents: read
+jobs:
+  iso:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Preflight (no rooms created; any failure aborts, nothing is retried that creates)
+        run: |
+          set -e
+          case "${{ inputs.base }}" in https://n1-draft--*.netlify.app) ;; *) echo "refusing non-draft base"; exit 2;; esac
+          curl -fsS -m 20 "${{ inputs.base }}/api/health" | tee health.json
+          for i in 1 2 3 4 5; do
+            t=$(curl -s -o /dev/null -w "%{http_code} %{time_total}" -m 10 "${{ inputs.base }}/")
+            echo "GET / -> $t"; echo "$t" | awk '$1==200 && $2<3 {exit 0} {exit 1}'
+          done
+      - name: A+B isolation (single attempt)
+        run: mkdir -p evidence && G2_TAG=ci-${{ github.run_id }} node scripts/g2-remote.mjs iso "${{ inputs.base }}"
+      - name: Credits are not touched by this job (no deploy); evidence upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: iso-evidence
+          path: |
+            evidence/g2-remote-iso-ci-*.json
+            health.json
