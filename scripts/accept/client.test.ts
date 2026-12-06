@@ -269,3 +269,12 @@ test('AT-A11Y-1 the page ships a strict CSP with no inline script or style and n
   assert.ok(!/https?:\/\/(?!www\.w3\.org)/.test(html.replace(/xmlns='[^']+'/g, '')), 'no external URLs in index.html')
   assert.ok(!/<script(?![^>]*src=)[^>]*>/.test(html) && !/ style="/.test(html), 'no inline script or style attribute')
 })
+test('AT-HDR-1 public/_headers sends the meta CSP plus frame-ancestors, nosniff, no-referrer, X-Frame-Options', () => {
+  const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8')
+  const meta = /Content-Security-Policy" content="([^"]+)"/.exec(html)![1]!
+  const h = readFileSync(new URL('../../public/_headers', import.meta.url), 'utf8')
+  const csp = /Content-Security-Policy: (.+)/.exec(h)![1]!.trim()
+  assert.equal(csp, `${meta}; frame-ancestors 'none'`, 'header CSP = meta CSP + frame-ancestors (no drift)')
+  assert.match(h, /X-Content-Type-Options: nosniff/); assert.match(h, /Referrer-Policy: no-referrer/); assert.match(h, /X-Frame-Options: DENY/)
+  assert.ok(!/unsafe-inline|unsafe-eval/.test(h) && /^\/\*/.test(h))
+})
