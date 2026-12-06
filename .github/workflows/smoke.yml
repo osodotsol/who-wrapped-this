@@ -1,0 +1,58 @@
+# Manual smoke of OUR deployed site only (production or the n1-draft alias). Creates <= 3 rooms (pong 1, demo 2); nothing retried that creates.
+name: smoke
+on:
+  workflow_dispatch:
+    inputs:
+      base:
+        description: "https://who-wrapped-this-n1.netlify.app (production) or https://n1-draft--who-wrapped-this-n1.netlify.app"
+        default: https://who-wrapped-this-n1.netlify.app
+      tag:
+        description: evidence tag
+        default: prod
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BASE: ${{ inputs.base }}
+      TAG: ${{ inputs.tag }}
+      CI: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Guard + preflight
+        run: |
+          set -e
+          case "$BASE" in https://who-wrapped-this-n1.netlify.app|https://n1-draft--who-wrapped-this-n1.netlify.app) ;; *) echo "refusing unauthorized base"; exit 2;; esac
+          mkdir -p evidence
+          curl -fsS -m 20 "$BASE/api/health" | tee evidence/smoke-$TAG-health.json; echo
+          for i in 1 2 3; do t=$(curl -s -o /dev/null -w "%{http_code} %{time_total}" -m 10 "$BASE/"); echo "GET / $t"; echo "$t" | awk '$1==200 && $2<3{exit 0}{exit 1}'; done
+      - name: Frontend, headers, probe 404s (no rooms)
+        run: |
+          set -u; f=evidence/smoke-$TAG-http.txt; : > $f; bad=0
+          curl -s -D - -o /dev/null -m 20 "$BASE/" | tr -d '\r' > hdr.txt; cat hdr.txt >> $f
+          for h in "content-security-policy:.*frame-ancestors 'none'" "x-frame-options: DENY" "x-content-type-options: nosniff" "referrer-policy: no-referrer"; do grep -iqE "$h" hdr.txt && echo "OK header $h" | tee -a $f || { echo "MISSING header $h" | tee -a $f; bad=1; }; done
+          grep -q "<title>Who Wrapped This?" <(curl -s -m 20 "$BASE/") && echo "OK frontend title" | tee -a $f || { echo "BAD frontend" | tee -a $f; bad=1; }
+          for p in /api/cas /api/state /api/author /api/cleanup /ws /api/probe; do for m in GET POST; do c=$(curl -s -o /dev/null -w "%{http_code}" -m 20 -X $m "$BASE$p"); echo "$m $p $c" | tee -a $f; [ "$c" = 404 ] || bad=1; done; done
+          c=$(curl -s -o /dev/null -w "%{http_code}" -m 20 -X POST -H "Origin: https://evil.example" -H "content-type: application/json" -d '{}' "$BASE/api/rooms"); echo "foreign-origin POST /api/rooms $c" | tee -a $f; [ "$c" = 403 ] || bad=1
+          c=$(curl -s -o /dev/null -w "%{http_code}" -m 20 "$BASE/api/rooms/nope" ); echo "unauth unknown room $c" | tee -a $f; [ "$c" = 404 ] || [ "$c" = 401 ] || bad=1
+          exit $bad
+      - name: WebSocket (auth, state, keepalive) - 1 room
+        run: TAG=$TAG node scripts/m4-remote-checks.mjs pong "$BASE"
+      - name: Judge demo end to end (headless Chrome) - 2 rooms
+        run: TAG=$TAG CHROME_PATH=$(which google-chrome || which chromium) node scripts/demo-e2e.mjs "$BASE"
+      - name: Evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: smoke-evidence-${{ inputs.tag }}
+          path: |
+            evidence/smoke-*
+            evidence/m4-remote-pong-*.json
+            evidence/m4-demo-*.json
+            evidence/m4-keepsake-*.html
+            evidence/m4-shots/

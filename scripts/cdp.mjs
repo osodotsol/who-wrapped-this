@@ -12,7 +12,7 @@ export async function launch({ port = 9333, headless = true } = {}) {
   const exe = [process.env.CHROME_PATH, 'C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find((p) => p && fs.existsSync(p))
   if (!exe) throw new Error('no Chrome/Edge found; set CHROME_PATH')
   const dir = mkdtempSync(join(tmpdir(), 'wwt-chrome-'))
-  const proc = spawn(exe, [`--remote-debugging-port=${port}`, `--user-data-dir=${dir}`, '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', ...(headless ? ['--headless=new'] : []), 'about:blank'], { stdio: 'ignore' })
+  const proc = spawn(exe, [`--remote-debugging-port=${port}`, `--user-data-dir=${dir}`, '--no-first-run', ...(process.env.CI ? ['--no-sandbox'] : []), '--no-default-browser-check', '--disable-extensions', '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows', ...(headless ? ['--headless=new'] : []), 'about:blank'], { stdio: 'ignore' })
   let info
   for (let i = 0; i < 60 && !info; i++) { try { info = await (await fetch(`http://127.0.0.1:${port}/json/version`)).json() } catch { await sleep(250) } }
   if (!info) { proc.kill(); throw new Error('chrome did not start') }
