@@ -1,7 +1,7 @@
 # PROGRESS
 
 ## Budget
-Dev hours: see log. Credits 0/300 used (limit 30) as last checked 2026-12-05 (not re-verified since). Production deploys 0/1. Draft deploys: 5 (N1) + n1-draft redeploys m4-a, m4-b, draft3. Spend $0.
+Dev hours: see log. Credits 0/300 used (limit 30) as last checked 2026-12-07 after the M5 release. Production deploys 2 (G4 2026-12-06, M5 2026-12-07 by explicit additional authorization). Draft deploys: 5 (N1) + n1-draft redeploys m4-a, m4-b, draft3. Spend $0.
 
 ## Log
 - **N1 (2026-12-04)** PASS with caveats. `evidence/N1-progress.md`, `n1-verdict.json`, `smoke-*`, `deploy-draft*.json`.
@@ -66,3 +66,8 @@ Dev hours: see log. Credits 0/300 used (limit 30) as last checked 2026-12-05 (no
   - Production: needs your approval and a raised production-deploy budget (1/1 used). Rollback = `netlify api restoreSiteDeploy` to 6b15eafffb98780416c58638.
 
 - **M5 PRODUCTION RELEASE (2026-12-07)** https://who-wrapped-this-n1.netlify.app, deploy 6b170ca631845ed2a3c48480 (commit 5937e4d, pushed). Credits 0/300 before and after; spend $0; rollback target 6b15eaff… kept. Backend diff empty. Added explicit privacy disclosure (Unwrapped rules Section 3), README, frontend map in ARCHITECTURE.md, exact-host workflows. CI: smoke headers/probes/WS ok, demo 13/15 (finale 67 s; the 2 fails = Netlify HUD CSP noise), iso 11/11 on m5-draft. Record `evidence/m5-production-2026-12-07.md`.
+
+- **D2 documentation (2026-12-07)** Docs only; no runtime, dependency, deploy, push or visibility change. README rewritten as the technical entry point; new `docs/EVIDENCE.md`, `AI_USAGE.md`, `docs/PRIVACY_PROPOSAL.md` (wording not deployed), `evidence/publication-review-2026-12-07.md`. Reconciled SPEC, ARCHITECTURE (privacy, fonts, bundle 78.5 kB JS / 51.2 kB CSS, two production deploys), API (`POST /api/demo` never built), ACCEPTANCE (75 tests, superseded duplicate rows, G3/G4 status), SECURITY (trust assumptions, assurance level), ROADMAP (marked internal). Original text of evidence and history preserved.
+  - Restored the three vendor `netlify-*` SKILL.md files swept into `ffdb4d8` (commit `9310b2b`, history intact).
+  - Clean checkout: `npm ci`, typecheck, `test:g1` 75/75, build ok; built bundle names equal production's. gitleaks 8.30.1 over all history: 2 false positives. 598 distinct screenshots OCR-scanned and viewed: nothing sensitive. Mermaid diagram parses.
+  - Open: no LICENSE and placeholder `package.json` metadata (owner approval); live privacy text not yet updated (needs a deploy); G3 phones, production 429 UX, platform socket cut still unverified.

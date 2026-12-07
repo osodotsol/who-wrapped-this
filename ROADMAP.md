@@ -1,5 +1,7 @@
 # ROADMAP (target 13 h, hard ceiling 15 h)
 
+> Internal planning record from before the build; shipped state and results are in `PROGRESS.md` and `docs/EVIDENCE.md`. The M3 scoreboard and "demo overlay" items below were later removed or reworked (D37, D39).
+
 | M | Scope | h | Gate |
 |---|---|---|---|
 | M0 | Foundation docs, skills, probe disabled (done in N2) | – | G0 |

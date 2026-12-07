@@ -1,6 +1,6 @@
 # AGENTS.md — Who Wrapped This?
 
-Canonical rules for any coding agent. CLAUDE.md only adds Claude-specific notes. Docs map: SPEC → `docs/SPEC.md`, design → `docs/ARCHITECTURE.md`, visual identity/screens → `docs/DESIGN.md`, wire contracts → `docs/API.md`, gates → `docs/ACCEPTANCE.md`, why → `DECISIONS.md`, status → `PROGRESS.md`, plan → `ROADMAP.md`, threats → `SECURITY.md`.
+Canonical rules for any coding agent. CLAUDE.md only adds Claude-specific notes. Docs map: SPEC → `docs/SPEC.md`, design → `docs/ARCHITECTURE.md`, visual identity/screens → `docs/DESIGN.md`, wire contracts → `docs/API.md`, gates → `docs/ACCEPTANCE.md`, why → `DECISIONS.md`, evidence index → `docs/EVIDENCE.md`, privacy wording proposal → `docs/PRIVACY_PROPOSAL.md`, AI disclosure → `AI_USAGE.md`, status → `PROGRESS.md`, plan → `ROADMAP.md`, threats → `SECURITY.md`.
 
 ## Product (one line)
 Group gift room: friends add anonymous text notes asynchronously, then everyone guesses authors live; server-timed synchronized reveal; private downloadable keepsake; solo judge demo.

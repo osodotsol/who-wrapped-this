@@ -1,0 +1,31 @@
+# AI usage
+
+This project was built with an AI coding agent under the owner's direction. This page says what that means, so reviewers can weigh the repository accordingly.
+
+## What was used
+- **Claude Code** (Anthropic's CLI agent, running in VS Code) with Claude models (Opus 5.5 and Sonnet 5.5 are named in the commit trailers). Every commit in this repository carries a `Co-Authored-By: Claude …` trailer.
+- Claude Code sub-agents were used for web research, such as reading the Netlify Unwrapped rules. The record available when this page was written does not show them writing product code.
+- No AI runs inside the product. The app makes no model calls, has no AI-generated content at runtime, and ships no AI services or keys.
+
+## Who did what
+- **Owner (human):** chose the product idea and constraints (zero spend, no accounts, mobile first, Netlify Server and Blobs), set the milestone gates and the release boundary, approved the visual design, and authorized the single additional production deploy and the push to GitHub. The agent was told to stop for approval at design, deployment and publication points.
+- **AI agent:** wrote most of the source code, tests, scripts, CI workflows, documentation and design implementation, ran the checks, and recorded the results in `evidence/` and `PROGRESS.md`.
+- This description is based on the repository and the working record. The owner should correct it if it understates or overstates their own contributions before publishing.
+
+## How the output was checked
+Correctness claims are backed by executable checks rather than by the agent's say-so: 75 in-process acceptance tests with mutation checks, browser runs against local and deployed builds, remote runs from GitHub Actions, and recorded evidence ([docs/EVIDENCE.md](docs/EVIDENCE.md)). The tests were also written by the agent, so they check the agent's reading of the requirements; they are not an independent audit. No independent human security review has been done.
+
+## Repository files that are agent configuration
+- `AGENTS.md`, `CLAUDE.md`, `SKILLS.md`: project rules for coding agents (canonical rules in `AGENTS.md`).
+- `.claude/skills/`: agent skills. Four are project-specific (`hidden-author-review`, `netlify-blobs-cas`, `room-state-machine`, `smoke-gate`). The `netlify-*` skills are Netlify's generated agent documentation and are third-party material, not project code.
+
+## Third-party material
+- Photographs: Pexels License, listed with source pages in [public/img/CREDITS.md](public/img/CREDITS.md). Three of the nine files embed their photographers' names in metadata (the other six carry no creator fields); Pexels does not require attribution.
+- Fonts: Bricolage Grotesque and Newsreader, SIL Open Font License 1.1, texts in [public/fonts/](public/fonts) (`OFL-bricolage.txt`, `OFL-newsreader.txt`).
+- Brand mark, wordmark, wax seal, envelopes, stamp and patterns: original CSS and SVG made for this project.
+- npm dependencies (exact-pinned in `package.json`): `@netlify/blobs` (MIT), `@netlify/server` (MIT), `vite` (MIT), `netlify-cli` (MIT), `typescript` (Apache-2.0). Licences read from the installed packages on 2026-12-07; transitive dependencies were not individually audited.
+
+## Source licence
+No licence file has been added yet. **Recommendation: MIT** for the original source code, with third-party material keeping its own licences as listed above. Applying it also means setting `license`, `author` and `description` in `package.json`, which currently hold placeholders (`ISC`, empty). These are pending the owner's approval.
+
+The Netlify Unwrapped rules (read 2026-12-07) set no repository, licence or AI-disclosure requirement: a code link is optional, and AI-assisted apps count as the entrant's own work when they directed and reviewed the build. This page exists for transparency, not because the rules demand it.

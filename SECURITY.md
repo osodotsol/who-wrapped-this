@@ -19,6 +19,12 @@ Author identity of each note (highest), member tokens, note text, room availabil
 | Secret handling | No secrets in repo/logs; Netlify auth token is never read or printed by agents. |
 | Data retention | TTL expiry, host delete, no PII beyond nickname, no analytics. |
 
+## Trust assumptions and assurance level
+- **Operator and Netlify can read stored data.** Authors, notes and nicknames sit in Blobs without end-to-end encryption, so the site owner and Netlify (the hosting provider, which also processes request metadata such as IP addresses under its own policy) can read them. The controls above protect against clients, other members and the organizer, not against the operator or the platform.
+- **Anyone with the invite link and code can join** while a gift is collecting; the link is the credential. Tokens live in the participant's `localStorage`, so they are as exposed as the page and the device.
+- **Assurance**: the only verification is this project's own: 75 acceptance tests (written alongside the code, with hand-made fault injection recorded in `evidence/g1-mutation-2026-12-04.md` and `evidence/g4-local-mutation-2026-12-06.md`), browser and remote runs, and a secret scan of the full Git history with gitleaks 8.30.1 on 2026-12-07 (2 findings, both false positives: a fixture string in the old probe's log and the standard WebSocket handshake header literal). There has been **no independent professional security audit**. `npm audit` on 2026-12-06 reported 0 production and 12 development-only (netlify-cli transitive) advisories (`evidence/g4-draft4-checks-2026-12-06.md`).
+- **Single instance** (`scale.max = 1`): rate limits are per instance and in memory; durable caps in Blobs are the hard guard.
+
 ## Reporting
 Single-maintainer project; report privately to the repository owner. No bounty.
 

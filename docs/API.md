@@ -15,7 +15,7 @@ JSON, `no-store`. Auth = `Authorization: Bearer <token>` (server-issued; query t
 | `POST /api/rooms/:id/advance` | host | REVEALED | `{layer}` → snapshot (skips hold) |
 | `GET /api/rooms/:id/results[?layer=i]` | member | any | → `{layers:[{layer, noteId, text, authorId, guesses:[{memberId, guessedId, correct}]}], scores:{[memberId]:{correct, fooled}}, finale}` for revealed layers only; `?layer=i` unrevealed → **403 `hidden`** |
 | `DELETE /api/rooms/:id` | host | any | → `{deleted:true}`; later 410 then 404 |
-| `POST /api/demo` | – | – | **M4**, not yet built (WebSocket: see below) |
+| `POST /api/demo` | – | – | **Never built, by design (D39):** the demo is client-driven and uses the ordinary endpoints above (WebSocket: see below) |
 
 **Snapshot** (never contains authors or other layers' text): `{v, serverNow, state, recipient, occasion, me:{id,nickname,role}, members:[{id,nickname,host}], counts:{members,notes}, collectUntil, layer, layerCount, guessUntil, revealAt, holdUntil, note:{id,text,mood}|null, iAmAuthor, progress:{guessed,eligible}|null, myGuess, myNotes:[{id,text,mood}]}`. `note` is the current layer's note from GUESSING on; `myNotes` only while COLLECTING.
 
