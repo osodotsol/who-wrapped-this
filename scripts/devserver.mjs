@@ -13,7 +13,7 @@ const PORT = Number(process.argv[2] ?? 8898)
 const DIST = join(process.cwd(), 'dist')
 const BIG = { cap: 1_000_000, perMs: 1 }
 const app = createApp({ store: blobStore(memRaw()), ...(process.env.STRICT_LIMITS ? {} : { limits: { create: BIG, createAll: BIG, join: BIG, note: BIG, guess: BIG, read: BIG, host: BIG } }) })
-const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.json': 'application/json' }
+const MIME = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml', '.png': 'image/png', '.ico': 'image/x-icon', '.json': 'application/json', '.webp': 'image/webp', '.woff2': 'font/woff2', '.txt': 'text/plain; charset=utf-8' }
 
 const server = createServer(async (req, res) => {
   try {

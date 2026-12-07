@@ -1,0 +1,118 @@
+{
+  "base": "http://localhost:8898",
+  "at": "2026-12-07T12:11:07.992Z",
+  "results": [
+    {
+      "name": "keyboard: focus starts on the page heading after navigation",
+      "pass": true
+    },
+    {
+      "name": "keyboard: skip link, brand, nav links, create, then hero CTAs in reading order",
+      "pass": true,
+      "detail": [
+        "Skip to content",
+        "Who Wrapped This? Home",
+        "How it works",
+        "Occasions",
+        "My Gifts",
+        "Create a gift",
+        "Create a free gift",
+        "Try the demo"
+      ]
+    },
+    {
+      "name": "keyboard: focused control shows a visible focus ring",
+      "pass": true
+    },
+    {
+      "name": "anchor: \"Questions\" link scrolls to the FAQ and focuses its heading",
+      "pass": true
+    },
+    {
+      "name": "anchor: \"How it works\" works from the homepage without a reload",
+      "pass": true
+    },
+    {
+      "name": "links: every homepage link is a real route or an existing section (no dead links)",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "sample: pick, lock, countdown, stamp; reports the guess; makes no API call",
+      "pass": true,
+      "detail": {
+        "st": "You guessed Theo. It was Maya.",
+        "apiCalls": 0
+      }
+    },
+    {
+      "name": "create: Enter moves to step 2 with the occasion preset from the link and focus on it",
+      "pass": true,
+      "detail": {
+        "count": "Step 2 of 3",
+        "occ": "farewell",
+        "focus": "occasion-farewell"
+      }
+    },
+    {
+      "name": "create: Back keeps what was typed",
+      "pass": true
+    },
+    {
+      "name": "create: no room is created before the last step",
+      "pass": true
+    },
+    {
+      "name": "create: one confirmed submit makes one room and enters it",
+      "pass": true
+    },
+    {
+      "name": "gift room: arrow keys move between tabs and show the right panel",
+      "pass": true
+    },
+    {
+      "name": "my gifts: real room shows recipient, occasion, organizer role, live status and server counts",
+      "pass": true,
+      "detail": [
+        "OFor OlaFarewell·OrganizerCollecting notes · closes in 47h 59m1 person · 0 notesOpen gift room",
+        "OFor Old friendContributorExpired or deletedRemove from this browser"
+      ]
+    },
+    {
+      "name": "my gifts: a record the server does not know is shown as unavailable, never as active",
+      "pass": true
+    },
+    {
+      "name": "my gifts: no token is ever rendered",
+      "pass": true
+    },
+    {
+      "name": "my gifts: filters narrow the list",
+      "pass": true
+    },
+    {
+      "name": "my gifts: remove drops only that browser record",
+      "pass": true
+    },
+    {
+      "name": "mobile menu: opens, Escape closes it and returns focus to the toggle",
+      "pass": true
+    },
+    {
+      "name": "mobile menu: a link navigates and closes the menu",
+      "pass": true
+    },
+    {
+      "name": "reduced motion: every section is visible with no scroll-reveal hiding",
+      "pass": true
+    },
+    {
+      "name": "no console errors or CSP violations",
+      "pass": true,
+      "detail": {
+        "logs": [],
+        "viols": []
+      }
+    }
+  ]
+}

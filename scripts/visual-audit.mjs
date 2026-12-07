@@ -48,7 +48,7 @@ const UNHIDE = `(()=>{document.adoptedStyleSheets=document.adoptedStyleSheets.fi
 
 const PAUSE = `(()=>{const s=new CSSStyleSheet();s.replaceSync('*,*::before,*::after{animation-play-state:paused!important}');window.__ps=s;document.adoptedStyleSheets=[...document.adoptedStyleSheets,s];return true})()`
 const UNPAUSE = `(()=>{document.adoptedStyleSheets=document.adoptedStyleSheets.filter(x=>x!==window.__ps);return true})()`
-const STAMP_INK = [0xBE, 0x1A, 0x04], PAPER = [0xFF, 0xF6, 0xE8]
+const STAMP_INK = [0x9E, 0x30, 0x3D], PAPER = [0xFF, 0xFD, 0xF8] // M5 tokens --stamp on --paper
 async function contrast(p, label, mode) { // a scene can advance between the text query and the screenshot (timers are real): re-measure once before calling a failure
   const a = await contrastOnce(p, label, mode)
   if (!a.bad.length) return rec(`contrast ${label} [${mode}]: ${a.n} text runs, all meet AA (4.5 / large 3)`, true)

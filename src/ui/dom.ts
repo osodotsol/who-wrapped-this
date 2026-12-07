@@ -48,3 +48,22 @@ export function letters(word: string, cls = ''): HTMLElement {
   ;[...word].forEach((ch, i) => w.append(h('span', { class: ch === ' ' ? 'ch sp' : 'ch', css: { '--i': String(i), '--r': String(((i * 37) % 9) - 4) }, text: ch === ' ' ? ' ' : ch })))
   return w
 }
+
+/** "Maya (sim)" -> "M", "Ana Lucia" -> "AL". Decorative only: callers always show the full name as text too. */
+export function initials(name: string): string {
+  const w = name.replace(/\(sim\)$/i, '').trim().split(/\s+/).filter(Boolean)
+  return ((w[0]?.[0] ?? '?') + (w.length > 1 ? w[w.length - 1]![0] : '')).toUpperCase()
+}
+const tone = (name: string) => [...name].reduce((n, c) => (n * 31 + c.codePointAt(0)!) >>> 0, 7) % 5
+/** Initials avatar, hidden from assistive tech (the name is always rendered next to it). */
+export const avatar = (name: string, cls = '') => h('span', { class: `av t${tone(name)} ${cls}`, 'aria-hidden': 'true', text: initials(name) })
+
+/** Scroll emergence: `.rise` children get `.in` once visible. Without IntersectionObserver or with reduced motion, everything shows at once. */
+export function rise(root: HTMLElement): () => void {
+  const els = Array.from(root.querySelectorAll<HTMLElement>('.rise'))
+  if (reduced() || typeof IntersectionObserver !== 'function') { els.forEach((e) => e.classList.add('in')); return () => {} }
+  root.classList.add('motion')
+  const io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) } }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 })
+  els.forEach((e) => io.observe(e))
+  return () => io.disconnect()
+}

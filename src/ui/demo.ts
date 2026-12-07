@@ -2,8 +2,8 @@ import { ApiError, call, randomKey } from '../core/api.ts'
 import { DEMO_RECIPIENT, JUDGE_NICK, SIMS, newDriverState, plan, type DemoBots } from '../core/demo.ts'
 import { saveSession } from '../core/session.ts'
 import type { Session, Snap } from '../core/types.ts'
-import { blob, giftBox, sparkle } from './art.ts'
-import { clear, h, letters } from './dom.ts'
+import { seal } from './art.ts'
+import { clear, h } from './dom.ts'
 import { errorText } from './text.ts'
 
 const mem = new Map<string, string>()
@@ -38,10 +38,9 @@ async function runDemo(say: (m: string) => void): Promise<string> {
 
 export function demoScreen(main: HTMLElement, nav: (hash: string) => void, auto: boolean) {
   clear(main)
-  const gift = giftBox({ tag: 'DEMO' })
-  const status = h('p', { class: 'status', role: 'status' })
+  const status = h('p', { class: 'demo-status', role: 'status' })
   const err = h('p', { class: 'err', role: 'alert' })
-  const go = h('button', { class: 'btn primary big', type: 'button', 'data-t': 'demo-go' }, 'Start the demo')
+  const go = h('button', { class: 'btn primary lg', type: 'button', 'data-t': 'demo-go' }, 'Start the demo')
   const start = async () => {
     if (go.disabled) return
     go.disabled = true; err.textContent = ''
@@ -51,15 +50,20 @@ export function demoScreen(main: HTMLElement, nav: (hash: string) => void, auto:
     }
   }
   go.addEventListener('click', start)
-  const h1 = h('h1', { class: 'title', tabindex: '-1', 'aria-label': 'Try the demo' }, h('span', { class: 'kicker', 'aria-hidden': 'true', text: 'About 90 seconds, alone' }), h('span', { class: 'name', 'aria-hidden': 'true' }, letters('TRY IT', 'name-letters')))
-  main.append(h('section', { class: 'scene page' }, h('div', { class: 'art-col' }, h('div', { class: 'art-wrap' }, gift.el, sparkle())),
-    h('div', { class: 'body-col form-col' }, h1,
-      h('p', { class: 'lede', text: 'See a whole game in about 90 seconds, with no friends needed.' }),
-      h('ul', { class: 'facts' },
-        h('li', {}, h('b', { text: 'Real: ' }), 'a gift room on the real server, with real timers and server-coordinated reveals.'),
-        h('li', {}, h('b', { text: 'Simulated: ' }), 'Maya, Theo, Priya and Jonas. Their names say "(sim)". This page writes their notes and makes their guesses.')),
-      h('p', { class: 'fine', text: 'Nothing personal is used. The demo room is deleted when you replay or end it.' }),
-      go, status, err)))
+  const h1 = h('h1', { class: 'demo-h1', tabindex: '-1' }, 'Try a whole celebration ', h('em', { text: 'in about 90 seconds.' }))
+  main.append(h('section', { class: 'demo-intro' },
+    h('div', { class: 'demo-in' },
+      h('div', { class: 'demo-copy' },
+        h('p', { class: 'eyebrow', text: 'Solo demo · no friends needed' }), h1,
+        h('p', { class: 'sec-lede', text: `A gift for ${DEMO_RECIPIENT} is created on the real server. You are the organizer and a real guesser.` }),
+        h('ul', { class: 'facts' },
+          h('li', {}, h('b', { text: 'Real: ' }), 'a gift room on the real server, with real timers and server-coordinated reveals.'),
+          h('li', {}, h('b', { text: 'Simulated: ' }), 'Maya, Theo, Priya and Jonas. Their names say "(sim)". This page writes their notes and makes their guesses.')),
+        h('div', { class: 'demo-go' }, go, status, err),
+        h('p', { class: 'fine', text: 'Nothing personal is used. The demo room is deleted when you replay it, and expires on its own otherwise.' })),
+      h('div', { class: 'demo-art', 'aria-hidden': 'true' },
+        h('div', { class: 'paper demo-paper' }, h('span', { class: 'paper-kicker', text: 'Sample note' }), h('p', { class: 'demo-note', text: 'Still the only person who laughs at my terrible puns.' }), h('span', { class: 'demo-sig' }, h('small', { text: 'Written by' }), h('b', { text: 'Maya (sim)' }))),
+        seal('seal lg demo-seal')))))
   h1.focus({ preventScroll: true })
   if (auto) void start()
 }

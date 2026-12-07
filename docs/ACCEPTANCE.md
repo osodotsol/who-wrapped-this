@@ -30,6 +30,7 @@ Legend: ✅ local in-process (`npm run test:g1`, 67 tests; G1 = the first 27; `e
 | AT-KS-1 | keepsake escapes hostile text, has no script/network, strict CSP, print CSS, names every author, demo gifts labelled | ✅ (`m4.test.ts`, UI run) |
 | AT-DEMO-1 | solo demo on the real backend reaches the finale <= 90 s, sims labelled, tokens sessionStorage-only, replay deletes the room | ✅ (`demo-e2e.mjs`) |
 | AT-FIN-1 | finale shows group summary only: no scoreboard, awards or per-person ranking | ✅ (UI run) |
+| AT-M5-1 | M5 frontend: every homepage link resolves; keyboard order, anchors focus their heading, mobile menu Escape; create keeps values across steps and makes exactly one room on the final submit; My Gifts shows only server-verified status/counts, unknown records as unavailable, never a token; sample interaction makes no API call; reduced motion shows all content | ✅ (`scripts/m5-checks.mjs`, `evidence/m5-checks-*.json`); rendered contrast/overlap/long-note in light, dark, reduced (`scripts/visual-audit.mjs`) |
 | AT-DEMO-1 | solo `/demo` reaches FINALE + keepsake ≤90 s alone; isolated; expires | ☐ |
 
 ## Gates

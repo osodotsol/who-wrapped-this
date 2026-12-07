@@ -1,0 +1,192 @@
+{
+ "at": "2026-12-07T11:57:47.922Z",
+ "base": "http://127.0.0.1:8898",
+ "pass": 35,
+ "total": 35,
+ "worst": [],
+ "results": [
+  {
+   "name": "contrast home-360 [dark]: 19 text runs, all meet AA (4.5 / large 3)",
+   "pass": true
+  },
+  {
+   "name": "no decoration over readable text home-360 [dark]",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "no horizontal scroll home-360 [dark]",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "contrast home-desktop [dark]: 35 text runs, all meet AA (4.5 / large 3)",
+   "pass": true
+  },
+  {
+   "name": "no decoration over readable text home-desktop [dark]",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "no horizontal scroll home-desktop [dark]",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "contrast new-360 [dark]: 15 text runs, all meet AA (4.5 / large 3)",
+   "pass": true
+  },
+  {
+   "name": "no decoration over readable text new-360 [dark]",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "no horizontal scroll new-360 [dark]",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "contrast demo-intro-360 [dark]: 20 text runs, all meet AA (4.5 / large 3)",
+   "pass": true
+  },
+  {
+   "name": "no decoration over readable text demo-intro-360 [dark]",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "no horizontal scroll demo-intro-360 [dark]",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "contrast demo-intro-desktop [dark]: 26 text runs, all meet AA (4.5 / large 3)",
+   "pass": true
+  },
+  {
+   "name": "no decoration over readable text demo-intro-desktop [dark]",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "no horizontal scroll demo-intro-desktop [dark]",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "contrast demo-collect-360 [dark]: 17 text runs, all meet AA (4.5 / large 3)",
+   "pass": true
+  },
+  {
+   "name": "no decoration over readable text demo-collect-360 [dark]",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "no horizontal scroll demo-collect-360 [dark]",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "contrast long-guess-360 [dark]: 27 text runs, all meet AA (4.5 / large 3)",
+   "pass": true
+  },
+  {
+   "name": "no decoration over readable text long-guess-360 [dark]",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "no horizontal scroll long-guess-360 [dark]",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "long note in countdown is reachable (scrollable or fully shown) [dark]",
+   "pass": true,
+   "detail": {
+    "scrolls": false,
+    "overflowY": "visible",
+    "visibleChars": 298,
+    "top": 271.75,
+    "bottom": 732.765625,
+    "vh": 640
+   }
+  },
+  {
+   "name": "contrast long-countdown-360 [dark]: 25 text runs, all meet AA (4.5 / large 3)",
+   "pass": true
+  },
+  {
+   "name": "no decoration over readable text long-countdown-360 [dark]",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "no horizontal scroll long-countdown-360 [dark]",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "stamp never covers the note text, during or after the slam [dark]",
+   "pass": true,
+   "detail": {
+    "n": 12,
+    "covered": []
+   }
+  },
+  {
+   "name": "stamped long note is shown in full [dark]",
+   "pass": true,
+   "detail": {
+    "clipped": false,
+    "overflowY": "visible",
+    "text": 276
+   }
+  },
+  {
+   "name": "contrast long-stamped-360 [dark]: 25 text runs, all meet AA (4.5 / large 3)",
+   "pass": true
+  },
+  {
+   "name": "no decoration over readable text long-stamped-360 [dark]",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "no horizontal scroll long-stamped-360 [dark]",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "contrast demo-finale-360 [dark]: 18 text runs, all meet AA (4.5 / large 3)",
+   "pass": true
+  },
+  {
+   "name": "no decoration over readable text demo-finale-360 [dark]",
+   "pass": true,
+   "detail": []
+  },
+  {
+   "name": "no horizontal scroll demo-finale-360 [dark]",
+   "pass": true,
+   "detail": 0
+  },
+  {
+   "name": "demo reached the finale with the long note [dark]",
+   "pass": true,
+   "detail": [
+    "g",
+    "c",
+    "r"
+   ]
+  },
+  {
+   "name": "no console errors, warnings or CSP violations [dark]",
+   "pass": true,
+   "detail": []
+  }
+ ]
+}

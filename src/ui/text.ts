@@ -25,5 +25,14 @@ export function errorText(e: unknown): string {
   if (e instanceof ApiError) return e.status === 429 ? MSG.rate! : MSG[e.code] ?? 'Something went wrong. Please try again.'
   return 'Something went wrong. Please try again.'
 }
-export const OCCASION_LABEL: Record<string, string> = { birthday: 'Birthday', anniversary: 'Anniversary', farewell: 'Farewell', thanks: 'Thank you', congrats: 'Congrats', other: 'Just because' }
+export const OCCASION_LABEL: Record<string, string> = { birthday: 'Birthday', anniversary: 'Anniversary', farewell: 'Farewell', thanks: 'Thank you', congrats: 'Congratulations', other: 'Holidays & just because' }
+/** Copy per supported occasion (display only: the server stores just the value). */
+export const OCCASION_COPY: Record<string, { line: string; tone: string }> = {
+  birthday: { line: 'Another year, a stack of secret notes.', tone: 'ribbon' },
+  anniversary: { line: 'Years of stories, told by the people who saw them.', tone: 'burgundy' },
+  congrats: { line: 'Graduations, promotions, big news.', tone: 'gold' },
+  farewell: { line: 'Send them off with everything you never said.', tone: 'ink' },
+  thanks: { line: 'For the colleague, the coach, the friend who showed up.', tone: 'forest' },
+  other: { line: 'Christmas, the holidays, or no reason at all.', tone: 'pine' },
+}
 export const MOODS = ['🎉', '💛', '😂', '🥹', '🔥', '✨']

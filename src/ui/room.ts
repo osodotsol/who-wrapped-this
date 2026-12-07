@@ -5,10 +5,9 @@ import { Feed, sceneKey } from '../core/feed.ts'
 import { dropSession, saveSession } from '../core/session.ts'
 import { buildKeepsake, slug } from '../core/keepsake.ts'
 import { dropBots, loadBots, startDriver } from './demo.ts'
-import { OCCASION_LABEL } from './text.ts'
 import type { Frame, Reveal, Session, Snap } from '../core/types.ts'
 import { clear, h } from './dom.ts'
-import { announce, setBadge, type Shell } from './shell.ts'
+import { announce, setBadge, setMode, type Shell } from './shell.ts'
 import { collectScene, finaleScene, goneScene, guessScene, lockedScene, revealScene, revealedScene, type Ctx, type SceneInst } from './scenes.ts'
 
 export const inviteLink = (s: Session) => `${location.origin}${location.pathname}#/j/${s.room}/${s.invite}?for=${encodeURIComponent(s.title || s.forName)}`
@@ -22,7 +21,7 @@ export function mountRoom(shell: Shell, sess0: Session, nav: (hash: string) => v
   let dead = false, fetchingResults = false
   const stage = h('div', { class: 'stage' })
   clear(shell.main)
-  if (sess.demo) shell.main.append(h('p', { class: 'demo-banner', 'data-t': 'demo-banner', role: 'note' }, h('b', { text: 'DEMO · ' }), 'Maya, Theo, Priya and Jonas (sim) are simulated. The room, timers and reveals are real.'))
+  if (sess.demo) shell.main.append(h('p', { class: 'demo-banner', 'data-t': 'demo-banner', role: 'note' }, h('b', { text: 'Demo · ' }), 'Maya, Theo, Priya and Jonas (sim) are simulated. The room, timers and reveals are real.'))
   shell.main.append(stage)
   const say = (m: string) => announce(shell, m)
   const path = (sub = '') => `/api/rooms/${sess.room}${sub}`
@@ -76,7 +75,7 @@ export function mountRoom(shell: Shell, sess0: Session, nav: (hash: string) => v
       const name = new Map(s.members.map((m) => [m.id, m.nickname]))
       const layers = [...feed.reveals.values()].sort((a, b) => a.layer - b.layer).map((r) => ({ layer: r.layer + 1, text: r.text, mood: feed.moods.get(r.layer) ?? null, author: name.get(r.authorId) ?? 'Someone', right: r.guesses.filter((g) => g.correct).length, total: r.guesses.length }))
       const date = new Date(clock.now()).toLocaleDateString('en', { year: 'numeric', month: 'long', day: 'numeric' })
-      const html = buildKeepsake({ recipient: s.recipient, occasion: OCCASION_LABEL[s.occasion] ?? s.occasion, date, crew: s.members.map((m) => m.nickname), layers, demo: sess.demo === true })
+      const html = buildKeepsake({ recipient: s.recipient, occasion: s.occasion, date, crew: s.members.map((m) => m.nickname), layers, demo: sess.demo === true })
       const url = URL.createObjectURL(new Blob([html], { type: 'text/html' }))
       const a = h('a', { href: url, download: `gift-for-${slug(s.recipient)}.html` })
       document.body.append(a); a.click(); a.remove()
@@ -93,6 +92,7 @@ export function mountRoom(shell: Shell, sess0: Session, nav: (hash: string) => v
   const swap = (key: string, inst: SceneInst) => {
     cur?.inst.el.remove()
     cur = { key, inst }
+    setMode(inst.mode ?? 'site')
     inst.el.classList.add('enter')
     clear(stage); stage.append(inst.el)
     window.scrollTo(0, 0)
@@ -167,6 +167,7 @@ export function mountRoom(shell: Shell, sess0: Session, nav: (hash: string) => v
   void boot()
 
   return () => {
+    setMode('site')
     dead = true; stopDemo?.(); clearInterval(tickT); conn?.stop(); conn = null
     document.removeEventListener('visibilitychange', onVis); removeEventListener('offline', onOff); removeEventListener('online', onOn)
     setBadge(shell, null)
