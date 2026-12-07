@@ -74,3 +74,6 @@ Nicknames only; no email/analytics/cookies; IPs only in transient bucket keys; e
 
 ## Deploy
 Draft aliases for tests; one production deploy at G4; probe reachable only if `N1_PROBE_ENABLED=1` (never on public deploys).
+
+## Frontend map (M5)
+Look, tokens, motion and screen list: `DESIGN.md` (not repeated here). Code: `src/main.ts` hash router (`#/` home, `#/gifts`, `#/new`, `#/j/:room/:code`, `#/r/:room`, `#/demo`) · `src/ui/shell.ts` floating nav + connection badge + `data-mode` (`site` vs immersive `live`) · `src/ui/home.ts` marketing page · `create.ts`, `invite.ts`, `gifts.ts` · `src/ui/room.ts` owns one live room (snapshot, WebSocket, HTTP fallback, recovery) and picks a scene · `src/ui/scenes.ts` Gift Room, guessing, countdown, signature stamp, memories · `src/core/` is UI-free (API client, clock, connection, feed, session storage, keepsake, demo policy). The client never sends time or roles and reads authors only from `reveals`. My Gifts reuses the `wwt.s.*` browser records and verifies each with one authenticated `GET /api/rooms/:id`.

@@ -1,0 +1,37 @@
+HTTP/2 200 
+accept-ranges: bytes
+age: 0
+cache-control: public,max-age=0,must-revalidate
+cache-status: "Netlify Edge"; fwd=miss; fwd-status=200; stored
+content-security-policy: default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self' ws: wss:; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+content-type: text/html; charset=UTF-8
+date: Mon, 07 Dec 2026 19:46:17 GMT
+etag: "c80e15987bc4ac376ad5861eb9db2625-ssl"
+permissions-policy: camera=(), microphone=(), geolocation=(), payment=()
+referrer-policy: no-referrer
+server: Netlify
+strict-transport-security: max-age=31536000; includeSubDomains; preload
+vary: Accept-Encoding
+x-content-type-options: nosniff
+x-frame-options: DENY
+x-nf-request-id: 01M990NTWEPYXDV3FM2KYVVS51
+
+OK header content-security-policy:.*frame-ancestors 'none'
+OK header x-frame-options: DENY
+OK header x-content-type-options: nosniff
+OK header referrer-policy: no-referrer
+OK frontend title
+GET /api/cas 404
+POST /api/cas 404
+GET /api/state 404
+POST /api/state 404
+GET /api/author 404
+POST /api/author 404
+GET /api/cleanup 404
+POST /api/cleanup 404
+GET /ws 404
+POST /ws 404
+GET /api/probe 404
+POST /api/probe 404
+foreign-origin POST /api/rooms 403
+unauth unknown room 404
