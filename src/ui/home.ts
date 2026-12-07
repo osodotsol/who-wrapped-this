@@ -181,6 +181,7 @@ const FAQ: [string, string][] = [
   ['Can the person we are celebrating take part?', 'Yes. They open the same invitation and choose “I’m the guest of honour”. They join the celebration and guess like everyone else, without writing a note. Nobody sees anyone’s notes while they are being collected.'],
   ['When does the celebration begin?', 'The organizer can start it as soon as 3 people and 3 notes are in. If nobody starts it, it begins when the collection window you picked (1 hour to 7 days) closes, as long as that minimum has been reached. Open the gift to watch with everyone.'],
   ['Who can see who wrote each note?', 'Nobody, the organizer included, until that note’s reveal. Authors are kept apart on the server and a name is only sent out when its reveal time arrives.'],
+  ['What do you collect about me?', 'Only what you type: the nickname you choose and the notes you write, plus the gift’s name and occasion. They are used only to run the gift and to build your keepsake, they are not sold or shared (the site is hosted on Netlify), and people in the same gift see the nicknames. There are no accounts, analytics or ads. Your IP address is used briefly in server memory to limit abuse.'],
   ['How long does a gift stay online?', 'A gift that never starts is removed 3 days after its collection window closes. After the celebration the room stays available for 7 days, then it is deleted. The organizer can delete it at any time.'],
   ['Can I open my gifts on another device?', 'No. There are no accounts: My Gifts lists the gifts created or joined in this browser. Clearing browser data or switching devices removes access, and it cannot be restored for you.'],
   ['How do we keep the notes?', 'Download the keepsake at the end. It is one file with every note and its author that works offline, prints well and stays yours after the room is deleted.'],
@@ -208,7 +209,7 @@ export function footer(): HTMLElement {
       h('div', { class: 'foot-brand' }, h('a', { class: 'brand', href: '#/', 'aria-label': 'Who Wrapped This? Home' }, mark(), wordmark()), h('p', { text: 'Secret notes from the people who love them, unwrapped together.' })),
       h('nav', { 'aria-label': 'Footer' }, h('ul', { class: 'foot-links' }, link('How it works', '#/?s=how'), link('Occasions', '#/?s=occasions'), link('Questions', '#/?s=faq'), link('My Gifts', '#/gifts'), link('Create a gift', '#/new'), link('Try the demo', '#/demo'))),
       h('div', { class: 'foot-fine' },
-        h('p', { text: 'Privacy: no accounts, no ads, no tracking. A gift stores nicknames and notes only, and is deleted automatically (3 days after an unstarted gift closes, 7 days after a celebration).' }),
+        h('p', { text: 'Privacy: no accounts, ads or analytics. We store only the nicknames and notes people type into a gift, and use them only to run that gift and let its members download the keepsake. They are not sold or shared (the site is hosted on Netlify). They are deleted automatically, 3 days after an unstarted gift closes and 7 days after a celebration, or when the organizer deletes the gift. Your IP address is used briefly in server memory to limit abuse.' }),
         h('p', { text: 'Photography: Pexels-licensed stock; people shown are not customers. Runs on Netlify.' }))))
 }
 

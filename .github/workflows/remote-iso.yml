@@ -20,7 +20,7 @@ jobs:
       - name: Preflight (no rooms created; any failure aborts, nothing is retried that creates)
         run: |
           set -e
-          case "${{ inputs.base }}" in https://n1-draft--*.netlify.app) ;; *) echo "refusing non-draft base"; exit 2;; esac
+          case "${{ inputs.base }}" in https://n1-draft--who-wrapped-this-n1.netlify.app|https://m5-draft--who-wrapped-this-n1.netlify.app) ;; *) echo "refusing unauthorized base"; exit 2;; esac
           curl -fsS -m 20 "${{ inputs.base }}/api/health" | tee health.json
           for i in 1 2 3 4 5; do
             t=$(curl -s -o /dev/null -w "%{http_code} %{time_total}" -m 10 "${{ inputs.base }}/")
