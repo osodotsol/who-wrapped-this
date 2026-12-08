@@ -20,7 +20,7 @@ Correctness claims are backed by executable checks rather than by the agent's sa
 - `.claude/skills/`: agent skills. Four are project-specific (`hidden-author-review`, `netlify-blobs-cas`, `room-state-machine`, `smoke-gate`). The `netlify-*` skills are Netlify's generated agent documentation and are third-party material, not project code.
 
 ## Third-party material
-- Photographs: Pexels License, listed with source pages in [public/img/CREDITS.md](public/img/CREDITS.md). **Redistribution in a public repository is not cleared** (see the README licence section). Three of the nine files embed their photographers' names in metadata (the other six carry no creator fields); Pexels does not require attribution.
+- Photographs: Pexels License, listed with source pages in [public/img/CREDITS.md](public/img/CREDITS.md). The files are not committed: `scripts/fetch-photos.mjs` downloads the exact renditions from Pexels and verifies them (`evidence/photo-provenance-2026-12-08.md`). Three of the nine files embed their photographers' names in metadata (the other six carry no creator fields); Pexels does not require attribution.
 - Fonts: Bricolage Grotesque and Newsreader, SIL Open Font License 1.1, texts in [public/fonts/](public/fonts) (`OFL-bricolage.txt`, `OFL-newsreader.txt`).
 - Brand mark, wordmark, wax seal, envelopes, stamp and patterns: original CSS and SVG made for this project.
 - Netlify agent skills in `.claude/skills/netlify-*` (16 directories): Netlify's documentation, MIT, © 2025 Netlify, from the `netlify/context-and-tools` repository's published licence. Notice in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The files were delivered by the Netlify CLI's skills mechanism and were not byte-compared with that repository.

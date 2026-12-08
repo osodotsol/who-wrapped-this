@@ -32,3 +32,6 @@ Single-maintainer project; report privately to the repository owner. No bounty.
 On production the Free-tier Netlify platform injects `<script async src="/.netlify/scripts/hud...">` into HTML. Our CSP blocks its inline script/style (console shows 4 CSP violations); the app is unaffected. Do not add `unsafe-inline` to silence it. Demo e2e's "no console errors/CSP violations" checks will report this on production only.
 
 M5 release (2026-12-07): same HUD interaction, 3 blocked inline script/style injections on production, none from our code (draft shows 0). Evidence `evidence/m5-production-2026-12-07.md`.
+
+## Manual production validation (2026-12-08)
+The owner ran one full celebration on production with three independent desktop browser sessions, opened the finale on a physical smartphone and opened the downloaded keepsake offline. The keepsake file was inspected: no script, no inline handlers, no external references, policy `default-src 'none'; style-src 'unsafe-inline'`. Scope and artifacts: `evidence/manual-production-2026-12-08.md`.

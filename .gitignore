@@ -5,3 +5,6 @@ evidence/*.tmp
 .claude/settings.local.json
 .env
 .env.*
+
+# Pexels photographs: fetched by scripts/fetch-photos.mjs, not redistributed in this repository
+public/img/*.webp

@@ -1,8 +1,7 @@
 # Image and font credits
 
-All photographs come from Pexels under the Pexels License (https://www.pexels.com/license/): free to use and modify, attribution not required, no sale of unaltered copies, no implied endorsement. They were downloaded once, re-encoded as WebP and are self-hosted, so the site makes no third-party image requests. The people shown are stock models, not customers or users of this product.
+All photographs come from Pexels under the Pexels License (https://www.pexels.com/license/): free to use and modify, attribution not required, no sale of unaltered copies, no implied endorsement. Each file is the unmodified WebP rendition served by Pexels' image CDN (verified by SHA-256, see `evidence/photo-provenance-2026-12-08.md`). The site self-hosts them, so visitors' browsers make no third-party image requests. They are not committed to this repository: run `node scripts/fetch-photos.mjs` to download and verify them before building. The people shown are stock models, not customers or users of this product.
 
-**Open question (2026-12-08):** the Pexels License forbids redistributing photos on other stock or wallpaper platforms and selling them unaltered. Serving them on the site is ordinary use; committing them to a public source repository under an open licence has not been cleared with Pexels. Until it is, the repository must stay private or the photos must be replaced with CC0 or original images. The MIT recommendation for the source code does not cover these files.
 
 | File | Pexels photo id | Page |
 |---|---|---|

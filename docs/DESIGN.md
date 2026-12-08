@@ -24,7 +24,7 @@ Ivory `#FAF7F0` (cream), paper `#FFFDF8`, muted paper `#F1EBDD` (cream-2), ink `
 Bricolage Grotesque (variable 200–800): headlines (700–800, tight tracking), UI and body (400–500). Newsreader (variable, roman + italic): editorial accents, every note's text, the keepsake look. No third-party font requests.
 
 ## Assets (`public/img/`, licences in `public/img/CREDITS.md`)
-Nine Pexels-licensed photos, re-encoded WebP (28–143 KB). People shown are stock models, never presented as customers. Brand mark, envelopes, seal, stamp and patterns are original CSS/SVG.
+Nine Pexels-licensed photos, Pexels CDN WebP renditions (28–143 KB; fetched by `scripts/fetch-photos.mjs`, not committed). People shown are stock models, never presented as customers. Brand mark, envelopes, seal, stamp and patterns are original CSS/SVG.
 
 ## Layout and responsiveness
 Designed at 360×640 first, then 768 and 1280+. Desktop hero is a 2-column editorial split with both CTAs above the fold at 1280×720; sections alternate full-bleed photo / ivory / burgundy to create overlap. Touch targets ≥44 px everywhere (the e2e audit checks every visible control).

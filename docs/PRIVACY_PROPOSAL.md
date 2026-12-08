@@ -1,6 +1,6 @@
 # Website privacy wording (corrected 2026-12-08)
 
-**Status: implemented in a local, unpushed commit (`src/ui/home.ts` footer and FAQ, `src/ui/create.ts`, `src/ui/scenes.ts`); not deployed.** The running site (deploy `6b170ca631845ed2a3c48480`) still shows the older wording under "Deployed today". Deploying means a new production deploy, which needs the owner's approval and a deploy budget. If the Netlify Unwrapped entry is already submitted, check the rules before any new production deploy: they say not to publish new production deploys of an entry's site after the track deadline until winners are announced.
+**Status: implemented in a local, unpushed commit on branch `privacy-runtime` (`src/ui/home.ts` footer and FAQ, `src/ui/create.ts`, `src/ui/scenes.ts`); not deployed.** The running site (deploy `6b170ca631845ed2a3c48480`) still shows the older wording under "Deployed today". Deploying means a new production deploy, which needs the owner's approval and a deploy budget. The Track 1 deadline passed on 2026-12-07 at 11:59 pm PT. Section 6 of the Netlify Unwrapped rules says not to publish new production deploys of an entry's site after the deadline until winners are announced (planned for 2026-12-18), so this wording should not be deployed before then. The commit is kept on the local branch `privacy-runtime`.
 
 The fuller statement for repository readers is in [ARCHITECTURE §Privacy](ARCHITECTURE.md#privacy) and the [README](../README.md#security-and-privacy).
 

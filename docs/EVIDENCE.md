@@ -6,6 +6,9 @@
 
 Counts are per suite and are never summed. Every row names its environment: **local** (in-process or `scripts/devserver.mjs`), **draft** (a Netlify deploy alias with real Blobs), or **production**.
 
+## Check it in one command
+`npm run judge` ([`scripts/judge.mjs`](../scripts/judge.mjs)) re-runs typecheck, the 75 acceptance tests and the build, then re-reads every recorded file in the table below and confirms its count from the file, saying which results ran now and which are recorded. `--online` adds read-only requests to production. It creates no rooms and writes nothing except `dist/`.
+
 ## Current results (release `6b170ca631845ed2a3c48480`, 2026-12-07)
 
 | Suite | Env | Result | Artifact | Establishes | Does not establish |
@@ -19,6 +22,7 @@ Counts are per suite and are never summed. Every row names its environment: **lo
 | M5 frontend checks (`scripts/m5-checks.mjs`, AT-M5-1) | local | 21/21 | `m5-checks-m5-final.json` | Links, keyboard order, one-room-per-create, My Gifts never shows a token | |
 | Isolation (`scripts/g2-remote.mjs iso`, GitHub Actions run 47903202662) | **draft `m5-draft`, not production** | **11/11** | `g2-remote-iso-ci-47903202662.json` | Cross-room tokens refused on WS (4401) and HTTP (401); room Y received nothing while X played; every layer once per client; no author or future text in 36 frames | Production isolation. The workflow refuses production by design; server code is identical (backend diff empty) |
 | Production smoke (run 47903142250) | **production** | headers present; 12/12 probe and legacy routes 404; foreign-origin POST 403; unknown room 404; WebSocket 1/1 | `m5-production-2026-12-07.md`, `m5-prod-smoke-m5-prod-http.txt`, `m5-prod-m4-remote-pong-m5-prod.json` | The deployed surface is locked down and live | |
+| Manual celebration by the owner (3 independent desktop browser sessions; finale on a physical smartphone; keepsake opened offline) | **production**, 2026-12-08 | 13/13 owner-confirmed checkpoints | `manual-production-2026-12-08.md` | The released app works end to end for real participants; the keepsake is self-contained (artifact inspected: no script, no external references) | Timing on physical devices; manual reconnection; an independent usability study |
 | Production solo demo | **production** | **13/15**, finale in **67 s** | `m5-prod-demo-m5-prod.json` | Real demo on production; hidden-author scan 0 violations in 37 frames; sims labelled | The 2 failures are the Netlify HUD CSP noise below |
 
 ### Reading the demo timings
@@ -41,7 +45,7 @@ The in-test pass condition is a 250 ms *spread* and it held. The product target 
 ## Not verified (state plainly)
 - **Host recovery and lost create responses**: members can re-join with a saved key while their browser storage survives; the host has no recovery path and a lost create response leaves an orphan room (README, Known limitations).
 - **Timing of deletion**: tested as eligibility times and sweeper logic (AT-RET-1), not observed as wall-clock deletion on production.
-- **Physical phones** (gate G3): mobile behaviour is headless Chrome at 360×640 only.
+- **Physical phones** (gate G3, partly): the automated mobile runs are headless Chrome at 360×640. On 2026-12-08 the owner opened a finished production celebration on a physical smartphone and opened its keepsake offline ([manual record](../evidence/manual-production-2026-12-08.md)); a whole game played on phones, and reveal timing on phones, have not been run.
 - **Production 429 UX**: rate-limit responses are tested in-process (AT-RL-1) but not observed on production.
 - **A platform-forced WebSocket cut**: a redeploy mid-game was exercised on a draft (`g2-remote-restart-draft3.json`, 9/9) and the client reconnected, but a cut initiated by the platform itself has not been seen.
 - **Isolation on production**: run on the draft instead (above).
@@ -106,13 +110,15 @@ Mutation checks: `g1-mutation-2026-12-04.md` and `g4-local-mutation-2026-12-06.m
 | `g4-production-2026-12-06.md` | First production deploy (`6b15eafffb98780416c58638`, the rollback target; the project has made two production deploys in total) |
 | `m5-production-2026-12-07.md`, `m5-production-deploy.json` | This release (deploy `6b170ca631845ed2a3c48480`) |
 | `errata-2026-12-08.md` | Corrections to earlier statements (synchronization, recovery, storage keys, deploy count, personal data, expiry timing, reproduction commands, licences) |
+| `manual-production-2026-12-08.md` | Owner's manual production celebration, artifact checks, scope |
+| `photo-provenance-2026-12-08.md` | All nine photos byte-identical to Pexels' own renditions; licence terms; why the files are fetched rather than committed |
 | `publication-review-2026-12-07.md` | Secret scan of all reachable history (gitleaks 8.30.1: 2 false positives), screenshot review and open publication items |
 | `m3-ui-run1…3.json` | Early UI runs with failures, kept as history; later runs fixed them |
 
 Deploy JSON files contain the Netlify site id and project URLs; these identify the project but are not credentials.
 
 ## Screenshots
-`docs/screens/` holds the six README screenshots (captured from the M5 build). `evidence/m3-shots/`, `m4-shots/`, `m5-shots/` hold every UI run's captures: the same screens repeated across runs, so most files differ only slightly. They are documentation of runs, not marketing images. All 598 distinct PNG/JPG screenshots were OCR-scanned and viewed for credentials and personal information; method, findings and limits are in [`evidence/publication-review-2026-12-07.md`](../evidence/publication-review-2026-12-07.md).
+`docs/screens/` holds the README screenshots: captures of the M5 build and of the demo run (`evidence/m4-shots/m5-final/`, converted to JPEG, the finale cropped), plus `production-finale-phone.jpg`, the owner's production phone screenshot cropped to remove the status bar and all personal messages. `evidence/m3-shots/`, `m4-shots/`, `m5-shots/` hold every UI run's captures: the same screens repeated across runs, so most files differ only slightly. They are documentation of runs, not marketing images. All 598 distinct PNG/JPG screenshots were OCR-scanned and viewed for credentials and personal information; method, findings and limits are in [`evidence/publication-review-2026-12-07.md`](../evidence/publication-review-2026-12-07.md).
 
 ## Fingerprints
 Evidence is identified by Git history rather than separate checksums. Production deploy id, the CI run ids above, and the content-hashed bundle names give independent anchors: a reviewer can compare `index-B9obaT9z.js` served by production with a clean build.

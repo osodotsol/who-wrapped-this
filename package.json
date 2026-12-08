@@ -6,7 +6,9 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "test:g1": "node --test \"scripts/accept/*.test.ts\"",
-    "typecheck": "tsc -p ."
+    "typecheck": "tsc -p .",
+    "judge": "node scripts/judge.mjs",
+    "photos": "node scripts/fetch-photos.mjs"
   },
   "keywords": [],
   "author": "",

@@ -1,258 +1,301 @@
 # Who Wrapped This?
 
-A group gift made of secret notes. Friends each write up to three anonymous notes for one person. Later everyone unwraps the notes together, guesses who wrote each one, and the server reveals every author at the same instant on every phone. Afterwards each participant can download a keepsake: one offline HTML file with every note and its author.
+**Wrap memories. Unwrap together.**
 
-The interesting engineering is not the notes. It is keeping authorship secret from everyone, including the organizer, until a server-chosen moment, and then making every device show the reveal together, on Netlify Server and Netlify Blobs with no database, no accounts and no third-party requests.
+Some of the best things people will ever say to a friend never get said, because a group card shows who wrote what and everyone writes the safe line. Who Wrapped This? turns those messages into a gift you open together. Friends each write up to three anonymous notes for one person. When the celebration begins, the notes are unwrapped one at a time on everyone's phone, the group guesses who wrote each one, and the server reveals the author to every connected participant at the same moment. When the last note is revealed, everyone can download a keepsake that works offline: every note and the name of the person who wrote it.
 
-| | |
-|---|---|
-| **Live app** | https://who-wrapped-this-n1.netlify.app (free, no account) |
-| **Judge demo** (about 90 s, solo) | https://who-wrapped-this-n1.netlify.app/#/demo |
-| **Evidence index** | [docs/EVIDENCE.md](docs/EVIDENCE.md) |
-| **Architecture** | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
-| **API contract** | [docs/API.md](docs/API.md) |
-| **Security** | [SECURITY.md](SECURITY.md) |
-| **Decisions** | [DECISIONS.md](DECISIONS.md) |
-| **AI-assisted development** | [AI_USAGE.md](AI_USAGE.md) |
+It is a party game, a group card and a memory book in one, built for birthdays, farewells, anniversaries, thank-yous, congratulations and the holidays.
 
-Built for Netlify Unwrapped, Track 1 (gifting and holiday games), featured primitive: **Netlify Server**, with **Netlify Blobs** as the only datastore.
+**[Open the live app](https://who-wrapped-this-n1.netlify.app)** · **[Play the 90-second demo](https://who-wrapped-this-n1.netlify.app/#/demo)** · [How it is built](#system-architecture) · [Verified results](#verified-results) · [Getting started](#getting-started)
 
-![Home page](docs/screens/home-desktop.jpg)
+![Who Wrapped This? home page](docs/screens/home-desktop.jpg)
 
-Screens below are real captures of the M5 build from the automated browser run, using fictional test data (note text such as "NOTE-BEA-2 ..." is a test fixture).
+## About
 
-| | |
-|---|---|
-| ![Create a gift](docs/screens/create.jpg)<br>Create: recipient, occasion, collection window | ![Reveal](docs/screens/stamp-desktop.jpg)<br>Reveal: the author appears only when the server reveals it |
-| ![Invitation on a phone](docs/screens/invite-mobile.jpg)<br>Invitation (360×640) | ![Guess on a phone](docs/screens/guess-mobile.jpg)<br>Guessing with a server-timed countdown (360×640) |
-| ![Memories](docs/screens/finale-desktop.jpg)<br>Memories: group summary and keepsake download | |
+- **What it does.** One person creates a gift and shares an invitation link. Friends join with a nickname and write secret notes, and the person being celebrated can join to guess without writing. When the group is ready (at least 3 people and 3 notes), or when the collection window closes, the celebration starts: each note gets a 45-second guessing round, a short countdown and a stamped reveal of its author. It ends in a shared "Look how loved you are" finale and a downloadable keepsake.
+- **Who it is for.** Any group with a link: no accounts, no app to install, no payment. It is designed for phones first (360 × 640) and works in any modern browser.
+- **What makes it different.** The anonymity is real, and it is the game. Nobody, the organizer included, can see who wrote a note until its reveal, because authorship never leaves the server before then. The reveal is a live moment the group shares.
+- **How Netlify powers it.** A single long-lived **Netlify Server** process runs the whole celebration: HTTP API, authentication, authenticated WebSockets, a server-side state machine and per-room timers that fire each reveal. **Netlify Blobs** is the only datastore, and its conditional writes keep the game consistent without a database.
+- **What is verified.** 75 acceptance tests, including crash injection at 112 points across a full game. Four-browser multiplayer runs passed on a real Netlify deploy (106/106). An owner-run celebration on production used three real browser sessions and a physical phone.
+- **Status.** Live at https://who-wrapped-this-n1.netlify.app (production deploy `6b170ca6`, published 7 December 2026). Free, with no sign-in.
 
-## Why it exists
+## For judges: experience it, then verify it
 
-Group gifts usually fail in one of two ways. A shared card or chat thread shows who wrote what, so people write the safe thing. An anonymous form hides authors but is a spreadsheet at the end, with no shared moment. This project makes the *guessing and revealing* the gift: the notes are anonymous while the group guesses, and the reveal is one synchronized event.
+### Play the demo (about 90 seconds, on your own)
+The demo needs no friends. It creates a **real gift room on the production server** and joins four simulated friends, Maya, Theo, Priya and Jonas, each clearly labelled `(sim)`. Your page plays them through the same public API a real participant uses. You are the organizer and a real guesser.
 
-That design needs three things most small apps skip, and they are what this repository demonstrates:
+| Step | Do this | You should see |
+|---|---|---|
+| 1 | Open **[the demo](https://who-wrapped-this-n1.netlify.app/#/demo)** and start it | A birthday gift for "Jordan" fills with notes from the four simulated friends |
+| 2 | Wait for the celebration to begin | "Gift 1 of 5: Who wrapped this?" with a mystery note and a 45-second ring |
+| 3 | Pick who you think wrote it | Your guess locks; the room shows how many have guessed. If you wait, the demo reveals early to keep its 90-second pace |
+| 4 | Watch the reveal | A short countdown, then the author's name is stamped on the note with how many friends guessed right |
+| 5 | Play through all five notes | The finale: "5 friends wrapped 5 notes. Together you guessed …" |
+| 6 | Press **Download the keepsake**, go offline and open the file | One page with every note, its author and the guessing results, fully offline |
 
-1. **Authorship can never reach a client early.** Not through the API, WebSocket frames, error text, logs, ordering or timing. The organizer gets no extra visibility.
-2. **The reveal is server-timed.** Clients never send a timestamp or a role. A device with a wrong clock still reveals together with everyone else.
-3. **Nothing breaks when a request is lost or the server restarts.** Blobs has no transactions, so state changes are built from single create-once and compare-and-swap writes.
+Curious how the secrecy holds? Open your browser's developer tools at **Network → WS → `/api/ws`** during a round. Before each reveal the frames contain the note's text and nobody's name; the author appears only in the reveal frame.
 
-## A gift, end to end
+The demo shows the experience. It cannot prove secrecy on its own, because the page that plays the simulated friends wrote their notes. The proof is in the automated multiplayer runs, where four isolated browser contexts each authenticate separately, and in the [owner's production celebration](#live-product-validation) with three real participants.
 
-Priya organizes a farewell for Sam. This is what happens, with the code that does it.
+### Verify the engineering (about 1 minute)
+```bash
+git clone https://github.com/osodotsol/wwt-who-wrapped-this.git && cd wwt-who-wrapped-this
+npm ci
+npm run judge -- --online
+```
+[`scripts/judge.mjs`](scripts/judge.mjs) runs the cheap checks now and re-reads the recorded evidence, keeping the two apart. It creates no rooms, deploys nothing and needs no account. Expected output (abridged, from a run on 8 December 2026):
 
-1. **Create.** Priya enters Sam's name, picks "farewell" and a 48-hour collection window. One `POST /api/rooms` creates the room. The server issues Priya a token (stored hashed) and an invite link. [`createRoom`](netlify/server/lib/engine.ts#L232)
-2. **Invite.** Five friends open the link, choose a nickname and join. Each join carries an Idempotency-Key saved in the browser first, so a lost response can be replayed to recover the seat. Sam may join as "guest of honour" and write nothing. [`joinRoom`](netlify/server/lib/engine.ts#L250), [`src/ui/invite.ts`](src/ui/invite.ts)
-3. **Collect.** Each friend writes up to three notes (280 characters). Each note is one create-once write; everyone else sees only counts. [`submitNote`](netlify/server/lib/engine.ts#L292)
-4. **Start.** With at least three people and three notes, Priya starts the game (or the deadline does). The server shuffles the notes with a stored seed, so order says nothing about who wrote what.
-5. **Unwrap, guess, reveal.** For each note: the text appears, everyone except its author picks a suspect, a server-timed countdown runs, and at `revealAt` the server pushes the author and who guessed right to every connected phone. [`revealedUpTo`](netlify/server/lib/engine.ts#L383)
-6. **Memories.** After the last note the group sees one summary line ("5 friends wrapped 5 notes. Together you guessed 10 of 20.") and each person can download the keepsake. [`buildKeepsake`](src/core/keepsake.ts)
-7. **Expiry.** A room becomes eligible for deletion 7 days after the finale (3 days after the window closes if it never started); the organizer can delete it at once. Eligible rooms are removed by a sweeper, so deletion happens at or after that time, not exactly at it (see [Privacy](#security-and-privacy)).
+```
+1. Checks run now on this machine
+PASS  TypeScript typecheck: clean (3.0 s)
+PASS  Acceptance tests (in-process, in-memory Blobs fake): 75/75 passed
+PASS  Crash injection (AT-CRASH-1): 112 crash points over 56 mutating writes of a full game, each recovered
+PASS  Production build: index-B9obaT9z.js, index-ksghwXvz.css
+PASS  Bundle names equal production deploy: same content-hashed files as the live site
+2. Recorded results, re-read from the committed evidence files (not re-run)
+PASS  Four-browser multiplayer game (Netlify draft deploy, real Blobs): 106/106 in m3-ui-m5-draft.json, recorded 2026-12-07
+PASS  Cross-room isolation, WS + HTTP (Netlify draft deploy, from GitHub Actions): 11/11 in g2-remote-iso-ci-47903202662.json, recorded 2026-12-07
+INFO  Reveal timing, 4 browsers (draft deploy): spread between devices 0–56 ms; stamp after server revealAt 309–488 ms
+3. Read-only checks against the live site (no rooms created)
+PASS  Netlify Server answers /api/health: ok, uptime 32 min
+PASS  Live site serves the released bundle: index-B9obaT9z.js, index-ksghwXvz.css
+PASS  Feasibility probe disabled in production: /api/state → 404
+```
+Without `--online` it makes no network requests. Every row is described in [docs/EVIDENCE.md](docs/EVIDENCE.md).
 
-## What to look at
+## The gifting experience
 
-| Capability | What actually happens | Where | How to check |
+Priya is organizing a farewell for Sam, who is moving abroad.
+
+| | Stage | What happens | What the product does |
 |---|---|---|---|
-| Hidden authorship | Author ids are stored only under `secret/slot/`, `secret/author/` and `secret/result/` keys and appear to clients only in `reveals`, bounded by a clock-gated function | [`revealedUpTo`](netlify/server/lib/engine.ts#L383), [hub frames](netlify/server/lib/hub.ts#L142) | `npm run test:g1` (AT-HA-1/2); WebSocket frame scans in [evidence](docs/EVIDENCE.md) |
-| Server-timed reveal | Server arms one timer per room, commits the transition, pushes to sockets; clients only render | [`settle`](netlify/server/lib/engine.ts#L169), [`rt.ts`](netlify/server/lib/rt.ts) | AT-RT-0, AT-REV-3; four-device runs measure the spread between devices (local 0 to 3 ms, draft up to 56 ms) and lateness after `revealAt` (see [Synchronization measurements](#synchronization-measurements)) |
-| Crash-safe writes | Every change has one commit point; the rest is re-derivable | [`store.ts`](netlify/server/lib/store.ts), [`commit`](netlify/server/lib/engine.ts#L56) | AT-CRASH-1 injects a crash before and after each of 56 writes of a full game |
-| Session recovery (members only, storage intact) | Token and Idempotency-Key in `localStorage`; a lost join response or a rejected token is recovered by re-joining with the saved key, which rotates the token. **The organizer has no such key, and nothing recovers a seat once browser storage is gone** | [`session.ts`](src/core/session.ts), [`room.ts`](src/ui/room.ts) | AT-AUTH-1 (join rotation), AT-REC-1, UI run reload step |
-| My Gifts | Lists gifts saved in this browser; each status is verified with one authenticated `GET`; tokens never rendered | [`gifts.ts`](src/ui/gifts.ts) | AT-M5-1 (`scripts/m5-checks.mjs`) |
-| Offline keepsake | One HTML file built on the device from post-reveal data, escaped, no script, no network | [`keepsake.ts`](src/core/keepsake.ts) | AT-KS-1; sample files `evidence/m4-keepsake-*.html` |
-| Solo judge demo | Real room on the real server; four **simulated** friends driven by the judge's own page, labelled `(sim)` | [`demo.ts`](src/core/demo.ts), [`ui/demo.ts`](src/ui/demo.ts), [D39](DECISIONS.md) | AT-DEMO-1 (`scripts/demo-e2e.mjs`) |
+| 1 | **Create** | Priya enters Sam's name, picks *Farewell* and a 48-hour collection window | Creates the room and gives Priya a private session and an invitation link ([`createRoom`](netlify/server/lib/engine.ts#L232)) |
+| 2 | **Invite** | She drops the link in the group chat | Anyone with the link can join while notes are being collected, up to 30 people. Sam can join as the guest of honour and guess without writing |
+| 3 | **Contribute** | Five friends each write up to three notes of 280 characters, with an optional mood | Each note is stored secretly; everyone sees only how many people and notes are in ([`submitNote`](netlify/server/lib/engine.ts#L292)) |
+| 4 | **Wrap** | Priya starts once 3 people and 3 notes are in, or the window closes on its own | The server locks the gift and shuffles the notes with a stored seed, so their order says nothing about who wrote them |
+| 5 | **Unwrap** | One note at a time appears on every phone with a 45-second ring | Everyone except the note's author picks a suspect; the server refuses a guess on your own note |
+| 6 | **Reveal** | A short countdown, then a stamp: *Written by Leo* | The server commits the reveal at its own deadline and pushes it to every connected phone ([`revealedUpTo`](netlify/server/lib/engine.ts#L383)) |
+| 7 | **Preserve** | "Look how loved you are": one shared summary, then the keepsake | Each person downloads a single offline HTML file built on their own device ([`keepsake.ts`](src/core/keepsake.ts)) |
 
-The simulated demo friends are not real users. The page that plays them necessarily knows their notes, so the demo shows the experience; it does not prove secrecy. The secrecy claims rest on the tests and frame scans above.
+| Guess | Reveal | Finale |
+|---|---|---|
+| ![A mystery note with a 45-second guessing ring](docs/screens/demo-guess-360.jpg) | ![The author's name stamped on the revealed note](docs/screens/demo-reveal-360.jpg) | ![The finale summary and the collected notes](docs/screens/demo-finale-360.jpg) |
+| The note is on screen, the author is not | The server reveals the author when the countdown ends | Every note with its author, and the download |
 
-## Architecture
+The keepsake is the part people keep: a printable page that needs no app, account or connection.
+
+![Offline keepsake from the demo gift](docs/screens/keepsake-desktop.jpg)
+
+*Screens above are from the demo, recorded by the automated browser run; the friends are the labelled simulated ones.*
+
+Six occasions are built in (birthday, anniversary, farewell, thank you, congratulations, and holidays & just because), each with its own copy and photography. The interface follows the device's light or dark theme, honours reduced-motion settings, and keeps every control at least 44 px on phones (checked in every scene of the multiplayer run).
+
+## Live product validation
+
+On 8 December 2026 the owner ran a real celebration on the production site, by hand, with no simulated participants and no automation: a birthday gift for **Alex**, with **Samuel, Daniel and Sarah** each joining from an independent, separately authenticated desktop browser session and writing a note.
+
+| Confirmed on production | |
+|---|---|
+| Creating the gift and its personal invitation link | ✔ |
+| Independent joining and secret note contribution | ✔ |
+| Live participant and note counts in the other sessions | ✔ |
+| Readiness rule before the start, then the automatic start | ✔ |
+| Mystery-author guessing and server-coordinated reveals | ✔ |
+| The completed finale on a **physical smartphone** | ✔ |
+| Keepsake download, and **opening it with no internet connection** | ✔ |
+
+<img src="docs/screens/production-finale-phone.jpg" alt="The finale of the production celebration on a smartphone" width="300">
+
+The downloaded keepsake is one 5 KB HTML file with no scripts and no external references. Its content policy is `default-src 'none'`, so it cannot load anything. It contains the recipient, occasion, date, the three notes with their authors, and the guessing results. All 13 checkpoints, the artifact checks and the scope (desktop browsers for the game, the phone for the finale, no timing measured on physical devices) are in the **[manual validation record](evidence/manual-production-2026-12-08.md)**. Personal messages from that celebration are not published.
+
+## Where Netlify powers the experience
+
+| Technology | Product capability | Implementation | Verification |
+|---|---|---|---|
+| **Netlify Server** (`@netlify/server` 0.1.6) | The whole live celebration: joining, notes, guesses, the timed reveal pushed to every phone, the finale | One long-lived Node process ([`netlify/server/index.ts`](netlify/server/index.ts)): HTTP API, `upgradeWebSocket` for authenticated live updates, in-memory per-room timers and an event bus that push reveals with nobody polling, a retention sweeper, `onShutdown` closing sockets with 1012 so clients reattach. `scale.max = 1` | AT-WS-1/2, AT-RT-0, AT-REV-3, AT-TIMER-1; four-browser game on a deploy (106/106); production WebSocket smoke test; owner's production celebration |
+| **Netlify Blobs** (`@netlify/blobs` 11.1.12) | Gifts that persist through restarts and redeploys; exactly one winner when two people act at once | The only datastore: store `wwt`, strong consistency, `onlyIfNew` (create-once) and `onlyIfMatch` (compare-and-swap) as the concurrency primitives ([`store.ts`](netlify/server/lib/store.ts)) | AT-CAS-1, AT-CRASH-1; real-Blobs runs with two live instances and a redeploy mid-game |
+| **Netlify hosting and `_headers`** | The app loads fast, from the same origin as its API | Static Vite build with strict security headers ([`public/_headers`](public/_headers)): CSP without `unsafe-inline`, `frame-ancestors 'none'`, nosniff, no-referrer | AT-HDR-1; production header checks (`npm run judge -- --online`) |
+
+**Why the Server is fundamental.** The product's central moment is a reveal that the *server* times and pushes. That needs a process that keeps WebSockets open, holds a timer per room and acts when the timer fires, with nobody making a request. Netlify Server provides exactly that, next to the static site and the Blobs store, on one origin. Without it, the same experience would need a third-party realtime service for the sockets, a scheduler to fire reveals, and every client polling for state, with authentication repeated across systems. The reveal would then be bounded by polling intervals rather than pushed when the server commits it.
+
+Rationale and rejected alternatives: [DECISIONS.md](DECISIONS.md) (D1 one instance with all state in Blobs, D2 mutations over HTTP with read-only WebSockets, D5 lazy transitions, D14 one commit point per write).
+
+## System architecture
 
 ```mermaid
 flowchart LR
-  subgraph Device["Participant's browser (untrusted)"]
-    SPA["Vite + TypeScript SPA<br/>hash router, no framework"]
-    LS[("localStorage wwt.s.*<br/>token, invite code, idem key")]
-    KS["Keepsake HTML<br/>built on device"]
+  subgraph People["Participants"]
+    ORG["Organizer"]
+    FRI["Friends"]
+    REC["Guest of honour"]
+  end
+  subgraph Browser["Each participant's browser (untrusted)"]
+    SPA["Vite + TypeScript app<br/>renders state, keeps a server-clock offset"]
+    LS[("localStorage<br/>session token, invite, retry key")]
+    KS["Keepsake HTML<br/>built on the device"]
     SPA --- LS
     SPA --> KS
   end
-  subgraph Netlify["Netlify (hosting provider)"]
-    CDN["Static files + _headers<br/>strict CSP, frame-ancestors none"]
-    subgraph Srv["Netlify Server, one instance (scale.max = 1)"]
-      APP["app.ts<br/>HTTP, auth, origin guard, rate limits"]
-      ENG["engine.ts<br/>state machine, only writer of meta"]
-      HUB["hub.ts<br/>read-only WebSocket fan-out"]
-      RT["rt.ts<br/>event bus, per-room timers"]
-      APP --> ENG
-      ENG --> RT
-      RT --> HUB
+  subgraph NF["Netlify"]
+    CDN["Static hosting + _headers<br/>strict CSP"]
+    subgraph SRV["Netlify Server: one long-lived instance"]
+      APP["app.ts<br/>routes, token auth, Origin guard, rate limits"]
+      ENG["engine.ts<br/>state machine, reveal gate,<br/>only writer of room state"]
+      RT["rt.ts<br/>event bus + per-room timers"]
+      HUB["hub.ts<br/>authenticated WebSocket fan-out"]
+      SWP["retention sweeper"]
     end
-    BL[("Netlify Blobs store wwt<br/>strong consistency<br/>create-once + CAS")]
-    ENG <--> BL
+    BL[("Netlify Blobs<br/>create-once + compare-and-swap")]
   end
-  SPA -- "HTTPS: mutations, snapshots" --> CDN
-  CDN --> APP
-  SPA <-- "WSS: auth frame, push" --> HUB
+  ORG & FRI & REC --> SPA
+  SPA -- "page load" --> CDN
+  SPA -- "HTTPS: create, join, note, guess, start" --> APP
+  APP --> ENG
+  RT -- "deadline reached: settle" --> ENG
+  ENG <--> BL
+  SWP --> BL
+  ENG -- "committed change" --> RT
+  RT --> HUB
+  HUB -- "WSS push: per-member snapshot, revealed authors" --> SPA
 ```
 
-Trust boundaries: the browser is untrusted for time, role and identity. Every request is authenticated by a token whose SHA-256 is stored with the member record. The single server instance holds only sockets, timers and rate buckets; **all truth is in Blobs**, so a restart loses nothing. Full detail: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+The browser is trusted with nothing that matters: the server issues identities, decides roles from its own records and stamps every deadline, and clients never send a timestamp or a role. The server process holds only sockets, timers and rate-limit counters. All room state is in Blobs, so a restarted instance resumes a gift on the first request or timer.
 
 | Component | Responsibility | Source |
 |---|---|---|
-| SPA | Rendering, local session, clock offset, keepsake. Never sends time or roles | [`src/`](src) |
-| `app.ts` | HTTP routes, validation, Origin guard, rate limits | [`netlify/server/app.ts`](netlify/server/app.ts) |
-| `engine.ts` | All room logic; the only writer of `meta` | [`netlify/server/lib/engine.ts`](netlify/server/lib/engine.ts) |
-| `store.ts` | Blobs adapter: `create` (onlyIfNew), `cas` (onlyIfMatch) | [`netlify/server/lib/store.ts`](netlify/server/lib/store.ts) |
-| `hub.ts` / `rt.ts` | Authenticated read-only sockets, bus and timers | [`hub.ts`](netlify/server/lib/hub.ts), [`rt.ts`](netlify/server/lib/rt.ts) |
+| Client app | Screens, local session, server-clock offset, connection handling, keepsake | [`src/core/`](src/core), [`src/ui/`](src/ui) |
+| Router | HTTP vs WebSocket, upgrade checks, disabled feasibility probe | [`netlify/server/index.ts`](netlify/server/index.ts) |
+| HTTP API | Validation, token authentication, Origin guard on writes, rate limits | [`netlify/server/app.ts`](netlify/server/app.ts) |
+| Room engine | State machine, guards, reveal gate, retention; the only writer of `meta` | [`netlify/server/lib/engine.ts`](netlify/server/lib/engine.ts) |
+| Storage adapter | `create` (onlyIfNew) and `cas` (onlyIfMatch) over Blobs | [`netlify/server/lib/store.ts`](netlify/server/lib/store.ts) |
+| Realtime | Event bus, per-room timers, socket hub | [`rt.ts`](netlify/server/lib/rt.ts), [`hub.ts`](netlify/server/lib/hub.ts) |
 
-## Core mechanisms
+Full design: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · Wire contracts: [docs/API.md](docs/API.md).
 
-### Writes without transactions: one commit point
-Netlify Blobs offers conditional writes (`onlyIfNew`, `onlyIfMatch`) but no multi-key transactions. So every logical change has exactly one commit point and everything else is an idempotent projection that can be recomputed.
+## Core engineering mechanisms
 
-- **State changes** read `meta`, check the guard, write idempotent side effects, then do one compare-and-swap on `meta` with `v+1`. The loser of a race re-reads and sees the winner. A crash before the CAS leaves state unchanged; the next request redoes the work. [`commit`](netlify/server/lib/engine.ts#L56), [`transition`](netlify/server/lib/engine.ts#L182)
-- **A note** is committed by creating `secret/slot/{memberId}/{k}` (k = 1 to 3), which doubles as the per-member cap. The public projections `note/{id}` and `secret/author/{id}` are created afterwards and **healed by the start transition** if a crash skipped them. [`submitNote`](netlify/server/lib/engine.ts#L292)
-- **A guess** is one create-once key per member per layer, so a parallel duplicate cannot count twice.
-- **Deletion** commits by CAS-ing `meta` to `EXPIRED`, then purges, and removes `meta` last, so a crash mid-purge resumes.
-- Blobs throws a 404 for a conditional write on a missing key; the adapter maps it to `'missing'` ([`store.ts`](netlify/server/lib/store.ts#L30-L45)).
+**1. Server-authoritative celebration state.** `COLLECTING → LOCKED → GUESSING(i) → REVEALING(i) → REVEALED(i) → … → FINALE`, and any state → `EXPIRED`. [`settle`](netlify/server/lib/engine.ts#L169) applies every transition that is due before any request is answered, so a gift catches up after an outage. A per-room timer fires the same transitions when nobody is making requests. If a reveal is detected late, it restarts a full countdown, so nobody misses it. Table: [ARCHITECTURE §State machine](docs/ARCHITECTURE.md#state-machine-authoritative).
 
-Evidence: AT-CAS-1 (25-way races, one winner), AT-CRASH-1 (a simulated crash before and after each of the 56 mutating writes of a full game, 112 crash points, plus resumable delete and an orphaned-note case), and real-Blobs draft runs listed in [docs/EVIDENCE.md](docs/EVIDENCE.md).
+**2. Mystery-author protection.** Author ids are stored only under `secret/` keys (`secret/slot/{member}/{k}`, `secret/author/{note}`, `secret/result/{layer}`); public note records carry no author. A single function, [`revealedUpTo(meta, now)`](netlify/server/lib/engine.ts#L383), decides which layers may be shown: the current layer counts only when the state is `REVEALED` *and* the server clock has passed `revealAt`. Snapshots carry the current note's text and booleans about the caller, never the author. Results for an unrevealed layer return 403, error messages never echo ids, and the organizer has no extra visibility. Tested by AT-HA-1 (every role and phase, including raw storage) and AT-HA-2, plus WebSocket frame scans on deploys. EQUIV-1 kills a mutant that ignores the clock.
 
-### Server-authoritative state machine
-`COLLECTING → LOCKED → GUESSING(i) → REVEALING(i) → REVEALED(i) → … → FINALE`, and any state → `EXPIRED`. Timed transitions are lazy: [`settle`](netlify/server/lib/engine.ts#L169) applies everything that is due before any request is answered, so a request after an outage catches up, while a per-room timer on the in-process bus makes reveals fire with nobody making requests. A reveal detected late restarts a full countdown, so nobody misses it. Transition table: [ARCHITECTURE §State machine](docs/ARCHITECTURE.md#state-machine-authoritative).
+**3. Conditional writes instead of transactions.** Blobs offers per-key conditional writes, not multi-key transactions. Every state change reads `meta`, checks its guard, writes idempotent side effects, then performs one compare-and-swap on `meta` ([`commit`](netlify/server/lib/engine.ts#L56), [`transition`](netlify/server/lib/engine.ts#L182)). The loser of a race re-reads and sees the winner (AT-CAS-1: 25-way races, one winner). The adapter maps Blobs' 404 on a conditional write to a missing key into `'missing'` ([`store.ts`](netlify/server/lib/store.ts#L30-L45)).
 
-### The hidden-author gate
-Author ids are stored only under `secret/slot/{memberId}/{k}` (the member id is in the key and the record), `secret/author/{noteId}` and `secret/result/{layer}`; the public `note/{id}` records carry no author. [`revealedUpTo(meta, now)`](netlify/server/lib/engine.ts#L383) is the single function that decides how many layers may be shown: it returns the current layer only when `state === REVEALED` **and** the server clock has passed `revealAt`. Snapshots carry the current note's text but never its author, plus booleans about the caller. `GET /results?layer=i` for an unrevealed layer returns 403. The order of notes is a seeded shuffle, independent of creation time and member order. Tests: AT-HA-1 (every role and phase, including raw storage), AT-HA-2 (order, host power, errors never echo ids), EQUIV-1 (a mutant that ignores the clock is killed).
+**4. Defined commit points and self-healing projections.** Each logical write has exactly one commit point. A note commits when `secret/slot/{member}/{k}` is created, a key that doubles as the three-note cap. Its public projections are recreated by the start transition if a crash skipped them. Deletion commits by moving `meta` to `EXPIRED` and removes `meta` last, so an interrupted purge resumes. AT-CRASH-1 injects a crash before and after each of the 56 mutating writes of a full game (112 points) and checks that the game still completes correctly.
 
-### WebSocket synchronization
-Sockets are read-only; mutations go over HTTP. The first frame must be `{type:'auth', token}` within 5 s; limits are 5 sockets per member, 150 per room, 1000 per instance, 1 KB and 20 frames per second. A commit publishes on the bus and [`hub.ts`](netlify/server/lib/hub.ts#L142) sends each member their own snapshot plus newly revealed layers; immutable data is cached so the reveal push costs about zero Blobs reads (AT-REV-4). A 2.5 s reconcile tick notices commits made by another instance. On the client, [`clock.ts`](src/core/clock.ts) keeps the lowest-round-trip offset to server time so a countdown is correct on a skewed device (AT-CLK-1), and [`feed.ts`](src/core/feed.ts) applies an equal version with a newer `serverNow`, because notes and guesses do not bump `v` (AT-VER-1). [`conn.ts`](src/core/conn.ts) pings every 25 s, syncs every 3 s while a screen needs counts, declares a silent socket dead after 45 s, reconnects with jittered backoff and falls back to HTTP polling (AT-CONN-1).
+**5. Concurrent contribution and guessing.** A guess is one create-once key per member per round, so a duplicate cannot count twice. Note and join retries carry an Idempotency-Key, so a retried request returns the same note or seat. Rate limits and hard caps (30 members, 3 notes each, 280 characters, 2 KB bodies) bound every room (AT-GU-1, AT-RL-1).
 
-### Identity and session recovery
-There are no accounts. The server issues `token = "<slot>.<secret>"` (192-bit secret), stores only the SHA-256, compares in constant time ([`authMember`](netlify/server/lib/engine.ts#L219)) and takes role from the member record, never from the request. The browser keeps the token, invite code, nickname and Idempotency-Key in `localStorage` (`wwt.s.<room>`). If the token is rejected, or the response to a join was lost, re-joining with the saved key rotates the token for the *same* member and works after the game has started (AT-AUTH-1). Limits, stated plainly: the key lives in the same `localStorage` entry as the token, so this covers lost responses and rotated tokens, not a cleared or lost browser profile, which is a lost seat. **The organizer is created without an Idempotency-Key ([`createRoom`](netlify/server/lib/engine.ts#L232)), so there is no host recovery path at all**: if the host's browser data is lost, nobody can regain host powers (start, delete) for that gift, and its deadline and expiry still run. If the response to *create* is lost, the room exists but the host never receives a token; it is an orphan until the sweeper expires it.
+**6. Authenticated WebSocket synchronization.** Sockets are read-only; every change goes over HTTP. The first frame must authenticate within 5 s. Limits apply per member (5 sockets), per room (150) and per instance (1000), with 1 KB frames and 20 frames per second. A commit publishes on the bus and [`hub.ts`](netlify/server/lib/hub.ts#L142) sends each member their own snapshot plus newly revealed layers. Immutable data is cached, so a reveal push costs almost no Blobs reads (AT-REV-4). On the client, [`clock.ts`](src/core/clock.ts) keeps the lowest-round-trip offset to server time, so a countdown is right on a device with a wrong clock (AT-CLK-1).
 
-### Offline keepsake
-[`buildKeepsake`](src/core/keepsake.ts) renders one HTML document on the device from authenticated post-reveal data. All user text goes through `esc()`, the file has no script and no network access (CSP `default-src 'none'`), and it prints cleanly. It is never uploaded or hosted. The downloaded file does name every author, so it should be shared with care.
+**7. Connection and session recovery.** [`conn.ts`](src/core/conn.ts) pings every 25 s, treats a silent socket as dead after 45 s, reconnects with jittered backoff and falls back to HTTP polling (AT-CONN-1). A full resend on reconnect means a client never misses a revealed layer. A redeploy mid-game was exercised on a Netlify draft: clients reattached, every layer arrived once and no author leaked (9/9). A member whose token is rejected, or whose join response was lost, re-joins with the retry key saved in the browser and gets a new token for the same seat (AT-AUTH-1). Recovery depends on that browser storage. The organizer's session is not recoverable this way, and a lost *create* response leaves an unused room for the sweeper.
 
-## Netlify integration
+**8. My Gifts without accounts.** The gifts created or joined in this browser are listed from `localStorage`. Each status is checked with one authenticated request, and tokens are never rendered ([`gifts.ts`](src/ui/gifts.ts), AT-M5-1).
 
-| Technology | What it does here | Without it | Evidence |
+**9. Self-contained offline keepsake.** [`buildKeepsake`](src/core/keepsake.ts) renders one HTML document on the device from post-reveal data. All user text is escaped. The file has no script and no network access (`default-src 'none'`) and prints cleanly. It is never uploaded (AT-KS-1).
+
+**10. Server-controlled expiry.** A gift becomes due for deletion 3 days after its collection window closes if it never started, and 7 days after its finale. The organizer can delete it at any time. A sweeper running every 15 minutes, plus any touch of the room, removes due gifts and the orphans of interrupted creations; the sweeper never advances a game (AT-RET-1).
+
+## Engineering decisions
+
+| Decision | Why | Trade-off |
+|---|---|---|
+| Netlify Server + Blobs, one instance | Live sockets, timers and state on one platform and origin; no database to run | Not horizontally scaled (`scale.max = 1`), which suits rooms of up to 30 |
+| HTTP for changes, read-only WebSockets | Every change is validated, rate-limited and retry-safe in one place; sockets only push | Two channels to keep consistent, handled by versioned snapshots |
+| Server-authoritative time and roles | A wrong device clock or a modified client cannot reveal early or act as organizer | Clients need a clock offset to show accurate countdowns |
+| Conditional writes, one commit point per change | Blobs has no multi-key transactions; this design is crash-safe without them | Projections must be idempotent and healable |
+| No accounts | Joining from a group chat takes one tap and a nickname | A seat lives in one browser's storage |
+| Browser-local gift history | My Gifts works with no sign-in and no server-side profile | Not shared across devices |
+| Keepsake built on the device | Nothing extra is stored or hosted; the memory belongs to the participant | Once downloaded, the file names every author; share it with care |
+| Vanilla TypeScript, no framework | 78 kB of JavaScript (28 kB gzip) for the whole app | More hand-written UI code |
+| Strict CSP, no `unsafe-inline` | Hostile note text cannot run script | Netlify's injected HUD script is blocked on production (see results) |
+
+The full record of choices, including rejected alternatives: [DECISIONS.md](DECISIONS.md).
+
+## Verified results
+
+Each row names its environment. Counts belong to their own suite and are never added together.
+
+| Check | Environment | Result | Evidence |
 |---|---|---|---|
-| **Netlify Server** (`@netlify/server` 0.1.6) | Long-lived Node process in [`netlify/server/index.ts`](netlify/server/index.ts): HTTP API and `upgradeWebSocket` for the live reveal; in-memory sockets, timers and rate buckets; `scale.max = 1`; `onShutdown` closes sockets with 1012 | The synchronized reveal would need polling or a third-party realtime service | AT-WS-1, AT-WS-2, AT-REV-3, AT-TIMER-1; remote draft and production runs |
-| **Netlify Blobs** (`@netlify/blobs` 11.1.12) | The only datastore: store `wwt`, strong consistency, `onlyIfNew` and `onlyIfMatch` as the concurrency primitive | No place for state; all game truth lives here | AT-CAS-1, AT-CRASH-1, real-Blobs runs (two live instances, redeploy mid-game) |
-| Netlify static hosting and `_headers` | Serves the SPA with CSP, `frame-ancestors 'none'`, nosniff, no-referrer | Meta-only CSP could not enforce `frame-ancestors` | AT-HDR-1; production header checks |
-| Netlify CLI 27.23.0 (dev dependency) | Draft deploys (`--alias`), two production deploys (the original allotment of one, plus a second the owner explicitly authorized), rollback via `restoreSiteDeploy` | n/a | [`evidence/m5-production-2026-12-07.md`](evidence/m5-production-2026-12-07.md) |
+| Acceptance tests: state machine, hidden author, auth, CAS races, crash recovery, WebSocket, retention, client logic | Local, in-process (Blobs fake) | **75/75** | `npm run test:g1` |
+| Crash injection across a full game | Local | **112 crash points over 56 writes**, all recovered | AT-CRASH-1 |
+| Four-browser multiplayer game through the real UI | Local | **108/108** | [`m3-ui-m5-final-2.json`](evidence/m3-ui-m5-final-2.json) |
+| Four-browser multiplayer game through the real UI | **Netlify draft deploy, real Blobs** | **106/106** | [`m3-ui-m5-draft.json`](evidence/m3-ui-m5-draft.json) |
+| Cross-room credential isolation, WebSocket and HTTP, with a leak scan of 36 frames | Netlify draft deploy, run from GitHub Actions | **11/11** | [`g2-remote-iso-ci-47903202662.json`](evidence/g2-remote-iso-ci-47903202662.json) |
+| Solo judge demo | Netlify draft deploy | **15/15**, finale in 87 s | [`m4-demo-m5-draft.json`](evidence/m4-demo-m5-draft.json) |
+| Solo judge demo | **Production** | **13/15**, finale in **67 s** (whole scripted run 84 s) | [`m5-prod-demo-m5-prod.json`](evidence/m5-prod-demo-m5-prod.json) |
+| Visual audit: contrast, overlap, long notes; light, dark, reduced motion | Local · draft deploy (pages without a room) | **105/105** · **48/48** | [`local`](evidence/m4-visual-polish-m5-final.json) · [`draft`](evidence/m4-visual-polish-m5-draft-2.json) |
+| Frontend interaction checks: links, keyboard order, My Gifts | Local | **21/21** | [`m5-checks-m5-final.json`](evidence/m5-checks-m5-final.json) |
+| Production surface: headers, disabled probe and legacy routes, Origin guard, WebSocket | Production | headers present, 12/12 routes 404, foreign-origin write 403, WebSocket 1/1 | [`m5-production-2026-12-07.md`](evidence/m5-production-2026-12-07.md) |
+| Real celebration by the owner | **Production**, 3 browser sessions + a physical phone | **13/13 checkpoints**, finale on the phone, keepsake opened offline | [`manual-production-2026-12-08.md`](evidence/manual-production-2026-12-08.md) |
 
-Not used: Netlify Functions, Edge Functions, Identity, Database, AI Gateway, Agent Runners. A Netlify-injected HUD script appears in production HTML and is blocked by our CSP; see Known limitations.
+**The two production demo failures** are the checks "no console errors" and "no CSP violations". Netlify injects an inline script and style into production pages, and the site's strict CSP blocks them. The same checks pass with zero violations on the draft deploy, which has no injection. `unsafe-inline` was deliberately not added.
 
-Rationale and rejected alternatives: [DECISIONS.md](DECISIONS.md) (D1 single instance with state in Blobs, D2 mutations over HTTP and read-only WebSocket, D3 separate `secret/` prefix, D5 lazy transitions, D14 one commit point per write).
+**Reveal timing.** In the four-browser runs, the devices' reveal stamps landed 0–3 ms apart locally and at most 56 ms apart on a Netlify draft deploy. On that deploy each stamp arrived 309–488 ms after the server's `revealAt`, because the author is committed and pushed only after the deadline. So participants see the reveal together, and a few hundred milliseconds after the nominal second. The project's separate 250 ms server-time target was not demonstrated.
 
-## Results
-
-Counts are per suite and are not summed. Each row names the environment.
-
-| Check | Environment | Result | Source |
-|---|---|---|---|
-| Typecheck, build, `npm run test:g1` (75 in-process acceptance tests) | Clean checkout, 2026-12-07 | clean, built, **75/75** | re-run for this documentation; see [EVIDENCE](docs/EVIDENCE.md#reproduce-locally) |
-| Multiplayer UI run (`scripts/ui-e2e.mjs`, four isolated browser contexts) | Local | 108/108 | `evidence/m3-ui-m5-final-2.json` |
-| Multiplayer UI run | **`m5-draft` deploy** (real Netlify + Blobs) | **106/106** | `evidence/m3-ui-m5-draft.json` |
-| Solo demo (`scripts/demo-e2e.mjs`) | `m5-draft` | 15/15, finale reached in 87 s | `evidence/m4-demo-m5-draft.json` |
-| Visual audit (contrast, overlap, long notes; light, dark, reduced motion) | Local 105/105; `m5-draft` 48/48 (room-free pages only) | pass | `evidence/m4-visual-polish-m5-final.json`, `evidence/m4-visual-polish-m5-draft-2.json` |
-| M5 frontend checks (`scripts/m5-checks.mjs`) | Local | 21/21 | `evidence/m5-checks-m5-final.json` |
-| Isolation (cross-room WS and HTTP, leak scan of 36 frames) | **`m5-draft` deploy, not production** (the workflow refuses production by design; server code is identical) | **11/11** | `evidence/g2-remote-iso-ci-47903202662.json` |
-| Production smoke: headers, probe routes, origin guard, WebSocket | Production | headers present, 12/12 probe and legacy routes 404, foreign-origin POST 403, WebSocket 1/1 | `evidence/m5-production-2026-12-07.md` |
-| Production solo demo | Production | **13/15**, finale in **67 s** | `evidence/m5-prod-demo-m5-prod.json` |
-
-The two production demo failures are the checks "no console errors" and "no CSP violations". Netlify injects an inline script and style (`/.netlify/scripts/hud`) into production HTML and our strict CSP blocks them. The identical checks pass with zero violations on the draft deploy, which has no injection. `unsafe-inline` was deliberately not added.
-
-### Synchronization measurements
-The multiplayer run records, per layer, the spread between the four devices' stamp times and each device's lateness against the server's `revealAt` (`notes` in `evidence/m3-ui-*.json`). Four headless browsers on one machine are not four phones.
-
-| Run | Spread between devices (4 layers) | Stamp lateness after server `revealAt` | Source |
-|---|---|---|---|
-| Local, earlier run | 0 to 1 ms | 12 to 34 ms | `m3-ui-m5-final.json` |
-| Local, final build | 0 to 3 ms | 9 to 37 ms | `m3-ui-m5-final-2.json` |
-| **Draft deploy (real Netlify)** | 0 to **56 ms** | **309 to 488 ms** | `m3-ui-m5-draft.json` |
-
-What this shows: devices agree with each other well (the in-test threshold is a 250 ms spread, met everywhere). What it does **not** show: the product target "reveal timestamps agree within 250 ms of server time" is **not demonstrated on a deployed server**, because the draft stamps landed 309 to 488 ms after `revealAt`. The delay is expected (the author is committed and pushed only after `revealAt`, and the offset estimate has network error) but it is unquantified and no physical-phone run exists. Reveals are synchronized *with each other*, not timed to the server clock to within 250 ms.
-
-## Verify it yourself
-
-Reviewer walkthrough (no account, no credentials):
-
-1. Open [the demo](https://who-wrapped-this-n1.netlify.app/#/demo) and press start. It creates one real room and four clearly labelled simulated friends.
-2. You are the organizer and a real guesser; the four `(sim)` friends write their notes and guess automatically. Guess each note, then watch the countdown and the signature stamp: the author appears only when the server reveals it.
-3. In browser devtools, open Network → WS → `/api/ws`. Before each reveal the frames contain no author; after it they appear only under `reveals`.
-4. Finish, download the keepsake, disconnect from the network and open the file. It renders fully offline.
-5. Check the server surface from a terminal:
-   ```bash
-   curl -s https://who-wrapped-this-n1.netlify.app/api/health
-   curl -sI https://who-wrapped-this-n1.netlify.app/ | grep -iE 'content-security|x-frame|nosniff|referrer'
-   curl -s -o /dev/null -w '%{http_code}\n' https://who-wrapped-this-n1.netlify.app/api/state   # 404: the probe is disabled
-   ```
-6. Reproduce the core checks locally (below). The production bundle files (`index-B9obaT9z.js`, `index-ksghwXvz.css`) have the same content-hashed names as a clean checkout's `npx vite build`. This shows the same build inputs, not an audited supply chain.
+**What the tests establish:** consistent room state under concurrent and repeated requests; no author before its reveal, for every role, in storage, snapshots, WebSocket frames and errors; authorization from server records only; recovery from a crash at any write; real multiplayer operation on Netlify; responsive, accessible rendering in both themes; and a keepsake that works offline. Method, environments, historical runs and corrections: [docs/EVIDENCE.md](docs/EVIDENCE.md).
 
 ## Getting started
 
-Prerequisites: Node.js and npm. Developed and tested on Node 24.23; the tests execute TypeScript natively, so use a Node that does (22.18 or later; not tested here). No account, environment variable or paid service is needed to run the tests or the local app.
+Requirements: Node.js 24 (developed and tested on 24.23) and npm. Ordinary local work needs no account, environment variable or paid service.
 
 ```bash
 git clone https://github.com/osodotsol/wwt-who-wrapped-this.git && cd wwt-who-wrapped-this
 npm ci
-npm run typecheck
-npm run test:g1                    # 75 in-process acceptance tests, no network
-npx vite build                     # dist/: about 78 kB JS and 51 kB CSS (27 kB and 12 kB gzip)
-node scripts/devserver.mjs 8898    # full app on an in-memory store, http://localhost:8898 (leave running; use a second terminal below)
+npm run photos                      # fetch the 9 Pexels photos from Pexels and verify their SHA-256
+npm run typecheck                   # clean
+npm run test:g1                     # tests 75, pass 75, fail 0 (about 20 s)
+npx vite build                      # dist/: index-B9obaT9z.js and index-ksghwXvz.css, as on production
+node scripts/devserver.mjs 8898     # the full app and WebSocket hub at http://localhost:8898, in-memory store
 ```
 
-Browser runs need Chrome or Edge. On Windows the scripts find a default install; elsewhere set `CHROME_PATH`. **Always set a unique `TAG`**: it names the output files, and the default (`local`) overwrites the recorded `evidence/*-local.*` files, which this repository treats as append-only history.
+The dev server runs the real server code against an in-memory store that mirrors Blobs' semantics. Netlify Server and real Blobs run only on a Netlify deploy, which needs your own site (`netlify-cli` is installed by `npm ci`).
 
+**Optional browser runs** (Chrome or Edge; in a second terminal while the dev server runs):
 ```bash
-export CHROME_PATH="/usr/bin/google-chrome"    # example; path to your Chrome or Chromium
-export TAG="repro-$(date +%Y%m%d-%H%M)"
-node scripts/ui-e2e.mjs   http://localhost:8898   # four-device game; writes evidence/m3-ui-$TAG.json
-node scripts/demo-e2e.mjs http://localhost:8898   # solo demo; writes evidence/m4-demo-$TAG.json
+export CHROME_PATH="/path/to/chrome"            # needed unless Chrome or Edge is in its default Windows location
+export TAG="repro-$(date +%Y%m%d-%H%M)"         # a unique name for this run's output files
+node scripts/ui-e2e.mjs   http://localhost:8898 # four-browser game, expect ALL PASS (108 checks)
+node scripts/demo-e2e.mjs http://localhost:8898 # solo demo, expect ALL PASS (15 checks)
 ```
-These runs add files under `evidence/` (JSON, keepsake HTML, screenshots in `evidence/m3-shots/$TAG`); remove the `repro-*` ones if you do not want to keep them. `visual-audit.mjs` and `m5-checks.mjs` take the same `TAG`.
+Each run writes its results and screenshots under `evidence/` using `TAG`. Always set a new `TAG`: the default name would overwrite recorded evidence.
 
-The remote checks (`scripts/g2-remote.mjs`, `scripts/demo-e2e.mjs` against a deployed URL) create real rooms and are rate limited to 5 creations per hour per IP; they run from GitHub Actions against exact allowlisted hosts only. Deploying needs your own Netlify site and `netlify-cli` (installed locally by `npm ci`); this repository's deploy history is in `evidence/`. Do **not** set `N1_PROBE_ENABLED` on a public deploy.
-
-## Repository map
+## Explore the repository
 
 ```
-netlify/server/        server: index.ts (wiring, WS), app.ts (HTTP), lib/{engine,store,hub,rt,types,util}.ts
-src/                   client: core/ (UI-free: api, clock, conn, feed, session, keepsake, demo), ui/ (screens)
-public/                _headers (CSP), fonts/ (OFL), img/ (Pexels photos, CREDITS.md)
-scripts/accept/        the 75 acceptance tests; scripts/*.mjs browser and remote checks
-docs/                  SPEC, ARCHITECTURE, API, ACCEPTANCE, DESIGN, EVIDENCE, screens/
-evidence/              recorded runs and deploy records (append-only history; see docs/EVIDENCE.md)
-.github/workflows/     smoke.yml, remote-iso.yml (exact-host guards)
+netlify/server/        Netlify Server: index.ts (routing, WebSocket), app.ts (HTTP API), lib/ (engine, store, hub, rt)
+src/                   client: core/ (api, clock, conn, feed, session, keepsake, demo), ui/ (screens)
+public/                _headers (CSP), fonts/ (OFL), img/ (photo credits; photos fetched by scripts/fetch-photos.mjs)
+scripts/accept/        the 75 acceptance tests
+scripts/               judge.mjs, devserver.mjs, browser and remote checks, fetch-photos.mjs
+docs/                  product, design, architecture, API, acceptance gates, evidence index, screenshots
+evidence/              recorded runs, deploy records and validation records (append-only)
 ```
+
+| To check | Read |
+|---|---|
+| Product scope and success measures | [docs/SPEC.md](docs/SPEC.md) |
+| Visual identity and screens | [docs/DESIGN.md](docs/DESIGN.md) |
+| Server design, storage layout, state machine | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
+| Endpoints, WebSocket frames, close codes | [docs/API.md](docs/API.md) |
+| Acceptance gates and test ids | [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) |
+| Every recorded result, what it does and does not show | [docs/EVIDENCE.md](docs/EVIDENCE.md) |
+| Threat model and assurance level | [SECURITY.md](SECURITY.md) |
+| Decisions and rejected alternatives | [DECISIONS.md](DECISIONS.md) |
+| Deploy records | [evidence/m5-production-2026-12-07.md](evidence/m5-production-2026-12-07.md) |
 
 ## Security and privacy
 
-Threats and controls: [SECURITY.md](SECURITY.md). In short: server-authoritative time and roles, hashed tokens, Origin guard on writes, rate limits and hard caps, strict CSP with no inline script or style, `textContent` for all user text, probe code disabled unless an environment flag is set. No third-party scripts, fonts, images or analytics are loaded. The automated checks here are the project's own tests and scans; this repository has **not** had an independent professional security audit.
+**Security model.** The server decides time, state, roles and authorship; the browser decides nothing that matters. Tokens are server-issued (192-bit secret), stored only as SHA-256 hashes and compared in constant time. Writes from a foreign origin are refused, the API is rate-limited, and durable caps bound every room. All user text is rendered as text, and the CSP allows no inline script or style. No third-party scripts, fonts, images or analytics load. The feasibility probe used early in development is disabled unless an environment flag is set, and production returns 404 for it. These are the project's own tests and scans, not an independent audit. Details: [SECURITY.md](SECURITY.md).
 
-What data exists: nicknames, free-text notes (which can contain whatever people write, including personal information about them or others), optional mood emoji, the recipient's name and occasion, guesses, hashed tokens and invite code, and short-lived in-memory IP rate buckets (the code does not store or log IP addresses; Netlify, as host, sees them). No email, account or analytics data is collected, but this is not a claim that no personal data is processed. Who can see it: members of a gift see its roster, and after each reveal that note's author and guesses; the organizer has no extra read access; anyone holding the invite link can join while a gift is collecting. Netlify hosts and processes the traffic and storage under its own policy. Retention: rooms become eligible for deletion 7 days after the finale or 3 days after the window closes if never started, and are removed by a sweeper that runs every 15 minutes while the server instance is up, handles at most 40 rooms per pass, and also reaps rooms when touched, so removal is at or after that time and not guaranteed to the minute; organizer delete is immediate. Netlify's own storage, backup and log retention is outside this project's control. Browsers keep a session in `localStorage`; downloaded keepsakes stay on the user's device. Retention is tested in AT-RET-1 (`scripts/accept/g2.test.ts`). The deployed site's privacy text is less complete than this paragraph. Corrected wording is implemented in a local, unpushed commit and in [docs/PRIVACY_PROPOSAL.md](docs/PRIVACY_PROPOSAL.md); it is **not deployed** and needs a production deploy and the owner's approval.
+**What is stored, and who sees it.** A gift stores the recipient's name and occasion, nicknames, notes and guesses; there are no accounts or email addresses. Everyone in a gift sees its nicknames. After each reveal they see who wrote that note and who guessed what, and the keepsake lists every author. Anyone with the invitation link can join while notes are being collected. Notes are not end-to-end encrypted. The site owner and Netlify, which hosts the data and handles connection details such as IP addresses under its own privacy policy, can technically read them. The app's own code uses IP addresses only briefly in memory for rate limiting.
 
-## Known limitations
+**On the device and over time.** The browser keeps each gift's session in `localStorage`. Gifts are deleted after the retention periods above or immediately by the organizer. A downloaded keepsake stays wherever the participant keeps it. Full statement: [ARCHITECTURE §Privacy](docs/ARCHITECTURE.md#privacy).
 
-- Not tested on physical phones; mobile behaviour is verified in headless Chrome at 360×640.
-- Production 429 (rate limit) behaviour and a platform-initiated WebSocket cut have not been observed in production.
-- Creating a gift has no server idempotency key: a lost create response orphans a room and the organizer never gets a token (the sweeper expires it). The organizer also has no recovery key, so lost browser data means lost host powers.
-- Member recovery works only while browser storage survives (token and key share one `localStorage` entry).
-- The 250 ms server-time target is not demonstrated: draft stamps were 309 to 488 ms after `revealAt` (spread between devices up to 56 ms). No physical phones.
-- Deletion timing is at or after eligibility (sweeper cadence), not exact.
-- One server instance (`scale.max = 1`): fine for small rooms, not horizontally scalable by design (D1).
-- Isolation was exercised on the draft deploy, not production.
-- The production demo reports 13/15 because of the Netlify HUD injection described above.
-- A lost browser profile loses the seat; there are no accounts to recover from.
+## Credits and licensing
 
-## Licence and attribution
-
-No licence file has been applied yet, so by default all rights are reserved. The recommended licence for the original source code is MIT, pending the owner's approval; third-party material keeps its own licences ([AI_USAGE.md](AI_USAGE.md#third-party-material)).
-
-- **Netlify material:** the `netlify-*` agent skills in `.claude/skills/` are Netlify's MIT-licensed documentation (© 2025 Netlify); the notice and the licences of the Netlify packages used are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-- **Fonts:** Bricolage Grotesque and Newsreader, SIL OFL 1.1; texts in [public/fonts/](public/fonts).
-- **Photographs: unresolved.** They are Pexels-licensed stock ([public/img/CREDITS.md](public/img/CREDITS.md)). The Pexels License does not allow redistributing photos on other stock or wallpaper platforms and does not allow selling them unaltered; whether bundling them in a public source repository (especially one under MIT) is acceptable has **not been cleared**. Making the repository public is blocked until the photos are replaced with CC0 or original images, or Pexels' terms are confirmed in writing. Serving them on the site is a separate, ordinary use.
-- Brand marks and art are original. The people in photographs are stock models, not users. Development was AI-assisted; see [AI_USAGE.md](AI_USAGE.md).
-
-## Corrections
-Historical evidence is never edited. Corrections to earlier statements are listed in [evidence/errata-2026-12-08.md](evidence/errata-2026-12-08.md).
+- **Photography:** nine photographs from [Pexels](https://www.pexels.com), used under the Pexels License. Each is credited and linked in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md#photographs). The people shown are stock models, not users. The photos are not stored in this repository: `npm run photos` fetches the exact files the site serves.
+- **Fonts:** Bricolage Grotesque and Newsreader, SIL Open Font License 1.1 ([public/fonts/](public/fonts)).
+- **Netlify material:** the `netlify-*` agent skills in `.claude/skills/` are Netlify's MIT-licensed documentation; notices for them and for the npm packages are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+- **Original work:** the brand mark, wax seal, envelopes, stamp and patterns are original CSS and SVG.
+- **AI-assisted development:** built with Claude Code under the owner's direction; see [AI_USAGE.md](AI_USAGE.md).
+- **Licence:** no licence has been chosen yet for the project's own code, so all rights are reserved for now. Any licence chosen later covers only the original code and assets, not the third-party material listed above.
