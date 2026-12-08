@@ -11,7 +11,7 @@ Legend: ✅ local in-process (`npm run test:g1`, **75 tests** as of release 6b17
 | AT-GU-1 | one locked guess per member per layer (parallel duplicates → 1); own-note/self/unknown/stale/late refused; all-guessed starts reveal | ✅ |
 | AT-RL-1 | 429 + retryAfterMs per limiter and recovery; 30-member / 3-note / size / body caps hold under races; note idempotency | ✅ |
 | AT-PROBE-1 | probe routes 404 unless `N1_PROBE_ENABLED=1` | ✅ local and on the G2 draft (`evidence/g2-remote-probe-draft.json`); old public probe deploys deleted (`evidence/g2-probe-secured-2026-12-04.md`) |
-| AT-CRASH-1 | crash before/after each of 55 writes of a full game (110 points) + abandoned-note and delete/expiry purge resumption | ✅ |
+| AT-CRASH-1 | crash before/after each of 56 writes of a full game (112 points; the test prints the actual count) + abandoned-note and delete/expiry purge resumption | ✅ |
 | AT-HA-1 | no author/future text in any role/phase/surface; 403 until server `revealAt`; public blobs hold no member ids | ✅ 🌐(WS+HTTP, N1) |
 | AT-HA-2 | order independent of creation/member order; host has no extra power; errors/logs never echo keys, ids, tokens | ✅ |
 | AT-RT-0 | Bus emits every timed transition with no client requests; REVEALED broadcast within 150 ms of `revealAt`; restart re-armed by first touch | ✅ |

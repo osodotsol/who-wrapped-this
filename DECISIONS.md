@@ -26,7 +26,7 @@
 
 **D13 Layers = notes (N2→N3 reconcile).** The game repeats unwrap → guess → synchronized reveal → hold per note until FINALE; every phase has a server deadline so a missing player never stalls it. Authors are released per layer, not at the end (`revealedUpTo` gate).
 
-**D14 One commit point per logical write; everything else is an idempotent projection.** Join = one member-slot create (slot index = cap). Note = one slot create under `secret/` (k=1..3 = per-member cap, holds the text); `note/` + `secret/author/` are projections healed at lock. Meta CAS commits transitions after create-once side effects. Verified by crashing before/after all 55 writes of a game. Rejected: compensating deletes for notes (they race with start).
+**D14 One commit point per logical write; everything else is an idempotent projection.** Join = one member-slot create (slot index = cap). Note = one slot create under `secret/` (k=1..3 = per-member cap, holds the text); `note/` + `secret/author/` are projections healed at lock. Meta CAS commits transitions after create-once side effects. Verified by crashing before/after all 55 writes of a game (*erratum 2026-12-08: the current test exercises 56 writes, 112 crash points*). Rejected: compensating deletes for notes (they race with start).
 
 **D15 `LOCKED` intermediate state.** Closes the "note acked but missed the order" race between start and note submission; any request can finish a half-done start.
 
@@ -62,7 +62,7 @@
 
 **D31 Live counts and guess progress come from a 3 s `sync` plus HTTP fallback; frames with an equal `v` and a newer `serverNow` are applied.** Notes and guesses do not bump `v`, so they are never pushed. The UI shows only counts (never "who is missing", never per-note arrival animations), because the author is the one member who cannot guess and arrival times could be correlated.
 
-**D32 The stamp slams when the reveal frame arrives, not at `revealAt`.** The author is hidden until the server commits REVEALED, so the data cannot arrive earlier. The poised stamp lifts 0.7 s before. Measured on 4 isolated devices: spread ≤250 ms (evidence/m3-ui-*.json).
+**D32 The stamp slams when the reveal frame arrives, not at `revealAt`.** The author is hidden until the server commits REVEALED, so the data cannot arrive earlier. The poised stamp lifts 0.7 s before. Measured on 4 isolated devices: spread ≤250 ms (evidence/m3-ui-*.json). *Erratum 2026-12-08:* that is spread between devices only (draft max 56 ms); lateness after `revealAt` was 309 to 488 ms on the draft, see README §Synchronization measurements.
 
 **D33 Strict CSP via `<meta>` and no external assets.** Dynamic styles use the CSSOM, user text only reaches `textContent`, fonts are system stacks (heavy serif display faces with a stroke and stacked shadows), so the page works offline and costs nothing. Response-header CSP stays an M5 item.
 

@@ -20,10 +20,11 @@ Correctness claims are backed by executable checks rather than by the agent's sa
 - `.claude/skills/`: agent skills. Four are project-specific (`hidden-author-review`, `netlify-blobs-cas`, `room-state-machine`, `smoke-gate`). The `netlify-*` skills are Netlify's generated agent documentation and are third-party material, not project code.
 
 ## Third-party material
-- Photographs: Pexels License, listed with source pages in [public/img/CREDITS.md](public/img/CREDITS.md). Three of the nine files embed their photographers' names in metadata (the other six carry no creator fields); Pexels does not require attribution.
+- Photographs: Pexels License, listed with source pages in [public/img/CREDITS.md](public/img/CREDITS.md). **Redistribution in a public repository is not cleared** (see the README licence section). Three of the nine files embed their photographers' names in metadata (the other six carry no creator fields); Pexels does not require attribution.
 - Fonts: Bricolage Grotesque and Newsreader, SIL Open Font License 1.1, texts in [public/fonts/](public/fonts) (`OFL-bricolage.txt`, `OFL-newsreader.txt`).
 - Brand mark, wordmark, wax seal, envelopes, stamp and patterns: original CSS and SVG made for this project.
-- npm dependencies (exact-pinned in `package.json`): `@netlify/blobs` (MIT), `@netlify/server` (MIT), `vite` (MIT), `netlify-cli` (MIT), `typescript` (Apache-2.0). Licences read from the installed packages on 2026-12-07; transitive dependencies were not individually audited.
+- Netlify agent skills in `.claude/skills/netlify-*` (16 directories): Netlify's documentation, MIT, © 2025 Netlify, from the `netlify/context-and-tools` repository's published licence. Notice in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The files were delivered by the Netlify CLI's skills mechanism and were not byte-compared with that repository.
+- npm dependencies (exact-pinned in `package.json`): `@netlify/blobs` (MIT, © 2022 Netlify), `@netlify/server` (MIT; the package ships no licence file), `vite` (MIT), `netlify-cli` (MIT, © 2016 Netlify), `typescript` (Apache-2.0). They are not copied into this repository; notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Transitive dependencies were not individually audited.
 
 ## Source licence
 No licence file has been added yet. **Recommendation: MIT** for the original source code, with third-party material keeping its own licences as listed above. Applying it also means setting `license`, `author` and `description` in `package.json`, which currently hold placeholders (`ISC`, empty). These are pending the owner's approval.

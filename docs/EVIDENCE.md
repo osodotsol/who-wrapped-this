@@ -2,6 +2,8 @@
 
 `evidence/` is an append-only record of what was run, where and what came back (project rule 7: files there are never edited or deleted, only added). It is large (about 130 MB, mostly screenshots) and mixes current and historical results. This page is the reviewer-facing guide: what to read first, what each artifact does and does not establish, and how to reproduce the cheap checks yourself.
 
+**Corrections:** later findings that change how some rows below should be read are in [`evidence/errata-2026-12-08.md`](../evidence/errata-2026-12-08.md); the files themselves are unchanged.
+
 Counts are per suite and are never summed. Every row names its environment: **local** (in-process or `scripts/devserver.mjs`), **draft** (a Netlify deploy alias with real Blobs), or **production**.
 
 ## Current results (release `6b170ca631845ed2a3c48480`, 2026-12-07)
@@ -25,7 +27,20 @@ The demo JSON has two numbers. The top-level `seconds` is the **whole script** (
 ### The two production failures (Netlify HUD)
 On production the Free-tier platform injects `<script async src="/.netlify/scripts/hud…">` plus an inline style. Our CSP (`script-src 'self'; style-src 'self'`) blocks them, so Chrome logs CSP violations and two demo checks fail: "no console errors" and "no CSP violations". The recorded details name the blocked hashes (`sha256-BkKP2XO6…` script, `sha256-ytayYMRQ…` style). Neither comes from our code: the same checks report zero violations on the draft, which has no injection. `unsafe-inline` is deliberately not added. The same behaviour was recorded at the previous release (`g4-production-2026-12-06.md`) and in [SECURITY.md](../SECURITY.md).
 
+## Synchronization (measured, and what it does not show)
+From `notes` in the multiplayer UI runs, four headless browsers on one machine:
+
+| Run | Spread between devices | Lateness after server `revealAt` |
+|---|---|---|
+| local, earlier (`m3-ui-m5-final.json`) | 0 to 1 ms | 12 to 34 ms |
+| local, final (`m3-ui-m5-final-2.json`) | 0 to 3 ms | 9 to 37 ms |
+| **draft** (`m3-ui-m5-draft.json`) | 0 to **56 ms** | **309 to 488 ms** |
+
+The in-test pass condition is a 250 ms *spread* and it held. The product target of agreement "within 250 ms of server time" is **not demonstrated** on a deployed server, and physical phones were not measured.
+
 ## Not verified (state plainly)
+- **Host recovery and lost create responses**: members can re-join with a saved key while their browser storage survives; the host has no recovery path and a lost create response leaves an orphan room (README, Known limitations).
+- **Timing of deletion**: tested as eligibility times and sweeper logic (AT-RET-1), not observed as wall-clock deletion on production.
 - **Physical phones** (gate G3): mobile behaviour is headless Chrome at 360×640 only.
 - **Production 429 UX**: rate-limit responses are tested in-process (AT-RL-1) but not observed on production.
 - **A platform-forced WebSocket cut**: a redeploy mid-game was exercised on a draft (`g2-remote-restart-draft3.json`, 9/9) and the client reconnected, but a cut initiated by the platform itself has not been seen.
@@ -42,9 +57,12 @@ npm run typecheck                        # tsc, clean
 npm run test:g1                          # expect: tests 75, pass 75, fail 0 (about 20 s)
 npx vite build                           # expect JS about 78.5 kB (27.6 kB gzip), CSS about 51.2 kB (12.5 kB gzip)
 node scripts/devserver.mjs 8898 &        # full app and WebSocket hub, in-memory store
-node scripts/ui-e2e.mjs http://localhost:8898   # needs Chrome; writes evidence/m3-ui-*.json
-node scripts/demo-e2e.mjs http://localhost:8898
+export TAG="repro-$(date +%Y%m%d-%H%M)"   # REQUIRED: unique, see below
+# export CHROME_PATH="/path/to/chrome"   # needed unless Chrome/Edge is in a default Windows location
+node scripts/ui-e2e.mjs http://localhost:8898     # writes evidence/m3-ui-$TAG.json, m4-keepsake-$TAG.html, m3-shots/$TAG/
+node scripts/demo-e2e.mjs http://localhost:8898   # writes evidence/m4-demo-$TAG.json
 ```
+**Set a unique `TAG`.** Without it the scripts use `local`, which overwrites the recorded `*-local.*` evidence files (append-only history). New `repro-*` files can be deleted afterwards.
 
 A clean checkout run on 2026-12-07 gave: `npm ci` ok, typecheck clean, 75/75, build ok, and built `assets/index-B9obaT9z.js` and `assets/index-ksghwXvz.css`, the same hashed names production serves.
 
@@ -85,8 +103,9 @@ Mutation checks: `g1-mutation-2026-12-04.md` and `g4-local-mutation-2026-12-06.m
 | `g2-remote-restart-draft.json`, `…draft2.json` | **Failed runs, kept as history**: the test clients never sent keepalives (close 4408); a test bug, fixed and documented in API.md |
 | `g2-remote-iso-draft3-iso2…5.json` | **Failed or blocked runs, kept as history**: network degradation and then the 5 per hour create allowance |
 | `g2-remote-iso-ci-47708329647.json`, `g4-ci-health-47708329647.json` | Isolation 11/11 on the previous release's draft |
-| `g4-production-2026-12-06.md` | First production release record (deploy `6b15eafffb98780416c58638`, the rollback target) |
+| `g4-production-2026-12-06.md` | First production deploy (`6b15eafffb98780416c58638`, the rollback target; the project has made two production deploys in total) |
 | `m5-production-2026-12-07.md`, `m5-production-deploy.json` | This release (deploy `6b170ca631845ed2a3c48480`) |
+| `errata-2026-12-08.md` | Corrections to earlier statements (synchronization, recovery, storage keys, deploy count, personal data, expiry timing, reproduction commands, licences) |
 | `publication-review-2026-12-07.md` | Secret scan of all reachable history (gitleaks 8.30.1: 2 false positives), screenshot review and open publication items |
 | `m3-ui-run1…3.json` | Early UI runs with failures, kept as history; later runs fixed them |
 

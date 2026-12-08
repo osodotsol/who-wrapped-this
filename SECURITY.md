@@ -15,9 +15,9 @@ Author identity of each note (highest), member tokens, note text, room availabil
 | Origin abuse on WS | Origin must match (403 otherwise); token only in the first frame; auth within 5 s; ≤1 KB frames, ≤20/s; 5 sockets/member, 150/room, 1000/instance; idle close; read-only socket (no mutations). Authors only inside `reveals`, gated by `revealedUpTo`. |
 | Probe endpoints (N1) mutate/delete publicly | Probe moved to `probe.ts`, 404 unless `N1_PROBE_ENABLED=1`; the five public N1 probe deploys were **deleted** (G2) and drafts run the gated build. Never set the flag on a public deploy. |
 | Unauthenticated cost/side effects | Order is peek → auth → settle: unauthenticated HTTP/WS calls cost one read and never write or advance a game. |
-| Orphaned rooms (lost create response) | Index entry written first; sweeper expires/purges orphans (expiry only, bounded, graced). |
+| Orphaned rooms (lost create response) | Index entry written first; sweeper expires/purges orphans (expiry only, bounded, graced). The host of a lost create never receives a token; the host has no recovery key at all (`createRoom` stores `idemHash: null`). |
 | Secret handling | No secrets in repo/logs; Netlify auth token is never read or printed by agents. |
-| Data retention | TTL expiry, host delete, no PII beyond nickname, no analytics. |
+| Data retention | TTL eligibility times enforced by a best-effort sweeper (removal at or after them), host delete, no analytics. Collected: nickname, free-text notes, guesses, recipient and occasion; free text may hold personal information. No accounts or email. |
 
 ## Trust assumptions and assurance level
 - **Operator and Netlify can read stored data.** Authors, notes and nicknames sit in Blobs without end-to-end encryption, so the site owner and Netlify (the hosting provider, which also processes request metadata such as IP addresses under its own policy) can read them. The controls above protect against clients, other members and the organizer, not against the operator or the platform.

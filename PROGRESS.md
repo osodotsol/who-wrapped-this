@@ -1,7 +1,7 @@
 # PROGRESS
 
 ## Budget
-Dev hours: see log. Credits 0/300 used (limit 30) as last checked 2026-12-07 after the M5 release. Production deploys 2 (G4 2026-12-06, M5 2026-12-07 by explicit additional authorization). Draft deploys: 5 (N1) + n1-draft redeploys m4-a, m4-b, draft3. Spend $0.
+Dev hours: see log. Credits 0/300 used (limit 30) as last checked 2026-12-07 after the M5 release. Production deploys 2 (G4 2026-12-06, M5 2026-12-07 by explicit additional authorization); none since. Draft deploys: 5 (N1) + n1-draft redeploys m4-a, m4-b, draft3. Spend $0.
 
 ## Log
 - **N1 (2026-12-04)** PASS with caveats. `evidence/N1-progress.md`, `n1-verdict.json`, `smoke-*`, `deploy-draft*.json`.
@@ -71,3 +71,5 @@ Dev hours: see log. Credits 0/300 used (limit 30) as last checked 2026-12-07 aft
   - Restored the three vendor `netlify-*` SKILL.md files swept into `ffdb4d8` (commit `9310b2b`, history intact).
   - Clean checkout: `npm ci`, typecheck, `test:g1` 75/75, build ok; built bundle names equal production's. gitleaks 8.30.1 over all history: 2 false positives. 598 distinct screenshots OCR-scanned and viewed: nothing sensitive. Mermaid diagram parses.
   - Open: no LICENSE and placeholder `package.json` metadata (owner approval); live privacy text not yet updated (needs a deploy); G3 phones, production 429 UX, platform socket cut still unverified.
+
+- **D4 documentation and compliance (2026-12-08)** README, EVIDENCE, SPEC, ARCHITECTURE, SECURITY, AI_USAGE corrected; `THIRD_PARTY_NOTICES.md` and `evidence/errata-2026-12-08.md` added (D3 findings: sync not shown vs server time, host recovery, Netlify MIT notices, TAG/CHROME_PATH, deploy count 2, storage keys, personal data, expiry timing). Pexels redistribution unresolved: public visibility stays blocked. Privacy wording implemented locally in a separate runtime commit, **not deployed, not pushed**. No deploy, no spend.
