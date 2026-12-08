@@ -285,17 +285,29 @@ evidence/              recorded runs, deploy records and validation records (app
 
 ## Security and privacy
 
-**Security model.** The server decides time, state, roles and authorship; the browser decides nothing that matters. Tokens are server-issued (192-bit secret), stored only as SHA-256 hashes and compared in constant time. Writes from a foreign origin are refused, the API is rate-limited, and durable caps bound every room. All user text is rendered as text, and the CSP allows no inline script or style. No third-party scripts, fonts, images or analytics load. The feasibility probe used early in development is disabled unless an environment flag is set, and production returns 404 for it. These are the project's own tests and scans, not an independent audit. Details: [SECURITY.md](SECURITY.md).
+The server holds every decision that matters and the browser is treated as untrusted.
 
-**What is stored, and who sees it.** A gift stores the recipient's name and occasion, nicknames, notes and guesses; there are no accounts or email addresses. Everyone in a gift sees its nicknames. After each reveal they see who wrote that note and who guessed what, and the keepsake lists every author. Anyone with the invitation link can join while notes are being collected. Notes are not end-to-end encrypted. The site owner and Netlify, which hosts the data and handles connection details such as IP addresses under its own privacy policy, can technically read them. The app's own code uses IP addresses only briefly in memory for rate limiting.
+- **Server-authoritative.** Time, state transitions, roles and authorship come from the server's clock and records. Clients never send a timestamp or a role, so a device with the wrong clock or a modified client cannot reveal early or act as organizer.
+- **Server-issued credentials.** Each participant gets a server-generated token with a 192-bit secret. Only its SHA-256 is stored, compared in constant time; invitation codes are stored hashed too.
+- **Room-scoped authorization.** A request's token is resolved against the member records of the room it names, so a credential from one gift is refused in another (cross-room isolation, 11/11 on a Netlify deploy).
+- **Server-controlled author disclosure.** A single clock-gated function decides which layers may be shown; authors never appear in snapshots, errors or pre-reveal WebSocket frames ([mechanism 2](#core-engineering-mechanisms)).
+- **Request controls.** Writes and WebSocket upgrades that carry a foreign `Origin` are refused. Per-IP, per-member and global limits cover creating, joining, notes, guesses, reads and organizer actions, and hard caps bound room size and payloads. The counters live in memory on the single server instance, so they are best-effort.
+- **Safe rendering and a restrictive CSP.** User text is rendered as text and escaped in the keepsake. Scripts and styles are limited to the site's own origin (no `unsafe-inline`), with `frame-ancestors 'none'`, nosniff and no-referrer. The app itself loads no third-party scripts, styles, fonts or images; Netlify's platform injects one HUD script on production, which this policy blocks.
+- **Consistent state.** Every change commits through one conditional write on Netlify Blobs ([mechanism 3](#core-engineering-mechanisms)).
+- **Account-free and local.** There are no accounts or email addresses. A session lives in the browser's `localStorage`, and the keepsake is built on the device and never uploaded.
 
-**On the device and over time.** The browser keeps each gift's session in `localStorage`. Gifts are deleted after the retention periods above or immediately by the organizer. A downloaded keepsake stays wherever the participant keeps it. Full statement: [ARCHITECTURE §Privacy](docs/ARCHITECTURE.md#privacy).
+**Your data.** A gift stores the recipient's name and occasion, nicknames, notes and guesses. Everyone in the gift sees the nicknames, and after each reveal sees who wrote that note and who guessed what. Notes are not end-to-end encrypted: Netlify hosts the data, and the site owner can technically read it. Gifts become due for deletion 3 days after an unstarted gift closes and 7 days after its finale, are removed at or after that point by the server's cleanup, and can be deleted at once by the organizer. The live site's own privacy notice is shorter than this; an updated notice is prepared but not yet deployed ([docs/PRIVACY_PROPOSAL.md](docs/PRIVACY_PROPOSAL.md)).
 
-## Credits and licensing
+Full threat model, assumptions and limits: [SECURITY.md](SECURITY.md) · data handling: [ARCHITECTURE §Privacy](docs/ARCHITECTURE.md#privacy). The checks above are the project's own; there has been no independent security audit.
 
-- **Photography:** nine photographs from [Pexels](https://www.pexels.com), used under the Pexels License. Each is credited and linked in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md#photographs). The people shown are stock models, not users. The photos are not stored in this repository: `npm run photos` fetches the exact files the site serves.
+## Licence and acknowledgements
+
+The project's original source code, documentation and original assets (brand mark, wax seal, envelopes, stamp and pattern artwork) are released under the [MIT Licence](LICENSE), © 2026 Oti Samuel Osondu.
+
+The MIT Licence does not cover third-party material, which keeps its own terms ([THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)):
+- **Photography** from [Pexels](https://www.pexels.com) under the Pexels License, with photographers credited there. The files are not stored in this repository; `npm run photos` fetches them from Pexels.
 - **Fonts:** Bricolage Grotesque and Newsreader, SIL Open Font License 1.1 ([public/fonts/](public/fonts)).
-- **Netlify material:** the `netlify-*` agent skills in `.claude/skills/` are Netlify's MIT-licensed documentation; notices for them and for the npm packages are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-- **Original work:** the brand mark, wax seal, envelopes, stamp and patterns are original CSS and SVG.
-- **AI-assisted development:** built with Claude Code under the owner's direction; see [AI_USAGE.md](AI_USAGE.md).
-- **Licence:** no licence has been chosen yet for the project's own code, so all rights are reserved for now. Any licence chosen later covers only the original code and assets, not the third-party material listed above.
+- **Netlify:** the `netlify-*` agent skills in `.claude/skills/` (MIT, © 2025 Netlify) and the npm dependencies, each under its own licence.
+- Screenshots in `docs/` and `evidence/` show the app with those photographs and fonts in place.
+
+Thanks to Netlify for Netlify Server and Blobs, and to the Pexels photographers and the font designers whose work the site shows.

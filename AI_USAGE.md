@@ -27,6 +27,6 @@ Correctness claims are backed by executable checks rather than by the agent's sa
 - npm dependencies (exact-pinned in `package.json`): `@netlify/blobs` (MIT, © 2022 Netlify), `@netlify/server` (MIT; the package ships no licence file), `vite` (MIT), `netlify-cli` (MIT, © 2016 Netlify), `typescript` (Apache-2.0). They are not copied into this repository; notices are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Transitive dependencies were not individually audited.
 
 ## Source licence
-No licence file has been added yet. **Recommendation: MIT** for the original source code, with third-party material keeping its own licences as listed above. Applying it also means setting `license`, `author` and `description` in `package.json`, which currently hold placeholders (`ISC`, empty). These are pending the owner's approval.
+The original source code, documentation and original assets are released under the [MIT Licence](LICENSE) (© 2026 Oti Samuel Osondu), with the owner's authorization. Third-party material keeps its own licences as listed above and in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md); the MIT Licence does not cover it. `package.json` carries the matching `license`, `author` and `description`.
 
 The Netlify Unwrapped rules (read 2026-12-07) set no repository, licence or AI-disclosure requirement: a code link is optional, and AI-assisted apps count as the entrant's own work when they directed and reviewed the build. This page exists for transparency, not because the rules demand it.

@@ -1,7 +1,7 @@
 {
   "name": "who-wrapped-this-n1",
   "version": "1.0.0",
-  "description": "",
+  "description": "A collaborative gifting experience: friends wrap secret messages, discover their authors together, and keep the memories. Powered by Netlify Server.",
   "main": "index.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
@@ -11,8 +11,8 @@
     "photos": "node scripts/fetch-photos.mjs"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
+  "author": "Oti Samuel Osondu",
+  "license": "MIT",
   "type": "module",
   "private": "true",
   "devDependencies": {
