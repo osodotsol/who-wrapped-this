@@ -39,7 +39,7 @@ The demo shows the experience. It cannot prove secrecy on its own, because the p
 
 ### Verify the engineering (about 1 minute)
 ```bash
-git clone https://github.com/osodotsol/wwt-who-wrapped-this.git && cd wwt-who-wrapped-this
+git clone https://github.com/osodotsol/who-wrapped-this.git && cd who-wrapped-this
 npm ci
 npm run judge -- --online
 ```
@@ -239,7 +239,7 @@ Each row names its environment. Counts belong to their own suite and are never a
 Requirements: Node.js 24 (developed and tested on 24.23) and npm. Ordinary local work needs no account, environment variable or paid service.
 
 ```bash
-git clone https://github.com/osodotsol/wwt-who-wrapped-this.git && cd wwt-who-wrapped-this
+git clone https://github.com/osodotsol/who-wrapped-this.git && cd who-wrapped-this
 npm ci
 npm run photos                      # fetch the 9 Pexels photos from Pexels and verify their SHA-256
 npm run typecheck                   # clean

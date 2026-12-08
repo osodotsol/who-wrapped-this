@@ -2,6 +2,8 @@
 
 `evidence/` is an append-only record of what was run, where and what came back (project rule 7: files there are never edited or deleted, only added). It is large (about 130 MB, mostly screenshots) and mixes current and historical results. This page is the reviewer-facing guide: what to read first, what each artifact does and does not establish, and how to reproduce the cheap checks yourself.
 
+**History:** this repository was published from a rewritten history (the Pexels photos were removed from every commit); old commit hashes quoted in the records below map to current ones in [`evidence/history-rewrite-2026-12-08.md`](../evidence/history-rewrite-2026-12-08.md).
+
 **Corrections:** later findings that change how some rows below should be read are in [`evidence/errata-2026-12-08.md`](../evidence/errata-2026-12-08.md); the files themselves are unchanged.
 
 Counts are per suite and are never summed. Every row names its environment: **local** (in-process or `scripts/devserver.mjs`), **draft** (a Netlify deploy alias with real Blobs), or **production**.
@@ -55,7 +57,7 @@ The in-test pass condition is a 250 ms *spread* and it held. The product target 
 No account, credentials, network services or spend are needed.
 
 ```bash
-git clone https://github.com/osodotsol/wwt-who-wrapped-this.git && cd wwt-who-wrapped-this
+git clone https://github.com/osodotsol/who-wrapped-this.git && cd who-wrapped-this
 npm ci
 npm run typecheck                        # tsc, clean
 npm run test:g1                          # expect: tests 75, pass 75, fail 0 (about 20 s)
